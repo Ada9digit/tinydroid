@@ -10,7 +10,24 @@ static NOW: AtomicUsize = AtomicUsize::new(usize::MAX);
 /// From now on in the first of these languages (`id-ID,en-US`) that there are texts in. A file for a country (`pt-BR`) comes before the one for the whole language (`pt`).
 pub fn speak(tags: &str) {
     let of = |tag: &str| (0..FILES.len()).filter(|i| FILES[*i].0.split('-').all(|p| tag.split('-').any(|t| t == p))).max_by_key(|i| FILES[*i].0.len());
-    NOW.store(tags.split(',').find_map(|t| if t.split('-').next() == Some("en") { Some(usize::MAX) } else { of(t) }).unwrap_or(usize::MAX), Relaxed);
+    // a tag that no file matches in full (pt-PT, for pt-BR) goes to the file of its language, if there is one
+    let of_language = |tag: &str| { let l = tag.split('-').next().unwrap_or(""); (0..FILES.len()).find(|i| FILES[*i].0.split('-').next() == Some(l)) };
+    NOW.store(tags.split(',').find_map(|t| if t.split('-').next() == Some("en") { Some(usize::MAX) } else { of(t).or_else(|| of_language(t)) }).unwrap_or(usize::MAX), Relaxed);
+}
+#[cfg(test)]
+mod speak_tests {
+    use super::*;
+    fn name_for(tags: &str) -> &'static str { speak(tags); name() }
+    #[test]
+    fn device_tags_pick_their_language() {
+        assert_eq!(name_for("pt-BR,en-US"), "pt-BR");
+        assert_eq!(name_for("pt-PT,en"), "pt-BR");
+        assert_eq!(name_for("zh-Hans-CN"), "zh-CN");
+        assert_eq!(name_for("ko-KR"), "ko");
+        assert_eq!(name_for("hi-IN"), "hi");
+        assert_eq!(name_for("en-US,id-ID"), "en");
+        assert_eq!(name_for("xx-YY"), "en");
+    }
 }
 /// The language of the texts, as pages and programs name it
 pub fn name() -> &'static str { FILES.get(NOW.load(Relaxed)).map_or("en", |f| f.0) }
