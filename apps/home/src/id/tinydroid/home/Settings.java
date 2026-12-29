@@ -81,6 +81,7 @@ public class Settings extends Activity {
         for (int i = 0; i < th.length; i++) { String v = th[i]; row(l, thName[i], tr("Same as the theme button in the footer."), true, () -> Prefs.word("theme", "auto").equals(v), () -> Prefs.setWord("theme", v)); }
         section(l, tr("Footer"));
         row(l, tr("Taskbar"), tr("The buttons on both sides of the navbar. The navbar stays on."), false, () -> Prefs.flag("taskbar", true), () -> Prefs.setFlag("taskbar", !Prefs.flag("taskbar", true)));
+        row(l, tr("Network access"), tr("Apps may connect to the internet."), false, () -> Prefs.flag("net", true), () -> Prefs.setFlag("net", !Prefs.flag("net", true)));
         row(l, tr("Game booster"), tr("Button in the taskbar that gives games more room."), false, () -> Prefs.flag("gameBooster", false), () -> Prefs.setFlag("gameBooster", !Prefs.flag("gameBooster", false)));
         row(l, tr("Show statistics"), tr("RAM, cache and network traffic in the status bar."), false, () -> Prefs.flag("statsShow", true), () -> Prefs.setFlag("statsShow", !Prefs.flag("statsShow", true)));
         section(l, tr("Status bar"));

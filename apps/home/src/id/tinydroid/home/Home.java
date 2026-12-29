@@ -53,7 +53,9 @@ public class Home extends Activity {
         LinearLayout sheet = new LinearLayout(this);
         sheet.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable g = new GradientDrawable();
-        g.setColor(Color.WHITE);
+        String th = Prefs.word("theme", "auto");
+        boolean dark = th.equals("dark") || th.equals("amoled") || (th.equals("auto") && (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES);
+        g.setColor(th.equals("amoled") ? 0xff000000 : dark ? 0xff111318 : Color.WHITE);
         float r = dp(26);
         g.setCornerRadii(lies ? new float[] { r, r, 0, 0, 0, 0, r, r } : new float[] { r, r, r, r, 0, 0, 0, 0 });
         sheet.setBackground(g);
@@ -61,7 +63,7 @@ public class Home extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.BOTTOM);
         row.setPadding(dp(12), 0, dp(12), 0);
-        used = text(24, 0xff0b2a6f, "sans-serif-medium");
+        used = text(24, dark ? 0xffe2e5f0 : 0xff0b2a6f, "sans-serif-medium");
         TextView of = text(14, 0xff4a5a78, "sans-serif");
         of.setText(tr("RAM of the whole system, limit {0} MB", LIMIT));
         row.addView(used);
@@ -112,10 +114,12 @@ public class Home extends Activity {
             left.addView(button("\u2699", tr("Settings"), v -> startActivity(new Intent(this, Settings.class))));
             left.addView(button("\u25D0", tr("Theme"), v -> cycleTheme()));
             left.addView(button("\u25AF", tr("Orientation"), v -> toggleOrient()));
-            right.addView(button(fpsLabel(), tr("FPS"), v -> cycleFps()));
+            TextView fb = button(Prefs.flag("fpsShow", true) ? fpsLabel() : "\u2013", tr("FPS"), v -> cycleFps());
+            fb.setOnLongClickListener(v -> { Prefs.setFlag("fpsShow", !Prefs.flag("fpsShow", true)); recreate(); return true; });
+            right.addView(fb);
             right.addView(button(Prefs.flag("gameBooster", false) ? "\u25B6" : "\u25B7", tr("Game booster"), v -> { Prefs.setFlag("gameBooster", !Prefs.flag("gameBooster", false)); toast(Prefs.flag("gameBooster", false) ? tr("Game booster on: games get more room") : tr("Game booster off")); recreate(); }));
             right.addView(button("\u2261", tr("Statistics"), v -> { Prefs.setFlag("statsShow", !Prefs.flag("statsShow", true)); recreate(); }));
-            right.addView(button("\u21C5", tr("Network"), v -> toast(tr("Network: see Settings"))));
+            right.addView(button(Prefs.flag("net", true) ? "\u21C5" : "\u2715", tr("Network"), v -> { Prefs.setFlag("net", !Prefs.flag("net", true)); toast(Prefs.flag("net", true) ? tr("Network on") : tr("Network off")); recreate(); }));
             right.addView(button("+", tr("Open APK"), v -> toast(tr("Open APK is not in this version"))));
             right.addView(button("\u26F6", tr("Full screen"), v -> { Prefs.fullscreen(!Prefs.flag("fullscreen", false)); recreate(); }));
         }
