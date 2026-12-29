@@ -30,10 +30,10 @@ home "shot ${SHOT:-$T/question.png}; key 4; wait 500"; ok "whoever closes the qu
 sed -i /^stats/d $P; home "$NO"; ok "no" "grep -qx stats=0 $P"
 home "$YES"; ok "nobody is asked again" "grep -qx stats=0 $P && [ ! -e $T/d/data/system/tally ] && [ $(got) = 0 ]"
 sed -i /^stats/d $P; home "$YES"; ID=$(sed -n s/^stats=//p $P); ok "yes" "[ ${#ID} = 36 ]"
-echo 'package org.contoh.jatuh; public class Layar extends android.app.Activity { protected void onCreate(android.os.Bundle b) { super.onCreate(b); throw new IllegalStateException("secret"); } }' > $T/p/src/Layar.java
-echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.contoh.jatuh" android:versionCode="1" android:versionName="1"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="30" /><application android:label="Jatuh"><activity android:name=".Layar"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity></application></manifest>' > $T/p/AndroidManifest.xml
-bash tests/apk.sh $T/p $T/d/data/app/jatuh.apk > $T/apk.log 2>&1 || cat $T/apk.log
-run --open /data/app/jatuh.apk --script "wait 1000"
+echo 'package org.example.crash; public class Layar extends android.app.Activity { protected void onCreate(android.os.Bundle b) { super.onCreate(b); throw new IllegalStateException("secret"); } }' > $T/p/src/Layar.java
+echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.crash" android:versionCode="1" android:versionName="1"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="30" /><application android:label="Crash"><activity android:name=".Layar"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity></application></manifest>' > $T/p/AndroidManifest.xml
+bash tests/apk.sh $T/p $T/d/data/app/crash.apk > $T/apk.log 2>&1 || cat $T/apk.log
+run --open /data/app/crash.apk --script "wait 1000"
 echo 503 > $T/say; home "wait 1500"; ok "a server that is busy" "[ $(got) = 1 ] && ! grep -q ^stats-sent $P"
 echo 200 > $T/say; home "wait 1500"; ok "one message" "[ $(got) = 2 ] && grep -q ^stats-sent $P"
 home "wait 1500"; ok "and no other one on this day" "[ $(got) = 2 ]"

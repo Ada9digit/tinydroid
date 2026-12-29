@@ -93,8 +93,8 @@ public abstract class Pages extends Service {
             Locale.setDefault(new Locale("nl", "BE"));
             try {
                 Suite.eq(count(), me * 100 + 1);
-                Link a = new Link(s, One.class, "satu"), b = new Link(s, Two.class, "dua"); a.hears("+true"); b.hears("+true");
-                int pa = a.facts(s, ":page1", "satu"), pb = b.facts(s, ":page2", "dua"); Suite.eq(pa != pb && pa != me && pb != me, true);
+                Link a = new Link(s, One.class, "one"), b = new Link(s, Two.class, "two"); a.hears("+true"); b.hears("+true");
+                int pa = a.facts(s, ":page1", "one"), pb = b.facts(s, ":page2", "two"); Suite.eq(pa != pb && pa != me && pb != me, true);
                 // the code of an app that has such services looks where it is: its others have their own processes, too
                 Link c = new Link(s, Alone.class, ""); c.hears("+true"); Parcel q = c.ask(1); int pc = q.readInt(); Suite.eq(pc != me && pc != pa && pc != pb, true); Suite.eq(q.readString(), s.getPackageName() + ":alone"); s.unbindService(c);
                 // here nothing has changed by that
@@ -109,7 +109,7 @@ public abstract class Pages extends Service {
                 Binder back = new Binder() { @Override protected boolean onTransact(int code, Parcel in, Parcel out, int flags) { synchronized (lock) { out.writeInt(in.readInt() + (Thread.currentThread() == self ? 1 : 1000)); return true; } } };
                 synchronized (lock) { Suite.eq(a.ask(5, back, 20).readInt(), 41); }
                 // a file that goes over, and that ends with the process
-                ParcelFileDescriptor[] io = ParcelFileDescriptor.createPipe(); a.ask(6, io[1], "halo"); io[1].close(); java.io.InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(io[0]); byte[] h = new byte[9]; Suite.eq(in.read(h), 4); Suite.eq(new String(h, 0, 4), "halo");
+                ParcelFileDescriptor[] io = ParcelFileDescriptor.createPipe(); a.ask(6, io[1], "hail"); io[1].close(); java.io.InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(io[0]); byte[] h = new byte[9]; Suite.eq(in.read(h), 4); Suite.eq(new String(h, 0, 4), "hail");
                 // a window of the app into which the other process draws; one that was given back is none over there, either
                 ImageReader r = ImageReader.newInstance(8, 8, PixelFormat.RGBA_8888, 2); Surface w = r.getSurface(); Suite.eq(b.ask(13, w, 0xff336699).readInt(), 1);
                 try (Image i = r.acquireNextImage()) { Suite.eq(i.getPlanes()[0].getBuffer().order(ByteOrder.LITTLE_ENDIAN).getInt(0), 0xff336699); } Suite.eq(w.isValid(), true); r.close(); w.release(); Suite.eq(b.ask(13, w, 0).readInt(), 0);
@@ -120,7 +120,7 @@ public abstract class Pages extends Service {
                 // whoever sends it a signal once more hears that it is not there, and gets none for that
                 Suite.eq(kill(pa, 15), -1); Suite.eq(kill(pb, 0), 0); Suite.eq(kill(me, 0), 0); Suite.eq(kill(android.os.Process.myTid(), 0), 0);
                 // it is still wanted, so it begins again, and the other one has not heard anything
-                a.hears("-", "+true"); Suite.eq(a.facts(s, ":page1", "satu") != pa, true); Suite.eq(b.log.isEmpty(), true);
+                a.hears("-", "+true"); Suite.eq(a.facts(s, ":page1", "one") != pa, true); Suite.eq(b.log.isEmpty(), true);
                 try { b.ask(8); Suite.eq(1, 2); } catch (DeadObjectException e) { } b.hears("-", "+true"); Suite.eq(b.ask(1).readInt() != pb, true);
                 Thread hook = new Thread(() -> made = 100); Runtime.getRuntime().addShutdownHook(hook); try { b.ask(9); Suite.eq(1, 2); } catch (DeadObjectException e) { } b.hears("-", "+true"); Suite.eq(Runtime.getRuntime().removeShutdownHook(hook), true); Suite.eq(made, 0);
                 s.unbindService(a); s.unbindService(b);

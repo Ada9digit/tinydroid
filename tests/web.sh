@@ -13,5 +13,5 @@ run "$@"
 # a browser that has lost its way: no picture comes after the first start, and the page has to ask once more
 [ $# -gt 0 ] || run --prop debug.web.deaf=1 --prop debug.only=quiet,base,picture
 kill $S
-awk '/Uji: .*FAILED|panick|Crash/ { n = 5; print substr($0, 1, 240); next } n > 0 { n--; print substr($0, 1, 160) }' $D/log
-F=$(grep -c 'Uji: .*: FAILED' $D/log); echo "$(grep -c 'Uji: .*: ok' $D/log) ok, $F failed"; cp $D/log /tmp/web.log; rm -rf $D; [ $F = 0 ]
+awk '/Test: .*FAILED|panick|Crash/ { n = 5; print substr($0, 1, 240); next } n > 0 { n--; print substr($0, 1, 160) }' $D/log
+F=$(grep -c 'Test: .*: FAILED' $D/log); echo "$(grep -c 'Test: .*: ok' $D/log) ok, $F failed"; cp $D/log /tmp/web.log; rm -rf $D; [ $F = 0 ]

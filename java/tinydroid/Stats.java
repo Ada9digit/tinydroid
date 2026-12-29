@@ -21,19 +21,19 @@ public final class Stats {
     /** Could this Tinydroid send any? */
     public static boolean can() { return to().length == 4; }
     private static boolean online() { return can() && SystemProperties.get("tinydroid.net", "").equals("true"); }
-    public static boolean on() { return Setelan.stats().length() > 1; }
+    public static boolean on() { return Prefs.stats().length() > 1; }
     /** Whoever turns them off is forgotten here, and gets another number if they are ever turned on again. */
     public static void on(boolean yes) {
         if (yes && on()) return;
-        Setelan.stats(yes ? UUID.randomUUID().toString() : "0");
+        Prefs.stats(yes ? UUID.randomUUID().toString() : "0");
         if (!yes) TALLY.delete();
     }
     /** Nobody has said yes or no so far. */
-    public static boolean ask() { return online() && Setelan.stats().isEmpty(); }
+    public static boolean ask() { return online() && Prefs.stats().isEmpty(); }
     /** The home screen is there: what was counted since the last time goes out, once a day. */
     public static void send() {
         String day = Long.toString(System.currentTimeMillis() / 86400000);
-        if (!online() || !on() || !TALLY.exists() || Setelan.sent().equals(day)) return;
+        if (!online() || !on() || !TALLY.exists() || Prefs.sent().equals(day)) return;
         new Thread(() -> { try { post(day); } catch (IOException | JSONException | RuntimeException e) { Log.i("Stats", "not sent: " + e); } }, "stats").start();
     }
     private static JSONObject message(String version, String system, String now) throws IOException, JSONException {
@@ -44,7 +44,7 @@ public final class Stats {
         if (ns > 0) p.put("fps", Math.round(pictures * 1e9 / ns));
         // a number for this message, made of the time and of chance (UUID version 7)
         UUID r = UUID.randomUUID(), u = new UUID(System.currentTimeMillis() << 16 | 0x7000 | r.getMostSignificantBits() & 0xfff, r.getLeastSignificantBits());
-        JSONObject e = new JSONObject().put("event", "day").put("uuid", u.toString()).put("distinct_id", Setelan.stats()).put("timestamp", now).put("options", new JSONObject().put("process_person_profile", false)).put("properties", p);
+        JSONObject e = new JSONObject().put("event", "day").put("uuid", u.toString()).put("distinct_id", Prefs.stats()).put("timestamp", now).put("options", new JSONObject().put("process_person_profile", false)).put("properties", p);
         return new JSONObject().put("created_at", now).put("batch", new JSONArray().put(e));
     }
     private static void post(String day) throws IOException, JSONException {
@@ -63,7 +63,7 @@ public final class Stats {
             Log.i("Stats", "answer " + r + " to " + m);
             // what is wrong today is wrong for the whole day; if only the server is busy, the next home screen tries again
             if (r == 408 || r == 429 || r >= 500) return;
-            Setelan.sent(day);
+            Prefs.sent(day);
             if (r == 200) TALLY.delete();
         } finally { c.disconnect(); }
     }
