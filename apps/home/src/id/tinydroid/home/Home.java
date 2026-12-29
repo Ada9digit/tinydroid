@@ -11,6 +11,7 @@ import android.text.TextUtils;
 import android.view.*;
 import android.widget.*;
 import java.util.*;
+import android.net.Uri;
 import tinydroid.Apps;
 import tinydroid.Prefs;
 import tinydroid.Stats;
@@ -102,31 +103,92 @@ public class Home extends Activity {
 
     void toast(String msg) { Toast.makeText(this, msg, Toast.LENGTH_SHORT).show(); }
 
-    /** Asks GitHub for the newest release of Tinydroid, off the screen's thread, and says what it found. */
+    /** Asks GitHub for the newest release. A newer one is only installed after its APK matches its checksum and the user agrees. */
     void update() {
         toast(tr("Checking for updates..."));
         new Thread(() -> {
-            String msg;
             try {
-                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL("https://api.github.com/repos/zhinea/tinydroid/releases/latest").openConnection();
-                try {
-                    c.setConnectTimeout(15000); c.setReadTimeout(15000);
-                    c.setRequestProperty("Accept", "application/vnd.github+json");
-                    c.setRequestProperty("User-Agent", "tinydroid/" + Prefs.VERSION);
-                    int code = c.getResponseCode();
-                    if (code == 404) msg = tr("No release has been published yet.");
-                    else if (code != 200) msg = tr("Could not check for updates.");
-                    else {
-                        java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
-                        try (java.io.InputStream in = c.getInputStream()) { byte[] buf = new byte[4096]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); }
-                        String tag = new org.json.JSONObject(b.toString("UTF-8")).getString("tag_name").replaceFirst("^v", "");
-                        msg = newer(tag, Prefs.VERSION) ? tr("Tinydroid update available:") + " " + tag : tr("Tinydroid is up to date");
-                    }
-                } finally { c.disconnect(); }
-            } catch (Exception e) { msg = tr("Could not check for updates."); }
-            final String text = msg;
-            runOnUiThread(() -> toast(text));
+                org.json.JSONObject r = new org.json.JSONObject(text("https://api.github.com/repos/zhinea/tinydroid/releases/latest"));
+                String tag = r.getString("tag_name").replaceFirst("^v", "");
+                if (!newer(tag, Prefs.VERSION)) { ui(tr("Tinydroid is up to date")); return; }
+                String apk = null, apkUrl = null, sumUrl = null;
+                org.json.JSONArray as = r.getJSONArray("assets");
+                for (int i = 0; i < as.length(); i++) {
+                    org.json.JSONObject o = as.getJSONObject(i); String n = o.getString("name");
+                    if (n.endsWith(".apk")) { apk = n; apkUrl = o.getString("browser_download_url"); }
+                    else if (n.endsWith(".apk.sha256")) sumUrl = o.getString("browser_download_url");
+                }
+                String page = r.getString("html_url"), v = tag, fn = apk, fa = apkUrl, fs = sumUrl;
+                runOnUiThread(() -> offer(v, page, fn, fa, fs));
+            } catch (java.io.FileNotFoundException e) { ui(tr("No release has been published yet.")); }
+            catch (Exception e) { ui(tr("Could not check for updates.")); }
         }).start();
+    }
+
+    /** Shows the newer version. Nothing is downloaded until the user asks for it. */
+    void offer(String v, String page, String name, String apkUrl, String sumUrl) {
+        AlertDialog.Builder d = new AlertDialog.Builder(this).setTitle(tr("Tinydroid {0} is available", v))
+            .setNeutralButton(tr("Release page"), (x, w) -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(page))))
+            .setNegativeButton(tr("Cancel"), null);
+        if (apkUrl != null && sumUrl != null) {
+            d.setMessage(tr("Downloads from GitHub and checks the checksum. Nothing is installed without your OK."))
+             .setPositiveButton(tr("Download"), (x, w) -> download(name, apkUrl, sumUrl));
+        } else d.setMessage(tr("This release has no checksum, so it is not installed here. Open the release page to get it."));
+        d.show();
+    }
+
+    void download(String name, String apkUrl, String sumUrl) {
+        toast(tr("Downloading..."));
+        new Thread(() -> {
+            java.io.File apk = new java.io.File(getCacheDir(), "update.apk");
+            try {
+                get(apkUrl, apk);
+                String want = text(sumUrl).trim().split("\\s+")[0].toLowerCase(Locale.ROOT);
+                if (!want.equals(sha256(apk))) { apk.delete(); ui(tr("Checksum does not match. Nothing was installed.")); return; }
+                runOnUiThread(() -> confirm(name, apk));
+            } catch (Exception e) { apk.delete(); ui(tr("Could not download the update.")); }
+        }).start();
+    }
+
+    void confirm(String name, java.io.File apk) {
+        new AlertDialog.Builder(this).setTitle(tr("Install {0}?", name)).setMessage(tr("The app is copied to Tinydroid and appears on the home screen.")).setNegativeButton(tr("Cancel"), null)
+            .setPositiveButton(tr("Install"), (x, w) -> new Thread(() -> {
+                try { tinydroid.Store.copy(apk, tinydroid.Store.fresh(new java.io.File("/data/app"), "application/vnd.android.package-archive", name)); ui(tr("Installed, see the home screen")); }
+                catch (Exception e) { ui(tr("Could not install the update.")); }
+                finally { apk.delete(); }
+            }).start()).show();
+    }
+
+    private void ui(String s) { runOnUiThread(() -> toast(s)); }
+
+    /** The text at an address; a missing one is a FileNotFoundException. */
+    static String text(String url) throws Exception {
+        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+        try {
+            c.setConnectTimeout(15000); c.setReadTimeout(30000);
+            c.setRequestProperty("Accept", "application/vnd.github+json"); c.setRequestProperty("User-Agent", "tinydroid/" + Prefs.VERSION);
+            int code = c.getResponseCode();
+            if (code == 404) throw new java.io.FileNotFoundException(url);
+            if (code != 200) throw new java.io.IOException("HTTP " + code);
+            java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+            try (java.io.InputStream in = c.getInputStream()) { byte[] buf = new byte[8192]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); }
+            return b.toString("UTF-8");
+        } finally { c.disconnect(); }
+    }
+
+    static void get(String url, java.io.File to) throws Exception {
+        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+        try {
+            c.setConnectTimeout(15000); c.setReadTimeout(60000); c.setRequestProperty("User-Agent", "tinydroid/" + Prefs.VERSION);
+            if (c.getResponseCode() != 200) throw new java.io.IOException("HTTP " + c.getResponseCode());
+            try (java.io.InputStream in = c.getInputStream(); java.io.OutputStream o = new java.io.FileOutputStream(to)) { byte[] b = new byte[8192]; int n; while ((n = in.read(b)) > 0) o.write(b, 0, n); }
+        } finally { c.disconnect(); }
+    }
+
+    static String sha256(java.io.File f) throws Exception {
+        java.security.MessageDigest d = java.security.MessageDigest.getInstance("SHA-256");
+        try (java.io.InputStream in = new java.io.FileInputStream(f)) { byte[] b = new byte[8192]; int n; while ((n = in.read(b)) > 0) d.update(b, 0, n); }
+        StringBuilder s = new StringBuilder(); for (byte x : d.digest()) s.append(String.format("%02x", x)); return s.toString();
     }
 
     /** True when version a (like 0.12.0) is higher than b, number by number. */
