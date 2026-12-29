@@ -1080,3 +1080,129 @@ Aplikasi ini macet saat dibuka.
 
 Go back to the home screen?
 Kembali ke beranda?
+
+Checking for updates...
+Memeriksa pembaruan...
+
+Tinydroid is up to date
+Tinydroid sudah versi terbaru
+
+No release has been published yet.
+Belum ada rilis yang diterbitkan.
+
+Could not check for updates.
+Pembaruan tidak dapat diperiksa.
+
+Tinydroid {0} is available
+Tinydroid {0} tersedia
+
+Release page
+Halaman rilis
+
+Downloads from GitHub and checks the checksum. Nothing is installed without your OK.
+Mengunduh dari GitHub dan memeriksa checksum. Tidak ada yang dipasang tanpa persetujuan Anda.
+
+Download
+Unduh
+
+This release has no checksum, so it is not installed here. Open the release page to get it.
+Rilis ini tidak punya checksum, jadi tidak dipasang di sini. Buka halaman rilis untuk mengunduhnya.
+
+Downloading...
+Mengunduh...
+
+Checksum does not match. Nothing was installed.
+Checksum tidak cocok. Tidak ada yang dipasang.
+
+Could not download the update.
+Pembaruan tidak dapat diunduh.
+
+Could not install the update.
+Pembaruan tidak dapat dipasang.
+
+Theme
+Tema
+
+Orientation
+Orientasi
+
+FPS
+FPS
+
+Game booster
+Penguat game
+
+Game booster on: games get more room
+Penguat game aktif: game mendapat lebih banyak ruang
+
+Game booster off
+Penguat game nonaktif
+
+Network
+Jaringan
+
+You are at Home
+Anda sudah di beranda
+
+Taskbar
+Bilah tugas
+
+Display
+Tampilan
+
+Density
+Kepadatan
+
+Applies now and stays after the app is opened again.
+Berlaku sekarang dan tetap setelah aplikasi dibuka lagi.
+
+Portrait
+Potret
+
+The screen is taller than it is wide, as on a phone.
+Layar lebih tinggi daripada lebarnya, seperti di ponsel.
+
+The screen is wider than it is tall, as on a desktop.
+Layar lebih lebar daripada tingginya, seperti di komputer.
+
+Fullscreen
+Layar penuh
+
+Hides the title bar and the footer.
+Menyembunyikan bilah judul dan bilah bawah.
+
+Auto
+Otomatis
+
+Light
+Terang
+
+Dark
+Gelap
+
+AMOLED black
+Hitam AMOLED
+
+Same as the theme button in the footer.
+Sama dengan tombol tema di bilah bawah.
+
+Footer
+Bilah bawah
+
+The buttons on both sides of the navbar. The navbar stays on.
+Tombol di kedua sisi navigasi bawah. Navigasi bawah tetap tampil.
+
+Network access
+Akses jaringan
+
+Apps may connect to the internet.
+Aplikasi boleh terhubung ke internet.
+
+Button in the taskbar that gives games more room.
+Tombol di bilah tugas yang memberi game lebih banyak ruang.
+
+Show statistics
+Tampilkan statistik
+
+RAM, cache and network traffic in the status bar.
+RAM, cache, dan lalu lintas jaringan di bilah status.
