@@ -99,9 +99,6 @@ public final class Prefs {
         once("told-lighter", tr("The graphics card can't keep up. The next time you open this game, its picture will be a little less sharp, so that it runs smoothly."));
     }
 
-    /** The version of this build; keep it in step with host/Cargo.toml. */
-    public static final String VERSION = "0.11.5";
-
     // ---- mode for games: no limit for memory, smooth pictures ----
     public static final String[] GAME = { "auto", "on", "off" };
     /** What was chosen: always, never, or for whatever is a game */
@@ -149,6 +146,17 @@ public final class Prefs {
     public static void setFlag(String k, boolean on) { put(k, on ? "1" : "0"); }
     public static String word(String k, String d) { return get(k, d); }
     public static void setWord(String k, String v) { put(k, v); }
+    /** The version of the program in this image: the first word of its stamp, which the host writes. */
+    public static String version() {
+        try (BufferedReader r = new BufferedReader(new FileReader("/system/etc/tinydroid.version"), 64)) {
+            String l = r.readLine();
+            if (l != null && !l.isEmpty()) return l.split(" ")[0];
+        } catch (IOException e) { }
+        return "unknown";
+    }
+    /** Fullscreen is a window state of the host, and the choice is kept with the other flags. */
+    public static boolean fullscreen() { return flag("fullscreen", false); }
+    public static void fullscreen(boolean on) { setFlag("fullscreen", on); Sys.host("full " + (on ? 1 : 0)); }
 
     /** Is it on? Only then there is no limit for memory. (A higher rate is no reason: feeds that move at 120 pictures a second need no more than at 60.) */
     public static boolean playing;
