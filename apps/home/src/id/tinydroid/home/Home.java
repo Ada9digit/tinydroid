@@ -141,7 +141,6 @@ public class Home extends Activity {
         }
         nav.addView(button("\u2039", tr("Back"), v -> finish()));
         nav.addView(button("\u25CB", tr("Home"), v -> toast(tr("You are at Home"))));
-        nav.addView(button("\u25A2", tr("Recents"), v -> toast(tr("Recents is not in this version"))));
         right.addView(button(task ? "\u25AC" : "\u25AC", tr("Taskbar"), v -> { Prefs.setFlag("taskbar", !Prefs.flag("taskbar", true)); recreate(); }));
         f.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
         f.addView(nav, new LinearLayout.LayoutParams(-2, -2));
