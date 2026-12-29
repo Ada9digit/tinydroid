@@ -28,6 +28,18 @@ public class Home extends Activity {
     Grid grid;
     TextView clock, date, used;
     Gauge gauge;
+    TextView statsLine;
+    /** Once a second: ask the host how many bytes came and went, and show the rate. */
+    final Runnable traffic = new Runnable() { long lastRx = -1, lastTx = -1; public void run() {
+        Sys.host("traffic");
+        if (statsLine != null && Prefs.flag("statsShow", true)) {
+            statsLine.setText(lastRx < 0 ? "" : "\u2193 " + kb(Prefs.rx - lastRx) + "/s   \u2191 " + kb(Prefs.tx - lastTx) + "/s");
+            statsLine.setVisibility(View.VISIBLE);
+        } else if (statsLine != null) statsLine.setVisibility(View.GONE);
+        lastRx = Prefs.rx; lastTx = Prefs.tx;
+        h.postDelayed(this, 1000);
+    } };
+    static String kb(long n) { return n < 1024 ? n + " B" : (n / 1024) + " KB"; }
     int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
     TextView text(float sp, int color, String font) { TextView t = new TextView(this); t.setTextSize(sp); t.setTextColor(color); t.setTypeface(Typeface.create(font, 0)); t.setIncludeFontPadding(false); return t; }
@@ -70,6 +82,10 @@ public class Home extends Activity {
         LinearLayout.LayoutParams ol = new LinearLayout.LayoutParams(0, -2, 1); ol.setMarginStart(dp(10)); ol.bottomMargin = dp(2);
         row.addView(of, ol);
         sheet.addView(row);
+        statsLine = text(13, dark ? 0xffa9b2c8 : 0xff4a5a78, "sans-serif");
+        statsLine.setPadding(dp(12), 0, dp(12), dp(4));
+        statsLine.setVisibility(Prefs.flag("statsShow", true) ? View.VISIBLE : View.GONE);
+        sheet.addView(statsLine);
         gauge = new Gauge(this);
         LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-1, dp(8)); gl.setMargins(dp(12), dp(10), dp(12), dp(10));
         sheet.addView(gauge, gl);
@@ -120,7 +136,7 @@ public class Home extends Activity {
             right.addView(button(Prefs.flag("gameBooster", false) ? "\u25B6" : "\u25B7", tr("Game booster"), v -> { Prefs.setFlag("gameBooster", !Prefs.flag("gameBooster", false)); toast(Prefs.flag("gameBooster", false) ? tr("Game booster on: games get more room") : tr("Game booster off")); recreate(); }));
             right.addView(button("\u2261", tr("Statistics"), v -> { Prefs.setFlag("statsShow", !Prefs.flag("statsShow", true)); recreate(); }));
             right.addView(button(Prefs.flag("net", true) ? "\u21C5" : "\u2715", tr("Network"), v -> { Prefs.setFlag("net", !Prefs.flag("net", true)); toast(Prefs.flag("net", true) ? tr("Network on") : tr("Network off")); recreate(); }));
-            right.addView(button("+", tr("Open APK"), v -> toast(tr("Open APK is not in this version"))));
+            right.addView(button("+", tr("Open APK"), v -> startActivity(new Intent(this, Files.class))));
             right.addView(button("\u26F6", tr("Full screen"), v -> { Prefs.fullscreen(!Prefs.flag("fullscreen", false)); recreate(); }));
         }
         nav.addView(button("\u2039", tr("Back"), v -> finish()));
@@ -146,8 +162,8 @@ public class Home extends Activity {
     }
     void toggleOrient() { Prefs.orient(Prefs.word("orient", "portrait").equals("portrait") ? "landscape" : "portrait"); recreate(); }
 
-    @Override protected void onResume() { super.onResume(); h.post(tick); h.post(meter); h.postDelayed(stats, Stats.ask() ? 200 : 1500); }
-    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); h.removeCallbacks(meter); h.removeCallbacks(stats); }
+    @Override protected void onResume() { super.onResume(); h.post(tick); h.post(meter); h.post(traffic); h.postDelayed(stats, Stats.ask() ? 200 : 1500); }
+    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); h.removeCallbacks(meter); h.removeCallbacks(stats); h.removeCallbacks(traffic); }
     @Override public void onBackPressed() { }
 
     final Runnable tick = new Runnable() { public void run() {

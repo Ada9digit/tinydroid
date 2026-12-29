@@ -4,6 +4,9 @@ use crate::os::sock::{self, Sock};
 use tinydroid_core::vfs::{here, seen, v4, At, SELF, SIX, WLAN};
 use std::collections::{HashMap, VecDeque};
 
+/// Bytes that came (0) and went (2) over all sockets since the host started; the taskbar reads them.
+pub static TOTAL: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
+
 const EAGAIN: i32 = 11;
 const EINPROGRESS: i32 = 115;
 #[derive(PartialEq, Clone, Copy, Debug)]
@@ -107,6 +110,7 @@ impl Net {
     pub fn send(&mut self, h: i32, b: &[u8], to: Option<(&[u8], u16)>) -> Result<usize, i32> {
         let n = self.put(h, b, to)?;
         self.count[2] += n as u64; self.count[3] += n.div_ceil(1400) as u64;
+        TOTAL[2].fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed);
         Ok(n)
     }
     fn put(&mut self, h: i32, b: &[u8], to: Option<(&[u8], u16)>) -> Result<usize, i32> {
@@ -134,7 +138,7 @@ impl Net {
         let (n, a) = sock::recv(s.fd, b, peek)?;
         let from = if s.udp { Some((inside(a, asks).to_vec(), a.1)) } else { None };
         self.busy();
-        if !peek { self.count[0] += n as u64; self.count[1] += n.div_ceil(1400) as u64; }
+        if !peek { self.count[0] += n as u64; self.count[1] += n.div_ceil(1400) as u64; TOTAL[0].fetch_add(n as u64, std::sync::atomic::Ordering::Relaxed); }
         Ok((n, from))
     }
     pub fn poll(&mut self, h: i32) -> u16 {

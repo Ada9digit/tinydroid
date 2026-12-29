@@ -150,6 +150,10 @@ public final class Prefs {
     public static void orient(String v) { if (!word("orient", "portrait").equals(v)) Sys.host("turn"); setWord("orient", v); }
     /** Density in dots per inch; 0 is the host's own. It is applied when the window is made again. */
     public static void dpi(int n) { setWord("dpi", "" + n); Sys.host("dpi " + n); }
+    /** Bytes that came and went since the host started, as the host last said. */
+    public static volatile long rx, tx;
+    /** From the host, after the app asked with traffic: "came went" in bytes. */
+    static void traffic(String s) { String[] p = s.split(" "); if (p.length == 2) { rx = Long.parseLong(p[0]); tx = Long.parseLong(p[1]); } }
     /** Fullscreen is a window state of the host. */
     public static void fullscreen(boolean on) { setFlag("fullscreen", on); Sys.host("full " + (on ? 1 : 0)); }
 
