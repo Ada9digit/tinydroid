@@ -147,6 +147,23 @@ public final class Prefs {
     public static String web() { return get("web", "auto"); }
     public static void web(String v) { put("web", v.equals("auto") ? null : v); }
 
+    /** Flags and words of the footer and the display: one name each, stored like the rest. */
+    public static boolean flag(String k, boolean d) { return get(k, d ? "1" : "0").equals("1"); }
+    public static void setFlag(String k, boolean on) { put(k, on ? "1" : "0"); }
+    public static String word(String k, String d) { return get(k, d); }
+    public static void setWord(String k, String v) { put(k, v); }
+    /** Density in dots per inch; 0 is the device's own. It is kept, and the device takes it when it starts again. */
+    public static void dpi(int n) { setWord("dpi", "" + n); Sys.host("dpi " + n); }
+    /** The version of the program in this image: the first word of its stamp, which the host writes. */
+    public static String version() {
+        try (BufferedReader r = new BufferedReader(new FileReader("/system/etc/tinydroid.version"), 64)) {
+            String l = r.readLine();
+            if (l != null && !l.isEmpty()) return l.split(" ")[0];
+        } catch (IOException e) { }
+        return "unknown";
+    }
+    /** Fullscreen is a window state of the host, and the choice is kept with the other flags. */
+
     /** Is it on? Only then there is no limit for memory. (A higher rate is no reason: feeds that move at 120 pictures a second need no more than at 60.) */
     public static boolean playing;
     private static boolean looks;

@@ -1140,3 +1140,9 @@ Press the key that is to be another one.
 
 Space
 空格
+
+Screen density
+屏幕密度
+
+Takes effect when Tinydroid is started again.
+下次启动 Tinydroid 后生效。
