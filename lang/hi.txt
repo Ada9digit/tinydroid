@@ -1,0 +1,1209 @@
+# Hindi
+#
+# Every text stands here in English first, and below it in this language.
+#
+# For another language, copy this file and name the copy after the language: de.txt, or pt-BR.txt for one country. Then write your words into the second line
+# of every pair. The first line stays as it is, because the program finds a text by it. What is missing here is shown in English.
+# "python3 tests/lang.py" tells what is missing, and what is not needed any more.
+#
+# {0} and {1} are places for a name or a number. They may stand in any order. {0|file|files} is the word that goes with the number {0}: the first one with 1,
+# the last one with all others. A language that has only one word for it just writes that. One that has more than two adds a pair with a rule, such as
+#   plurals
+#   *1 -*11 | *2 *3 *4 -*12 -*13 -*14
+# for Russian, and three words: {0|файл|файла|файлов}. *1 is every number that ends with 1, and 1 is only that one; - takes numbers out again.
+#
+# Lines that begin with # are notes like this one. Texts that Android has, too, are the ones that it has there (Android Open Source Project, see NOTICE).
+
+# ---- Used in many places ----
+
+Cancel
+रद्द करें
+
+OK
+ठीक है
+
+Done
+हो गया
+
+Close
+बंद करें
+
+Open
+खोलें
+
+Allow
+अनुमति दें
+
+Don't allow
+अनुमति न दें
+
+Install
+इंस्टॉल करें
+
+Installing
+इंस्टॉल हो रहा है
+
+Uninstall
+अनइंस्टॉल करें
+
+Delete
+मिटाएँ
+
+This can't be undone.
+यह वापस नहीं लाया जा सकता।
+
+Share
+साझा करें
+
+Open with
+इससे खोलें
+
+Open APK
+APK खोलें
+
+Settings
+सेटिंग्स
+
+# (the app that shows files)
+Files
+फ़ाइलें
+
+{0} {0|file|files}
+{0} फ़ाइल
+
+The file can't be read.
+फ़ाइल पढ़ी नहीं जा सकती।
+
+# (how full the storage is, and the name of the topmost folder)
+Storage
+स्टोरेज
+
+The storage may be full.
+स्टोरेज भरा हो सकता है।
+
+# ---- Home screen ----
+
+Apps
+ऐप्स
+
+RAM of the whole system, limit {0} MB
+पूरे सिस्टम की RAM, सीमा {0} MB
+
+Clear data
+डेटा साफ़ करें
+
+Cleared the data of {0}
+{0} का डेटा साफ़ किया गया
+
+This APK can't be read
+यह APK पढ़ी नहीं जा सकती
+
+# ---- Settings ----
+
+Automatic
+स्वचालित
+
+On
+चालू
+
+Off
+बंद
+
+Applies from the next app you open.
+आपके अगले खोले गए ऐप से लागू होगा।
+
+Frames per second (FPS)
+प्रति सेकंड फ़्रेम (FPS)
+
+Dynamic
+डायनामिक
+
+Only draws when something has changed, in step with the monitor (about 60). Uses the least power.
+केवल तब बनाता है जब कुछ बदलता है, मॉनिटर की गति के साथ (लगभग 60)। सबसे कम बिजली खर्च होती है।
+
+Less smooth, easiest on the CPU.
+कम चिकना, CPU पर सबसे हल्का।
+
+Right for most monitors.
+ज़्यादातर मॉनिटर के लिए सही।
+
+For monitors with 90 Hz or more.
+90 Hz या उससे ज़्यादा वाले मॉनिटर के लिए।
+
+For monitors with 120 Hz or more. Uses the most power.
+120 Hz या उससे ज़्यादा वाले मॉनिटर के लिए। सबसे ज़्यादा बिजली खर्च होती है।
+
+This is how movement looks with the choice above. If an app can't keep up with it, the number is divided evenly, such as 120 to 60, so that nothing stutters. Games are not divided: every frame is shown as soon as it is ready, and Unity games that usually stop at 60 go up to 90 or 120, too. If a game runs too fast, choose 60.
+ऊपर चुने गए विकल्प से गति ऐसी दिखेगी। अगर कोई ऐप इसके साथ नहीं चल पाता, तो संख्या बराबर हिस्सों में बाँट दी जाती है, जैसे 120 से 60, ताकि कुछ अटके नहीं। गेम नहीं बाँटे जाते: हर फ़्रेम तैयार होते ही दिखाया जाता है, और Unity गेम जो आमतौर पर 60 पर रुकते हैं, वे 90 या 120 तक जाते हैं। अगर कोई गेम बहुत तेज़ चले, तो 60 चुनें।
+
+Game mode
+गेम मोड
+
+Turns on by itself when a game is opened.
+किसी गेम के खुलते ही अपने-आप चालू हो जाता है।
+
+For all apps, not only games.
+सभी ऐप्स के लिए, सिर्फ़ गेम के लिए नहीं।
+
+Games use as little RAM as other apps.
+गेम भी दूसरे ऐप्स जितनी ही RAM इस्तेमाल करते हैं।
+
+In game mode RAM has no limit, and there are 60 frames per second unless something else is chosen above. All of this ends when the game is closed.
+गेम मोड में RAM पर कोई सीमा नहीं होती, और ऊपर कुछ और न चुना हो तो 60 फ़्रेम प्रति सेकंड होते हैं। गेम बंद होते ही यह सब खत्म हो जाता है।
+
+# (of the computer)
+Processor
+प्रोसेसर
+
+Several cores at once
+एक साथ कई कोर
+
+Apps that have a lot to compute use up to four cores and are done sooner. Turn this off if an app has problems with it. Applies from the next app you open.
+जो ऐप्स ज़्यादा गणना करते हैं, वे चार कोर तक इस्तेमाल करते हैं और जल्दी पूरे हो जाते हैं। अगर किसी ऐप में दिक्कत हो, तो इसे बंद करें। आपके अगले खोले गए ऐप से लागू होगा।
+
+Game graphics (OpenGL)
+गेम ग्राफ़िक्स (OpenGL)
+
+Graphics card
+ग्राफ़िक्स कार्ड
+
+The graphics card for games, the processor for other apps.
+गेम के लिए ग्राफ़िक्स कार्ड, बाकी ऐप्स के लिए प्रोसेसर।
+
+For all apps. The driver alone can use hundreds of MB of RAM.
+सभी ऐप्स के लिए। अकेला ड्राइवर सैकड़ों MB RAM ले सकता है।
+
+Uses the least RAM. Choose this if a game looks wrong.
+सबसे कम RAM इस्तेमाल होती है। अगर किसी गेम की तस्वीर गलत दिखे तो यह चुनें।
+
+Straight to the window
+सीधे विंडो में
+
+What the graphics card draws is shown without being copied first, which is faster. Turn this off if a game stays blank or flickers.
+ग्राफ़िक्स कार्ड जो बनाता है, वह पहले कॉपी किए बिना दिखाया जाता है, इसलिए यह तेज़ है। अगर गेम खाली रहे या झिलमिलाए तो इसे बंद करें।
+
+Web pages
+वेब पेज
+
+Chrome or Chromium of this computer runs without a window, and only while a web page can be seen in an app.
+इस कंप्यूटर का Chrome या Chromium बिना विंडो के चलता है, और सिर्फ़ तब जब कोई वेब पेज किसी ऐप में दिख रहा हो।
+
+Hidden ones, too
+छिपे हुए भी
+
+Also for apps that load pages in the background. Uses more RAM.
+उन ऐप्स के लिए भी जो पृष्ठभूमि में पेज लोड करते हैं। ज़्यादा RAM लेता है।
+
+Apps only get a button that opens the page in the computer's browser.
+ऐप्स को सिर्फ़ एक बटन मिलता है जो पेज को कंप्यूटर के ब्राउज़र में खोलता है।
+
+The number in the status bar does not include the RAM of this browser. It is shown separately, such as 38 MB + web 140 MB.
+स्टेटस बार की संख्या में इस ब्राउज़र की RAM शामिल नहीं है। वह अलग दिखाई जाती है, जैसे 38 MB + वेब 140 MB।
+
+Device
+डिवाइस
+
+Language and time
+भाषा और समय
+
+Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
+भाषा, क्षेत्र, समय क्षेत्र और घड़ी। जब तक आप कुछ न चुनें, ये इसी कंप्यूटर जैसे रहते हैं।
+
+Status bar
+स्टेटस बार
+
+Show FPS
+FPS दिखाएँ
+
+How many frames were really shown in the last second.
+पिछले एक सेकंड में वास्तव में कितने फ़्रेम दिखाए गए।
+
+Statistics
+आँकड़े
+
+Send statistics
+आँकड़े भेजें
+
+Once a day: a random ID, the version, Windows or Linux, the most RAM used, frames per second and the number of crashes. No names of apps, accounts or files.
+दिन में एक बार: एक रैंडम ID, संस्करण, Windows या Linux, सबसे ज़्यादा इस्तेमाल हुई RAM, प्रति सेकंड फ़्रेम और क्रैश की संख्या। ऐप, खाते या फ़ाइलों के नाम नहीं।
+
+Help improve Tinydroid?
+Tinydroid को बेहतर बनाने में मदद करें?
+
+Tinydroid can send a few numbers once a day: a random ID, its version, Windows or Linux, the most RAM it used, frames per second and the number of crashes. It never sends the names of your apps, your accounts or your files. You can change this in Settings.
+Tinydroid दिन में एक बार कुछ संख्याएँ भेज सकता है: एक रैंडम ID, उसका संस्करण, Windows या Linux, सबसे ज़्यादा इस्तेमाल हुई RAM, प्रति सेकंड फ़्रेम और क्रैश की संख्या। आपके ऐप्स के नाम, खाते या फ़ाइलें कभी नहीं भेजी जातीं। यह सेटिंग्स में बदला जा सकता है।
+
+Don't send
+न भेजें
+
+Cache in RAM
+RAM में कैश
+
+Temporary videos and pictures of apps are not written to the SSD. Applies from the next app you open.
+ऐप्स की अस्थायी वीडियो और तस्वीरें SSD पर नहीं लिखी जातीं। आपके अगले खोले गए ऐप से लागू होगा।
+
+Since Tinydroid was opened: {0} written to the SSD, {1} kept in RAM.
+Tinydroid खुलने के बाद से: SSD पर {0} लिखे गए, RAM में {1} रखे गए।
+
+# ---- Settings: language and time ----
+
+Language and region
+भाषा और क्षेत्र
+
+Same as the computer
+कंप्यूटर जैसा
+
+Same as the computer: {0}
+कंप्यूटर जैसा: {0}
+
+Choose a language
+भाषा चुनें
+
+Search languages
+भाषाएँ खोजें
+
+Time zone
+समय क्षेत्र
+
+Search cities
+शहर खोजें
+
+24-hour format
+24-घंटे का प्रारूप
+
+# ---- Files, and choosing one for an app ----
+
+Menu
+मेनू
+
+Downloads
+डाउनलोड
+
+Pictures
+चित्र
+
+Camera
+कैमरा
+
+Videos
+वीडियो
+
+Music
+संगीत
+
+Documents
+दस्तावेज़
+
+# (the folder that the device has in common with the computer it runs on)
+Computer
+कंप्यूटर
+
+No files here yet
+यहाँ अभी कोई फ़ाइल नहीं है
+
+This folder can't be read
+यह फ़ोल्डर पढ़ा नहीं जा सकता
+
+# (a time)
+today {0}
+आज {0}
+
+{0} selected
+{0} चुने गए
+
+Select
+चुनें
+
+Select all
+सभी चुनें
+
+Sort by name
+नाम से क्रमबद्ध करें
+
+Newest first
+नई पहले
+
+Largest first
+बड़ी पहले
+
+New folder
+नया फ़ोल्डर
+
+Folder name
+फ़ोल्डर का नाम
+
+Create
+बनाएँ
+
+The folder can't be created
+फ़ोल्डर नहीं बनाया जा सकता
+
+Rename
+नाम बदलें
+
+That name can't be used
+यह नाम इस्तेमाल नहीं हो सकता
+
+Copy
+कॉपी करें
+
+Copy here
+यहाँ कॉपी करें
+
+Copied
+कॉपी हो गया
+
+Move
+ले जाएँ
+
+Move here
+यहाँ ले जाएँ
+
+Moved
+ले जाया गया
+
+A folder can't be put inside itself
+फ़ोल्डर को उसी के अंदर नहीं रखा जा सकता
+
+Delete {0}?
+{0} मिटाएँ?
+
+Delete {0} {0|file|files}?
+{0} फ़ाइल मिटाएँ?
+
+Deleted
+मिटा दिया गया
+
+Still busy with the last task
+पिछला काम अभी चल रहा है
+
+Failed: {0}
+विफल: {0}
+
+Folders can't be shared
+फ़ोल्डर साझा नहीं किए जा सकते
+
+Open folder on the computer
+कंप्यूटर पर फ़ोल्डर खोलें
+
+Details
+विवरण
+
+Location: {0}
+स्थान: {0}
+
+Modified: {0}
+बदला गया: {0}
+
+# (how many things are in a folder)
+Items: {0}
+आइटम: {0}
+
+Size: {0}
+आकार: {0}
+
+Type: {0}
+प्रकार: {0}
+
+Free space: {0}
+खाली जगह: {0}
+
+This picture is too large or can't be read
+यह चित्र बहुत बड़ा है या पढ़ा नहीं जा सकता
+
+(Only the beginning is shown. The whole file has {0}.)
+(केवल शुरुआत दिखाई जा रही है। पूरी फ़ाइल {0} की है।)
+
+Choose a file
+फ़ाइल चुनें
+
+Choose a folder
+फ़ोल्डर चुनें
+
+Choose a picture
+चित्र चुनें
+
+Choose a video
+वीडियो चुनें
+
+Choose audio
+ऑडियो चुनें
+
+# (how many have been marked)
+Choose {0}
+{0} चुनें
+
+No more than {0}
+{0} से ज़्यादा नहीं
+
+Use this folder
+यह फ़ोल्डर इस्तेमाल करें
+
+Save to
+इसमें सहेजें
+
+Save
+सहेजें
+
+File name
+फ़ाइल का नाम
+
+Enter a name first
+पहले नाम लिखें
+
+Replace the file?
+फ़ाइल बदलें?
+
+{0} is already in this folder.
+{0} इस फ़ोल्डर में पहले से है।
+
+Replace
+बदलें
+
+Keep both
+दोनों रखें
+
+Can't write to this folder
+इस फ़ोल्डर में नहीं लिखा जा सकता
+
+Internal shared storage
+आंतरिक साझा स्टोरेज
+
+# ---- Installing apps ----
+
+Version {0}, {1}
+संस्करण {0}, {1}
+
+Install {0}?
+{0} इंस्टॉल करें?
+
+The app is copied to Tinydroid and appears on the home screen.
+ऐप Tinydroid में कॉपी होता है और होम स्क्रीन पर दिखता है।
+
+Installed, see the home screen
+इंस्टॉल हो गया, होम स्क्रीन पर देखें
+
+Install this app?
+यह ऐप इंस्टॉल करें?
+
+Update this app? Its data stays.
+यह ऐप अपडेट करें? इसका डेटा बना रहेगा।
+
+Update
+अपडेट करें
+
+Uninstall this app and delete its data?
+इस ऐप को अनइंस्टॉल करें और इसका डेटा मिटाएँ?
+
+Reading the file
+फ़ाइल पढ़ी जा रही है
+
+Installing {0}: {1}%
+{0} इंस्टॉल हो रहा है: {1}%
+
+Installing game data: {0}%
+गेम डेटा इंस्टॉल हो रहा है: {0}%
+
+Installed
+इंस्टॉल हो गया
+
+This app can't be installed
+यह ऐप इंस्टॉल नहीं किया जा सकता
+
+# (a reason follows, one of those below)
+Not installed. {0}
+इंस्टॉल नहीं हुआ। {0}
+
+The file is damaged, or it is not an APK.
+फ़ाइल खराब है, या APK नहीं है।
+
+This app only has code for other processors, not for arm64-v8a.
+इस ऐप में सिर्फ़ दूसरे प्रोसेसर के लिए कोड है, arm64-v8a के लिए नहीं।
+
+Its signature doesn't match the {0} that is already installed.
+इसका सिग्नेचर पहले से इंस्टॉल {0} से मेल नहीं खाता।
+
+Uninstall the old one first if you still want to install this one.
+अगर यह इंस्टॉल करना ज़रूरी है, तो पहले पुराना अनइंस्टॉल करें।
+
+The file is incomplete, or it is not an app package.
+फ़ाइल अधूरी है, या यह ऐप पैकेज नहीं है।
+
+The list of its contents is damaged.
+उसकी सामग्री की सूची खराब है।
+
+The package ends too early.
+पैकेज जल्दी खत्म हो जाता है।
+
+The package is incomplete or damaged.
+पैकेज अधूरा या खराब है।
+
+{0} can't be read from the package.
+पैकेज से {0} नहीं पढ़ा जा सकता।
+
+{0} is damaged.
+{0} खराब है।
+
+There is no app in it.
+इसमें कोई ऐप नहीं है।
+
+This is only a part of the app. Use the whole package (.xapk, .apks, .apkm).
+यह ऐप का सिर्फ़ एक हिस्सा है। पूरा पैकेज इस्तेमाल करें (.xapk, .apks, .apkm)।
+
+There isn't enough storage space: {0} needed, {1} free.
+पर्याप्त स्टोरेज जगह नहीं है: {0} चाहिए, {1} खाली है।
+
+{0} is no longer in the storage folder. Install the app again.
+{0} अब स्टोरेज फ़ोल्डर में नहीं है। ऐप फिर से इंस्टॉल करें।
+
+{0} can't be opened because the file is damaged. Install the app again.
+फ़ाइल खराब होने के कारण {0} नहीं खोला जा सकता। ऐप फिर से इंस्टॉल करें।
+
+There is no Play Store here
+यहाँ Play Store नहीं है
+
+This app is on Google Play, and Tinydroid has no Google Play. If it is open source, F-Droid may have it, too.
+यह ऐप Google Play पर है, और Tinydroid में Google Play नहीं है। अगर यह ओपन सोर्स है, तो शायद F-Droid पर भी हो।
+
+This page is on Google Play, and Tinydroid has no Google Play.
+यह पेज Google Play पर है, और Tinydroid में Google Play नहीं है।
+
+# (another app)
+Search in {0}
+{0} में खोजें
+
+Search on the F-Droid site
+F-Droid साइट पर खोजें
+
+Open in the computer's browser
+कंप्यूटर के ब्राउज़र में खोलें
+
+# ---- What an app may do ----
+
+Contacts
+संपर्क
+
+Calendar
+कैलेंडर
+
+SMS
+SMS
+
+Call logs
+कॉल लॉग
+
+Allow {0} to access your contacts?
+क्या {0} को आपके संपर्कों तक पहुँचने दें?
+
+Allow {0} to access your calendar?
+क्या {0} को आपके कैलेंडर तक पहुँचने दें?
+
+Allow {0} to send and view SMS messages?
+क्या {0} को SMS भेजने और देखने दें?
+
+Allow {0} to access your phone call logs?
+क्या {0} को आपके फ़ोन के कॉल लॉग तक पहुँचने दें?
+
+Allow {0} to see which apps are used and when?
+क्या {0} को यह देखने दें कि कौन-से ऐप्स और कब इस्तेमाल होते हैं?
+
+Allow {0} to display over other apps?
+क्या {0} को दूसरे ऐप्स के ऊपर दिखने दें?
+
+Allow {0} to change the settings of this device?
+क्या {0} को इस डिवाइस की सेटिंग्स बदलने दें?
+
+Allow {0} to install other apps?
+क्या {0} को दूसरे ऐप्स इंस्टॉल करने दें?
+
+Let {0} always run in the background?
+क्या {0} को हमेशा पृष्ठभूमि में चलने दें?
+
+Always run in the background
+हमेशा पृष्ठभूमि में चलें
+
+Set {0} as your default SMS app?
+{0} को आपका डिफ़ॉल्ट SMS ऐप बनाएँ?
+
+Set {0} as your default phone app?
+{0} को आपका डिफ़ॉल्ट फ़ोन ऐप बनाएँ?
+
+This app will be able to use SMS, contacts and call logs on this device.
+यह ऐप इस डिवाइस पर SMS, संपर्क और कॉल लॉग इस्तेमाल कर पाएगा।
+
+Current default: {0}
+अभी का डिफ़ॉल्ट: {0}
+
+Set as default
+डिफ़ॉल्ट बनाएँ
+
+Allow {0} to modify this item?
+क्या {0} को यह आइटम बदलने दें?
+
+Allow {0} to modify {1} {1|item|items}?
+क्या {0} को {1} आइटम बदलने दें?
+
+Allow {0} to move this item to trash?
+क्या {0} को यह आइटम ट्रैश में डालने दें?
+
+Allow {0} to move {1} {1|item|items} to trash?
+क्या {0} को {1} आइटम ट्रैश में डालने दें?
+
+Items in the trash are deleted after 30 days.
+ट्रैश के आइटम 30 दिन बाद मिटा दिए जाते हैं।
+
+Allow {0} to move this item out of trash?
+क्या {0} को यह आइटम ट्रैश से निकालने दें?
+
+Allow {0} to move {1} {1|item|items} out of trash?
+क्या {0} को {1} आइटम ट्रैश से निकालने दें?
+
+Allow {0} to delete this item?
+क्या {0} को यह आइटम मिटाने दें?
+
+Allow {0} to delete {1} {1|item|items}?
+क्या {0} को {1} आइटम मिटाने दें?
+
+Connection request
+कनेक्शन का अनुरोध
+
+{0} wants to set up a VPN connection that allows it to monitor network traffic. Only accept if you trust the source.
+{0} एक VPN कनेक्शन सेट करना चाहता है, जिससे वह नेटवर्क ट्रैफ़िक देख सके। केवल तभी स्वीकार करें जब आप स्रोत पर भरोसा करते हों।
+
+Can't record the screen
+स्क्रीन रिकॉर्ड नहीं की जा सकती
+
+{0} wants to record or share the screen. This device can't do that yet.
+{0} स्क्रीन रिकॉर्ड या साझा करना चाहता है। यह डिवाइस अभी ऐसा नहीं कर सकता।
+
+# ---- What an app asks for ----
+
+Add account
+खाता जोड़ें
+
+# (what kind of account)
+Add account: {0}
+खाता जोड़ें: {0}
+
+Choose an account for {0}
+{0} के लिए खाता चुनें
+
+No accounts
+कोई खाता नहीं
+
+{0} wants to use an account of this device, but there is none that fits.
+{0} इस डिवाइस का एक खाता इस्तेमाल करना चाहता है, लेकिन कोई उपयुक्त खाता नहीं है।
+
+No certificates
+कोई प्रमाणपत्र नहीं
+
+{0} asks for a certificate to sign in, but there is none on this device.
+{0} साइन इन के लिए प्रमाणपत्र माँगता है, लेकिन इस डिवाइस पर कोई नहीं है।
+
+Certificates can't be installed on this device.
+इस डिवाइस पर प्रमाणपत्र इंस्टॉल नहीं किए जा सकते।
+
+Choose a contact
+संपर्क चुनें
+
+There are no contacts on this device yet.
+इस डिवाइस पर अभी कोई संपर्क नहीं है।
+
+# (a list of sounds to choose from)
+Sounds
+ध्वनियाँ
+
+Default sound
+डिफ़ॉल्ट ध्वनि
+
+# (no sound at all)
+Silent
+मौन
+
+Ringtone
+रिंगटोन
+
+Notification sound
+सूचना ध्वनि
+
+Alarm sound
+अलार्म ध्वनि
+
+This picture can't be opened
+यह चित्र नहीं खोला जा सकता
+
+The picture can't be saved
+चित्र सहेजा नहीं जा सकता
+
+# ---- Sharing, printing, downloads ----
+
+Install the app
+ऐप इंस्टॉल करें
+
+It opens right after that
+उसके तुरंत बाद यह खुल जाता है
+
+Save to Files
+फ़ाइलों में सहेजें
+
+In the Downloads folder
+डाउनलोड फ़ोल्डर में
+
+Copy text
+टेक्स्ट कॉपी करें
+
+Text copied
+टेक्स्ट कॉपी हो गया
+
+Saved to Downloads: {0}
+डाउनलोड में सहेजा गया: {0}
+
+{0} {0|file|files} saved to Downloads
+{0} फ़ाइल डाउनलोड में सहेजी गई
+
+Print {0}
+{0} प्रिंट करें
+
+# (how the paper lies)
+Landscape
+लैंडस्केप
+
+Save as PDF
+PDF के रूप में सहेजें
+
+This can't be printed
+यह प्रिंट नहीं किया जा सकता
+
+Downloaded: {0}
+डाउनलोड हुआ: {0}
+
+Couldn't download {0}
+{0} डाउनलोड नहीं हो सका
+
+# ---- Short messages ----
+
+# (a button that takes all notifications away)
+Clear all
+सब साफ़ करें
+
+# (a button beside an answer to a notification)
+Send
+भेजें
+
+Volume {0}%
+वॉल्यूम {0}%
+
+# (a name in the list of apps that can open a page)
+Browser on the computer
+कंप्यूटर का ब्राउज़र
+
+No apps can perform this action.
+कोई भी ऐप यह काम नहीं कर सकता।
+
+{0} has no screen to open
+{0} के पास खोलने के लिए कोई स्क्रीन नहीं है
+
+Tinydroid has no settings page for this
+Tinydroid के पास इसके लिए सेटिंग्स पेज नहीं है
+
+This device can't make phone calls
+इस डिवाइस से कॉल नहीं की जा सकती
+
+This device has no camera
+इस डिवाइस में कैमरा नहीं है
+
+There is no SMS app yet
+अभी कोई SMS ऐप नहीं है
+
+There is no email app yet
+अभी कोई ईमेल ऐप नहीं है
+
+There is no clock app yet
+अभी कोई घड़ी ऐप नहीं है
+
+There is no calendar app yet
+अभी कोई कैलेंडर ऐप नहीं है
+
+This app only works in portrait
+यह ऐप सिर्फ़ पोर्ट्रेट में काम करता है
+
+This app only works in landscape
+यह ऐप सिर्फ़ लैंडस्केप में काम करता है
+
+Web pages are turned off in the settings
+वेब पेज सेटिंग्स में बंद हैं
+
+Web pages can't be shown here
+यहाँ वेब पेज नहीं दिखाए जा सकते
+
+This computer has no Chrome or Chromium
+इस कंप्यूटर पर Chrome या Chromium नहीं है
+
+Full screen. F11 brings the window back, Esc is still the back button. The other buttons appear when the mouse touches the bottom edge.
+फ़ुल स्क्रीन। F11 विंडो वापस लाता है, Esc अब भी बैक बटन है। माउस नीचे के किनारे को छूने पर बाकी बटन दिखते हैं।
+
+The next time you open this game, its picture will be sharper.
+अगली बार जब आप यह गेम खोलेंगे, तो इसकी तस्वीर ज़्यादा साफ़ होगी।
+
+The next time you open this game, its picture will be as sharp as the monitor. F11 brings the window back.
+अगली बार जब आप यह गेम खोलेंगे, तो इसकी तस्वीर मॉनिटर जितनी साफ़ होगी। F11 विंडो वापस लाता है।
+
+The graphics card can't keep up. The next time you open this game, its picture will be a little less sharp, so that it runs smoothly.
+ग्राफ़िक्स कार्ड का साथ नहीं मिल रहा। अगली बार जब आप यह गेम खोलेंगे, तो इसकी तस्वीर थोड़ी कम साफ़ होगी, ताकि यह सुचारु चले।
+
+The graphics card isn't used this time, because Tinydroid stopped unexpectedly last time.
+इस बार ग्राफ़िक्स कार्ड का इस्तेमाल नहीं हो रहा, क्योंकि पिछली बार Tinydroid अचानक बंद हो गया था।
+
+# ---- When an app has stopped ----
+
+# (an app, and why)
+{0} has stopped: {1}.
+{0} बंद हो गया: {1}।
+
+# (such a why)
+it closed itself (code {0})
+यह अपने-आप बंद हो गया (कोड {0})
+
+# (an app that has stopped)
+The home screen
+होम स्क्रीन
+
+{0} didn't respond and was opened again.
+{0} ने जवाब नहीं दिया और उसे फिर से खोला गया।
+
+The app stopped while opening (code {0}).
+ऐप खुलते समय बंद हो गया (कोड {0})।
+
+The app stopped because of an error.
+ऐप एक त्रुटि की वजह से बंद हो गया।
+
+The app stopped because of an error and was opened again.
+ऐप एक त्रुटि की वजह से बंद हुआ और उसे फिर से खोला गया।
+
+The app got stuck.
+ऐप अटक गया।
+
+The app got stuck and was opened again.
+ऐप अटक गया और उसे फिर से खोला गया।
+
+The details are in the storage folder, in the file tinydroid.log.
+विवरण स्टोरेज फ़ोल्डर में tinydroid.log फ़ाइल में है।
+
+# ---- The window on Windows, and the page of --serve ----
+
+Back
+वापस
+
+Home
+होम
+
+Network on
+नेटवर्क चालू
+
+Network off
+नेटवर्क बंद
+
+Dynamic FPS
+डायनामिक FPS
+
+# (a button that leaves the full screen)
+Window
+विंडो
+
+Full screen
+फ़ुल स्क्रीन
+
+Exit full screen
+फ़ुल स्क्रीन से बाहर निकलें
+
+Dynamic (follows the monitor, as needed)
+डायनामिक (ज़रूरत पड़ने पर मॉनिटर का अनुसरण करता है)
+
+Game mode: automatic
+गेम मोड: स्वचालित
+
+Game mode: on
+गेम मोड: चालू
+
+Game mode: off
+गेम मोड: बंद
+
+Rotate screen
+स्क्रीन घुमाएँ
+
+# (in the title of the window)
+game mode
+गेम मोड
+
+Tinydroid, opening...
+Tinydroid खुल रहा है...
+
+An app wants to open this page in the browser:
+एक ऐप इस पेज को ब्राउज़र में खोलना चाहता है:
+
+Android apps
+Android ऐप्स
+
+All files
+सभी फ़ाइलें
+
+Too many files at once. Drag in a few at a time, or the folder they are in.
+एक साथ बहुत सारी फ़ाइलें। कुछ-कुछ करके खींचें, या वह फ़ोल्डर खींचें जिसमें वे हैं।
+
+The file can't be opened.
+फ़ाइल नहीं खोली जा सकी।
+
+Copied to Downloads: {0}
+डाउनलोड में कॉपी हुआ: {0}
+
+{0} {0|file|files} copied to Downloads
+{0} फ़ाइल डाउनलोड में कॉपी हुई
+
+{0} can't be copied: {1}
+{0} कॉपी नहीं किया जा सकता: {1}
+
+The file can't be copied
+फ़ाइल कॉपी नहीं की जा सकी
+
+# (a folder)
+The file can't be copied to {0}
+फ़ाइल {0} में कॉपी नहीं की जा सकी
+
+# (a button that brings the keyboard)
+Keyboard
+कीबोर्ड
+
+Rotate
+घुमाएँ
+
+Frames per second
+प्रति सेकंड फ़्रेम
+
+Connecting
+जुड़ रहा है
+
+Disconnected, trying again
+कनेक्शन टूटा, फिर से कोशिश हो रही है
+
+Copying {0}
+{0} कॉपी हो रहा है
+
+{0} MB RAM, {1} MB of it can't be released
+{0} MB RAM, जिसमें से {1} MB जारी नहीं किया जा सकता
+
+browser for web pages: {0} MB
+वेब पेज के लिए ब्राउज़र: {0} MB
+
+Put the .apk file into {0}/data/app
+.apk फ़ाइल को {0}/data/app में रखें
+
+# ---- Starting ----
+
+Tinydroid is already running on this computer. A computer can only run one.
+Tinydroid इस कंप्यूटर पर पहले से चल रहा है। एक कंप्यूटर पर सिर्फ़ एक चल सकता है।
+
+Tinydroid is already running on this computer, as administrator. A computer can only run one.
+Tinydroid इस कंप्यूटर पर प्रशासक के रूप में पहले से चल रहा है। एक कंप्यूटर पर सिर्फ़ एक चल सकता है।
+
+Tinydroid is already running on this computer: without a window, for another user or in a sandbox. A computer can only run one.
+Tinydroid इस कंप्यूटर पर पहले से चल रहा है: बिना विंडो के, किसी दूसरे उपयोगकर्ता के लिए या सैंडबॉक्स में। एक कंप्यूटर पर सिर्फ़ एक चल सकता है।
+
+Tinydroid can't make sure that it is the only one on this computer: {0}
+Tinydroid पक्का नहीं कर सकता कि इस कंप्यूटर पर यही एक है: {0}
+
+Close that one first, then check again.
+पहले वह बंद करें, फिर दोबारा जाँचें।
+
+The Tinydroid that is open can't take files right now. Try again later.
+जो Tinydroid खुला है, वह अभी फ़ाइलें नहीं ले सकता। बाद में फिर कोशिश करें।
+
+The Tinydroid that was opened before is stuck.
+पहले खुला Tinydroid अटक गया है।
+
+End it and start again?
+उसे बंद करके फिर शुरू करें?
+
+The other Tinydroid doesn't close. End it in the Task Manager, then try again.
+दूसरा Tinydroid बंद नहीं हो रहा। उसे टास्क मैनेजर में बंद करें, फिर फिर से कोशिश करें।
+
+# (a version)
+Tinydroid {0} is still open.
+Tinydroid {0} अब भी खुला है।
+
+Another version of Tinydroid is still open.
+Tinydroid का एक दूसरा संस्करण अब भी खुला है।
+
+Close it and open Tinydroid {0}?
+उसे बंद करके Tinydroid {0} खोलें?
+
+The self-check needs two small test apps. Get {0} from the page where you got Tinydroid, unpack it into the folder of the program and try again.
+स्व-जाँच के लिए दो छोटे टेस्ट ऐप्स चाहिए। {0} को उस पेज से लें जहाँ से आपने Tinydroid लिया था, प्रोग्राम के फ़ोल्डर में अनज़िप करें, फिर से कोशिश करें।
+
+Tinydroid can't start.
+Tinydroid शुरू नहीं हो सकता।
+
+There is no file {0}.
+फ़ाइल {0} नहीं है।
+
+The folder "image" is missing. It belongs next to {0}.
+फ़ोल्डर "image" गायब है। यह {0} के बगल में होना चाहिए।
+
+Extract the whole ZIP file to a folder first, then start {0} from there.
+पहले पूरी ZIP फ़ाइल एक फ़ोल्डर में निकालें, फिर {0} को वहीं से शुरू करें।
+
+The folder "image" is from another version of Tinydroid and can't be adapted:
+फ़ोल्डर "image" Tinydroid के दूसरे संस्करण का है और इसे ढाला नहीं जा सकता:
+
+Extract the ZIP of this version into a new, empty folder, and move only the folder "storage" there.
+इस संस्करण की ZIP एक नए, खाली फ़ोल्डर में निकालें, और वहाँ सिर्फ़ फ़ोल्डर "storage" ले जाएँ।
+
+Tinydroid can't start itself again: {0}
+Tinydroid खुद को फिर से शुरू नहीं कर सकता: {0}
+
+Tinydroid stopped because of an error.
+Tinydroid एक त्रुटि की वजह से बंद हो गया।
+
+Tinydroid got stuck while starting.
+Tinydroid शुरू होते समय अटक गया।
+
+Close Tinydroid?
+Tinydroid बंद करें?
+
+This app isn't responding.
+यह ऐप जवाब नहीं दे रहा।
+
+Open it again? If not, Tinydroid keeps waiting.
+क्या इसे फिर से खोलें? अगर नहीं, तो Tinydroid इंतज़ार करता रहेगा।
+
+This app got stuck while opening.
+यह ऐप खुलते समय अटक गया।
+
+Go back to the home screen?
+होम स्क्रीन पर वापस जाएँ?
+
+Checking for updates...
+अपडेट जाँचे जा रहे हैं...
+
+Tinydroid is up to date
+Tinydroid नवीनतम है
+
+No release has been published yet.
+अभी कोई रिलीज़ प्रकाशित नहीं हुई है।
+
+Could not check for updates.
+अपडेट जाँचे नहीं जा सके।
+
+Tinydroid {0} is available
+Tinydroid {0} उपलब्ध है
+
+Release page
+रिलीज़ पेज
+
+Downloads from GitHub and checks the checksum. Nothing is installed without your OK.
+GitHub से डाउनलोड करता है और चेकसम जाँचता है। आपकी अनुमति के बिना कुछ इंस्टॉल नहीं होता।
+
+Download
+डाउनलोड करें
+
+This release has no checksum, so it is not installed here. Open the release page to get it.
+इस रिलीज़ में चेकसम नहीं है, इसलिए यहाँ इंस्टॉल नहीं होगी। इसे पाने के लिए रिलीज़ पेज खोलें।
+
+Downloading...
+डाउनलोड हो रहा है...
+
+Checksum does not match. Nothing was installed.
+चेकसम मेल नहीं खाता। कुछ इंस्टॉल नहीं हुआ।
+
+Could not download the update.
+अपडेट डाउनलोड नहीं हो सका।
+
+Could not install the update.
+अपडेट इंस्टॉल नहीं हो सका।
+
+Theme
+थीम
+
+Orientation
+दिशा
+
+FPS
+FPS
+
+Game booster
+गेम बूस्टर
+
+Game booster on: games get more room
+गेम बूस्टर चालू: गेम को ज़्यादा जगह मिलती है
+
+Game booster off
+गेम बूस्टर बंद
+
+Network
+नेटवर्क
+
+You are at Home
+आप पहले से होम पर हैं
+
+Taskbar
+टास्कबार
+
+Display
+डिस्प्ले
+
+Density
+घनत्व
+
+Applies now and stays after the app is opened again.
+अभी लागू होता है और ऐप फिर से खोलने पर भी बना रहता है।
+
+Portrait
+पोर्ट्रेट
+
+The screen is taller than it is wide, as on a phone.
+स्क्रीन फ़ोन की तरह चौड़ाई से ऊँची है।
+
+The screen is wider than it is tall, as on a desktop.
+स्क्रीन डेस्कटॉप की तरह ऊँचाई से चौड़ी है।
+
+Fullscreen
+फ़ुल स्क्रीन
+
+Hides the title bar and the footer.
+शीर्षक बार और फ़ुटर छिपाता है।
+
+Auto
+ऑटो
+
+Light
+लाइट
+
+Dark
+डार्क
+
+AMOLED black
+AMOLED काला
+
+Same as the theme button in the footer.
+फ़ुटर के थीम बटन जैसा ही।
+
+Footer
+फ़ुटर
+
+The buttons on both sides of the navbar. The navbar stays on.
+नेविगेशन बार के दोनों ओर के बटन। नेविगेशन बार चालू रहता है।
+
+Network access
+नेटवर्क एक्सेस
+
+Apps may connect to the internet.
+ऐप्स इंटरनेट से जुड़ सकते हैं।
+
+Button in the taskbar that gives games more room.
+टास्कबार का वह बटन जो गेम को ज़्यादा जगह देता है।
+
+Show statistics
+आँकड़े दिखाएँ
+
+RAM, cache and network traffic in the status bar.
+स्टेटस बार में RAM, कैश और नेटवर्क ट्रैफ़िक।
+

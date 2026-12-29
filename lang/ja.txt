@@ -1,0 +1,1209 @@
+# Japanese
+#
+# Every text stands here in English first, and below it in this language.
+#
+# For another language, copy this file and name the copy after the language: de.txt, or pt-BR.txt for one country. Then write your words into the second line
+# of every pair. The first line stays as it is, because the program finds a text by it. What is missing here is shown in English.
+# "python3 tests/lang.py" tells what is missing, and what is not needed any more.
+#
+# {0} and {1} are places for a name or a number. They may stand in any order. {0|file|files} is the word that goes with the number {0}: the first one with 1,
+# the last one with all others. A language that has only one word for it just writes that. One that has more than two adds a pair with a rule, such as
+#   plurals
+#   *1 -*11 | *2 *3 *4 -*12 -*13 -*14
+# for Russian, and three words: {0|файл|файла|файлов}. *1 is every number that ends with 1, and 1 is only that one; - takes numbers out again.
+#
+# Lines that begin with # are notes like this one. Texts that Android has, too, are the ones that it has there (Android Open Source Project, see NOTICE).
+
+# ---- Used in many places ----
+
+Cancel
+キャンセル
+
+OK
+OK
+
+Done
+完了
+
+Close
+閉じる
+
+Open
+開く
+
+Allow
+許可
+
+Don't allow
+許可しない
+
+Install
+インストール
+
+Installing
+インストール中
+
+Uninstall
+アンインストール
+
+Delete
+削除
+
+This can't be undone.
+この操作は元に戻せません。
+
+Share
+共有
+
+Open with
+アプリで開く
+
+Open APK
+APK を開く
+
+Settings
+設定
+
+# (the app that shows files)
+Files
+ファイル
+
+{0} {0|file|files}
+{0} ファイル
+
+The file can't be read.
+ファイルを読み込めません。
+
+# (how full the storage is, and the name of the topmost folder)
+Storage
+ストレージ
+
+The storage may be full.
+ストレージがいっぱいの可能性があります。
+
+# ---- Home screen ----
+
+Apps
+アプリ
+
+RAM of the whole system, limit {0} MB
+システム全体の RAM、上限 {0} MB
+
+Clear data
+データを消去
+
+Cleared the data of {0}
+{0} のデータを消去しました
+
+This APK can't be read
+この APK を読み込めません
+
+# ---- Settings ----
+
+Automatic
+自動
+
+On
+オン
+
+Off
+オフ
+
+Applies from the next app you open.
+次に開くアプリから適用されます。
+
+Frames per second (FPS)
+毎秒のフレーム数 (FPS)
+
+Dynamic
+ダイナミック
+
+Only draws when something has changed, in step with the monitor (about 60). Uses the least power.
+変化があるときだけ描画し、モニター（約 60 Hz）に合わせます。最も省電力です。
+
+Less smooth, easiest on the CPU.
+滑らかさは控えめですが、CPU への負担が最も少なくなります。
+
+Right for most monitors.
+ほとんどのモニターに適しています。
+
+For monitors with 90 Hz or more.
+90 Hz 以上のモニター向けです。
+
+For monitors with 120 Hz or more. Uses the most power.
+120 Hz 以上のモニター向けです。最も電力を使います。
+
+This is how movement looks with the choice above. If an app can't keep up with it, the number is divided evenly, such as 120 to 60, so that nothing stutters. Games are not divided: every frame is shown as soon as it is ready, and Unity games that usually stop at 60 go up to 90 or 120, too. If a game runs too fast, choose 60.
+選んだ設定での動きの例です。アプリがこの設定に追いつけない場合は、120 から 60 のように数字が均等に割られ、カクつかないようになります。ゲームは割られません。描画できた画面は順番にすぐ表示され、通常 60 で動く Unity のゲームは 90 や 120 にも上がります。ゲームが速すぎる場合は 60 を選んでください。
+
+Game mode
+ゲームモード
+
+Turns on by itself when a game is opened.
+ゲームを開くと自動的にオンになります。
+
+For all apps, not only games.
+ゲームだけでなく、すべてのアプリに適用されます。
+
+Games use as little RAM as other apps.
+ゲームも他のアプリと同じくらい少ない RAM で動きます。
+
+In game mode RAM has no limit, and there are 60 frames per second unless something else is chosen above. All of this ends when the game is closed.
+ゲームモード中は RAM に制限がなく、上で別の設定を選ばない限りフレームは毎秒 60 です。ゲームを閉じると、これらはすべて終わります。
+
+# (of the computer)
+Processor
+プロセッサー
+
+Several cores at once
+複数のコアを同時に使用
+
+Apps that have a lot to compute use up to four cores and are done sooner. Turn this off if an app has problems with it. Applies from the next app you open.
+計算の多いアプリは最大 4 コアを使い、より早く終わります。アプリに問題が出る場合はオフにしてください。次に開くアプリから適用されます。
+
+Game graphics (OpenGL)
+ゲームのグラフィックス (OpenGL)
+
+Graphics card
+グラフィックスカード
+
+The graphics card for games, the processor for other apps.
+ゲームはグラフィックスカード、他のアプリはプロセッサーを使います。
+
+For all apps. The driver alone can use hundreds of MB of RAM.
+すべてのアプリに適用されます。ドライバーだけで数百 MB の RAM を使うことがあります。
+
+Uses the least RAM. Choose this if a game looks wrong.
+RAM の使用量が最も少なくなります。ゲームの表示がおかしいときに選んでください。
+
+Straight to the window
+ウィンドウへ直接出力
+
+What the graphics card draws is shown without being copied first, which is faster. Turn this off if a game stays blank or flickers.
+グラフィックスカードが描いた画面を、コピーせずに直接表示します。そのため速くなります。ゲームの画面が真っ黒になったりちらついたりする場合はオフにしてください。
+
+Web pages
+ウェブページ
+
+Chrome or Chromium of this computer runs without a window, and only while a web page can be seen in an app.
+このコンピューターの Chrome または Chromium を、ウィンドウなしで動かします。ウェブページがアプリで表示されている間だけ動作します。
+
+Hidden ones, too
+非表示のものも
+
+Also for apps that load pages in the background. Uses more RAM.
+バックグラウンドでページを読み込むアプリも対象にします。RAM をより多く使います。
+
+Apps only get a button that opens the page in the computer's browser.
+アプリにはブラウザーでページを開くボタンだけが表示されます。
+
+The number in the status bar does not include the RAM of this browser. It is shown separately, such as 38 MB + web 140 MB.
+ステータスバーの数字にはブラウザーの RAM が含まれません。たとえば「38 MB + web 140 MB」のように別に表示されます。
+
+Device
+デバイス
+
+Language and time
+言語と時刻
+
+Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
+言語、地域、タイムゾーン、時計。何も選ばない限り、このコンピューターと同じです。
+
+Status bar
+ステータスバー
+
+Show FPS
+FPS を表示
+
+How many frames were really shown in the last second.
+直前の 1 秒間に実際に表示されたフレーム数です。
+
+Statistics
+統計
+
+Send statistics
+統計を送信
+
+Once a day: a random ID, the version, Windows or Linux, the most RAM used, frames per second and the number of crashes. No names of apps, accounts or files.
+1 日 1 回、ランダムな ID、バージョン、Windows か Linux か、最も多く使われた RAM、毎秒のフレーム数、クラッシュの回数を送ります。アプリ名、アカウント、ファイル名は送りません。
+
+Help improve Tinydroid?
+Tinydroid の改善に協力しますか？
+
+Tinydroid can send a few numbers once a day: a random ID, its version, Windows or Linux, the most RAM it used, frames per second and the number of crashes. It never sends the names of your apps, your accounts or your files. You can change this in Settings.
+Tinydroid は 1 日 1 回、いくつかの数字を送ることがあります。ランダムな ID、バージョン、Windows か Linux か、最も多く使った RAM、毎秒のフレーム数、クラッシュの回数です。アプリ名、アカウント、ファイルは決して送りません。設定から変更できます。
+
+Don't send
+送らない
+
+Cache in RAM
+RAM にキャッシュ
+
+Temporary videos and pictures of apps are not written to the SSD. Applies from the next app you open.
+アプリの一時的な動画や画像は SSD に書き込まれません。次に開くアプリから適用されます。
+
+Since Tinydroid was opened: {0} written to the SSD, {1} kept in RAM.
+Tinydroid を開いてから: SSD に {0} 書き込み、RAM に {1} 保持。
+
+# ---- Settings: language and time ----
+
+Language and region
+言語と地域
+
+Same as the computer
+コンピューターと同じ
+
+Same as the computer: {0}
+コンピューターと同じ: {0}
+
+Choose a language
+言語を選ぶ
+
+Search languages
+言語を検索
+
+Time zone
+タイムゾーン
+
+Search cities
+都市を検索
+
+24-hour format
+24 時間表示
+
+# ---- Files, and choosing one for an app ----
+
+Menu
+メニュー
+
+Downloads
+ダウンロード
+
+Pictures
+ピクチャ
+
+Camera
+カメラ
+
+Videos
+ビデオ
+
+Music
+ミュージック
+
+Documents
+ドキュメント
+
+# (the folder that the device has in common with the computer it runs on)
+Computer
+コンピューター
+
+No files here yet
+ここにはまだファイルがありません
+
+This folder can't be read
+このフォルダーは読み込めません
+
+# (a time)
+today {0}
+今日 {0}
+
+{0} selected
+{0} 件を選択中
+
+Select
+選択
+
+Select all
+すべて選択
+
+Sort by name
+名前順に並べる
+
+Newest first
+新しい順
+
+Largest first
+大きい順
+
+New folder
+新しいフォルダー
+
+Folder name
+フォルダー名
+
+Create
+作成
+
+The folder can't be created
+フォルダーを作成できません
+
+Rename
+名前を変更
+
+That name can't be used
+その名前は使えません
+
+Copy
+コピー
+
+Copy here
+ここにコピー
+
+Copied
+コピーしました
+
+Move
+移動
+
+Move here
+ここに移動
+
+Moved
+移動しました
+
+A folder can't be put inside itself
+フォルダーを自分自身の中に入れることはできません
+
+Delete {0}?
+{0} を削除しますか？
+
+Delete {0} {0|file|files}?
+{0} 個のファイルを削除しますか？
+
+Deleted
+削除しました
+
+Still busy with the last task
+前の作業がまだ終わっていません
+
+Failed: {0}
+失敗: {0}
+
+Folders can't be shared
+フォルダーは共有できません
+
+Open folder on the computer
+コンピューターでフォルダーを開く
+
+Details
+詳細
+
+Location: {0}
+場所: {0}
+
+Modified: {0}
+変更日時: {0}
+
+# (how many things are in a folder)
+Items: {0}
+項目数: {0}
+
+Size: {0}
+サイズ: {0}
+
+Type: {0}
+種類: {0}
+
+Free space: {0}
+空き容量: {0}
+
+This picture is too large or can't be read
+この画像は大きすぎるか、読み込めません
+
+(Only the beginning is shown. The whole file has {0}.)
+（先頭部分だけを表示しています。ファイル全体は {0} です。）
+
+Choose a file
+ファイルを選ぶ
+
+Choose a folder
+フォルダーを選ぶ
+
+Choose a picture
+画像を選ぶ
+
+Choose a video
+動画を選ぶ
+
+Choose audio
+音声を選ぶ
+
+# (how many have been marked)
+Choose {0}
+{0} 件を選ぶ
+
+No more than {0}
+最大 {0} 件まで
+
+Use this folder
+このフォルダーを使う
+
+Save to
+保存先
+
+Save
+保存
+
+File name
+ファイル名
+
+Enter a name first
+先に名前を入力してください
+
+Replace the file?
+ファイルを置き換えますか？
+
+{0} is already in this folder.
+{0} はこのフォルダーにすでにあります。
+
+Replace
+置き換え
+
+Keep both
+両方を残す
+
+Can't write to this folder
+このフォルダーには書き込めません
+
+Internal shared storage
+内部の共有ストレージ
+
+# ---- Installing apps ----
+
+Version {0}, {1}
+バージョン {0}、{1}
+
+Install {0}?
+{0} をインストールしますか？
+
+The app is copied to Tinydroid and appears on the home screen.
+アプリは Tinydroid にコピーされ、ホーム画面に表示されます。
+
+Installed, see the home screen
+インストールしました。ホーム画面で確認してください
+
+Install this app?
+このアプリをインストールしますか？
+
+Update this app? Its data stays.
+このアプリを更新しますか？データは残ります。
+
+Update
+更新
+
+Uninstall this app and delete its data?
+このアプリをアンインストールし、データも削除しますか？
+
+Reading the file
+ファイルを読み込んでいます
+
+Installing {0}: {1}%
+{0} をインストール中: {1}%
+
+Installing game data: {0}%
+ゲームデータをインストール中: {0}%
+
+Installed
+インストールしました
+
+This app can't be installed
+このアプリはインストールできません
+
+# (a reason follows, one of those below)
+Not installed. {0}
+インストールされていません。{0}
+
+The file is damaged, or it is not an APK.
+ファイルが壊れているか、APK ではありません。
+
+This app only has code for other processors, not for arm64-v8a.
+このアプリは arm64-v8a 用ではなく、他のプロセッサー用のコードしかありません。
+
+Its signature doesn't match the {0} that is already installed.
+署名が、すでにインストールされている {0} と一致しません。
+
+Uninstall the old one first if you still want to install this one.
+このアプリをインストールしたい場合は、先に古いものをアンインストールしてください。
+
+The file is incomplete, or it is not an app package.
+ファイルが不完全か、アプリのパッケージではありません。
+
+The list of its contents is damaged.
+内容の一覧が壊れています。
+
+The package ends too early.
+パッケージが途中で終わっています。
+
+The package is incomplete or damaged.
+パッケージが不完全か、壊れています。
+
+{0} can't be read from the package.
+パッケージから {0} を読み込めません。
+
+{0} is damaged.
+{0} は壊れています。
+
+There is no app in it.
+中にアプリがありません。
+
+This is only a part of the app. Use the whole package (.xapk, .apks, .apkm).
+これはアプリの一部だけです。完全なパッケージ（.xapk、.apks、.apkm）を使ってください。
+
+There isn't enough storage space: {0} needed, {1} free.
+ストレージの空き容量が足りません。必要: {0}、空き: {1}。
+
+{0} is no longer in the storage folder. Install the app again.
+{0} はストレージのフォルダーにもうありません。アプリを再インストールしてください。
+
+{0} can't be opened because the file is damaged. Install the app again.
+ファイルが壊れているため {0} を開けません。アプリを再インストールしてください。
+
+There is no Play Store here
+ここには Play ストアがありません
+
+This app is on Google Play, and Tinydroid has no Google Play. If it is open source, F-Droid may have it, too.
+このアプリは Google Play にあり、Tinydroid には Google Play がありません。オープンソースなら F-Droid にもあるかもしれません。
+
+This page is on Google Play, and Tinydroid has no Google Play.
+このページは Google Play にあり、Tinydroid には Google Play がありません。
+
+# (another app)
+Search in {0}
+{0} で検索
+
+Search on the F-Droid site
+F-Droid のサイトで検索
+
+Open in the computer's browser
+コンピューターのブラウザーで開く
+
+# ---- What an app may do ----
+
+Contacts
+連絡先
+
+Calendar
+カレンダー
+
+SMS
+SMS
+
+Call logs
+通話履歴
+
+Allow {0} to access your contacts?
+{0} が連絡先にアクセスすることを許可しますか？
+
+Allow {0} to access your calendar?
+{0} がカレンダーにアクセスすることを許可しますか？
+
+Allow {0} to send and view SMS messages?
+{0} が SMS を送受信して表示することを許可しますか？
+
+Allow {0} to access your phone call logs?
+{0} が通話履歴にアクセスすることを許可しますか？
+
+Allow {0} to see which apps are used and when?
+{0} がどのアプリをいつ使ったかを見ることを許可しますか？
+
+Allow {0} to display over other apps?
+{0} が他のアプリの上に表示されることを許可しますか？
+
+Allow {0} to change the settings of this device?
+{0} がこのデバイスの設定を変更することを許可しますか？
+
+Allow {0} to install other apps?
+{0} が他のアプリをインストールすることを許可しますか？
+
+Let {0} always run in the background?
+{0} を常にバックグラウンドで実行することを許可しますか？
+
+Always run in the background
+常にバックグラウンドで実行
+
+Set {0} as your default SMS app?
+{0} を既定の SMS アプリに設定しますか？
+
+Set {0} as your default phone app?
+{0} を既定の電話アプリに設定しますか？
+
+This app will be able to use SMS, contacts and call logs on this device.
+このアプリは、このデバイスの SMS、連絡先、通話履歴を使えるようになります。
+
+Current default: {0}
+現在の既定: {0}
+
+Set as default
+既定に設定
+
+Allow {0} to modify this item?
+{0} がこの項目を変更することを許可しますか？
+
+Allow {0} to modify {1} {1|item|items}?
+{0} が {1} 件の項目を変更することを許可しますか？
+
+Allow {0} to move this item to trash?
+{0} がこの項目をゴミ箱に移動することを許可しますか？
+
+Allow {0} to move {1} {1|item|items} to trash?
+{0} が {1} 件の項目をゴミ箱に移動することを許可しますか？
+
+Items in the trash are deleted after 30 days.
+ゴミ箱の項目は 30 日後に削除されます。
+
+Allow {0} to move this item out of trash?
+{0} がこの項目をゴミ箱から戻すことを許可しますか？
+
+Allow {0} to move {1} {1|item|items} out of trash?
+{0} が {1} 件の項目をゴミ箱から戻すことを許可しますか？
+
+Allow {0} to delete this item?
+{0} がこの項目を削除することを許可しますか？
+
+Allow {0} to delete {1} {1|item|items}?
+{0} が {1} 件の項目を削除することを許可しますか？
+
+Connection request
+接続の要求
+
+{0} wants to set up a VPN connection that allows it to monitor network traffic. Only accept if you trust the source.
+{0} はネットワークのトラフィックを監視できる VPN 接続を設定しようとしています。送信元を信頼できる場合のみ承諾してください。
+
+Can't record the screen
+画面を録画できません
+
+{0} wants to record or share the screen. This device can't do that yet.
+{0} が画面を録画または共有しようとしています。このデバイスはまだそれに対応していません。
+
+# ---- What an app asks for ----
+
+Add account
+アカウントを追加
+
+# (what kind of account)
+Add account: {0}
+アカウントを追加: {0}
+
+Choose an account for {0}
+{0} に使うアカウントを選ぶ
+
+No accounts
+アカウントがありません
+
+{0} wants to use an account of this device, but there is none that fits.
+{0} はこのデバイスのアカウントを使おうとしていますが、合うものがありません。
+
+No certificates
+証明書がありません
+
+{0} asks for a certificate to sign in, but there is none on this device.
+{0} はサインインに証明書を求めていますが、このデバイスには入っていません。
+
+Certificates can't be installed on this device.
+証明書はこのデバイスにインストールできません。
+
+Choose a contact
+連絡先を選ぶ
+
+There are no contacts on this device yet.
+このデバイスにはまだ連絡先がありません。
+
+# (a list of sounds to choose from)
+Sounds
+サウンド
+
+Default sound
+既定のサウンド
+
+# (no sound at all)
+Silent
+サイレント
+
+Ringtone
+着信音
+
+Notification sound
+通知音
+
+Alarm sound
+アラーム音
+
+This picture can't be opened
+この画像は開けません
+
+The picture can't be saved
+画像を保存できません
+
+# ---- Sharing, printing, downloads ----
+
+Install the app
+アプリをインストール
+
+It opens right after that
+そのあとすぐに開きます
+
+Save to Files
+ファイルに保存
+
+In the Downloads folder
+ダウンロード フォルダーに入ります
+
+Copy text
+テキストをコピー
+
+Text copied
+テキストをコピーしました
+
+Saved to Downloads: {0}
+ダウンロードに保存しました: {0}
+
+{0} {0|file|files} saved to Downloads
+{0} 件のファイルをダウンロードに保存しました
+
+Print {0}
+{0} を印刷
+
+# (how the paper lies)
+Landscape
+横向き
+
+Save as PDF
+PDF として保存
+
+This can't be printed
+印刷できません
+
+Downloaded: {0}
+ダウンロードしました: {0}
+
+Couldn't download {0}
+{0} をダウンロードできませんでした
+
+# ---- Short messages ----
+
+# (a button that takes all notifications away)
+Clear all
+すべて消去
+
+# (a button beside an answer to a notification)
+Send
+送信
+
+Volume {0}%
+音量 {0}%
+
+# (a name in the list of apps that can open a page)
+Browser on the computer
+コンピューターのブラウザー
+
+No apps can perform this action.
+この操作を実行できるアプリはありません。
+
+{0} has no screen to open
+{0} には開く画面がありません
+
+Tinydroid has no settings page for this
+Tinydroid にはこの設定ページがありません
+
+This device can't make phone calls
+このデバイスでは電話をかけられません
+
+This device has no camera
+このデバイスにカメラはありません
+
+There is no SMS app yet
+SMS アプリはまだありません
+
+There is no email app yet
+メールアプリはまだありません
+
+There is no clock app yet
+時計アプリはまだありません
+
+There is no calendar app yet
+カレンダーアプリはまだありません
+
+This app only works in portrait
+このアプリは縦向きでしか動きません
+
+This app only works in landscape
+このアプリは横向きでしか動きません
+
+Web pages are turned off in the settings
+ウェブページは設定でオフになっています
+
+Web pages can't be shown here
+ここではウェブページを表示できません
+
+This computer has no Chrome or Chromium
+このコンピューターには Chrome も Chromium もありません
+
+Full screen. F11 brings the window back, Esc is still the back button. The other buttons appear when the mouse touches the bottom edge.
+全画面表示。F11 でウィンドウに戻ります。Esc は引き続き戻るボタンです。マウスを画面下の端に当てると、他のボタンが表示されます。
+
+The next time you open this game, its picture will be sharper.
+次回このゲームを開くと、画像がよりシャープになります。
+
+The next time you open this game, its picture will be as sharp as the monitor. F11 brings the window back.
+次回このゲームを開くと、画像がモニターと同じくらいシャープになります。F11 でウィンドウに戻ります。
+
+The graphics card can't keep up. The next time you open this game, its picture will be a little less sharp, so that it runs smoothly.
+グラフィックスカードが追いつきません。次回このゲームを開くと、スムーズに動くように画像が少しだけシャープさを抑えられます。
+
+The graphics card isn't used this time, because Tinydroid stopped unexpectedly last time.
+前回 Tinydroid が予期せず停止したため、今回はグラフィックスカードを使いません。
+
+# ---- When an app has stopped ----
+
+# (an app, and why)
+{0} has stopped: {1}.
+{0} が停止しました: {1}。
+
+# (such a why)
+it closed itself (code {0})
+（コード {0}）で自分で閉じました
+
+# (an app that has stopped)
+The home screen
+ホーム画面
+
+{0} didn't respond and was opened again.
+{0} が応答しなかったため、再度開きました。
+
+The app stopped while opening (code {0}).
+アプリは開いている途中で停止しました（コード {0}）。
+
+The app stopped because of an error.
+アプリはエラーのため停止しました。
+
+The app stopped because of an error and was opened again.
+アプリはエラーのため停止し、再度開きました。
+
+The app got stuck.
+アプリが固まりました。
+
+The app got stuck and was opened again.
+アプリが固まり、再度開きました。
+
+The details are in the storage folder, in the file tinydroid.log.
+詳細はストレージのフォルダーにある tinydroid.log ファイルに書かれています。
+
+# ---- The window on Windows, and the page of --serve ----
+
+Back
+戻る
+
+Home
+ホーム
+
+Network on
+ネットワーク オン
+
+Network off
+ネットワーク オフ
+
+Dynamic FPS
+ダイナミック FPS
+
+# (a button that leaves the full screen)
+Window
+ウィンドウ
+
+Full screen
+全画面
+
+Exit full screen
+ウィンドウに戻る
+
+Dynamic (follows the monitor, as needed)
+ダイナミック（モニターに合わせて必要なときだけ）
+
+Game mode: automatic
+ゲームモード: 自動
+
+Game mode: on
+ゲームモード: オン
+
+Game mode: off
+ゲームモード: オフ
+
+Rotate screen
+画面を回転
+
+# (in the title of the window)
+game mode
+ゲームモード
+
+Tinydroid, opening...
+Tinydroid を開いています...
+
+An app wants to open this page in the browser:
+あるアプリがこのページをブラウザーで開こうとしています:
+
+Android apps
+Android アプリ
+
+All files
+すべてのファイル
+
+Too many files at once. Drag in a few at a time, or the folder they are in.
+一度に多すぎるファイルです。数個ずつドラッグするか、そのファイルがあるフォルダーをドラッグしてください。
+
+The file can't be opened.
+ファイルを開けません。
+
+Copied to Downloads: {0}
+ダウンロードにコピーしました: {0}
+
+{0} {0|file|files} copied to Downloads
+{0} 件のファイルをダウンロードにコピーしました
+
+{0} can't be copied: {1}
+{0} はコピーできません: {1}
+
+The file can't be copied
+ファイルをコピーできません
+
+# (a folder)
+The file can't be copied to {0}
+{0} にファイルをコピーできません
+
+# (a button that brings the keyboard)
+Keyboard
+キーボード
+
+Rotate
+回転
+
+Frames per second
+毎秒のフレーム数
+
+Connecting
+接続中
+
+Disconnected, trying again
+切断されました。再試行しています
+
+Copying {0}
+{0} をコピー中
+
+{0} MB RAM, {1} MB of it can't be released
+RAM {0} MB、そのうち {1} MB は解放できません
+
+browser for web pages: {0} MB
+ウェブページ用ブラウザー: {0} MB
+
+Put the .apk file into {0}/data/app
+.apk ファイルを {0}/data/app に入れてください
+
+# ---- Starting ----
+
+Tinydroid is already running on this computer. A computer can only run one.
+Tinydroid はこのコンピューターですでに実行中です。1 台のコンピューターで実行できるのは 1 つだけです。
+
+Tinydroid is already running on this computer, as administrator. A computer can only run one.
+Tinydroid はこのコンピューターですでに管理者として実行中です。1 台のコンピューターで実行できるのは 1 つだけです。
+
+Tinydroid is already running on this computer: without a window, for another user or in a sandbox. A computer can only run one.
+Tinydroid はこのコンピューターですでに実行中です。ウィンドウなし、別のユーザー、またはサンドボックス内です。1 台のコンピューターで実行できるのは 1 つだけです。
+
+Tinydroid can't make sure that it is the only one on this computer: {0}
+Tinydroid はこのコンピューターで唯一の実行中のものか確認できません: {0}
+
+Close that one first, then check again.
+先に既存のものを閉じてから、もう一度確認してください。
+
+The Tinydroid that is open can't take files right now. Try again later.
+開いている Tinydroid は今ファイルを受け取れません。あとでもう一度試してください。
+
+The Tinydroid that was opened before is stuck.
+以前開いた Tinydroid が固まっています。
+
+End it and start again?
+終了して、もう一度起動しますか？
+
+The other Tinydroid doesn't close. End it in the Task Manager, then try again.
+もう一方の Tinydroid が終了しません。タスクマネージャーで終了してから、もう一度試してください。
+
+# (a version)
+Tinydroid {0} is still open.
+Tinydroid {0} がまだ開いています。
+
+Another version of Tinydroid is still open.
+別のバージョンの Tinydroid がまだ開いています。
+
+Close it and open Tinydroid {0}?
+それを閉じて Tinydroid {0} を開きますか？
+
+The self-check needs two small test apps. Get {0} from the page where you got Tinydroid, unpack it into the folder of the program and try again.
+自己診断には小さなテストアプリが 2 つ必要です。Tinydroid を入手したページから {0} を取得し、プログラムのフォルダーに展開してから、もう一度試してください。
+
+Tinydroid can't start.
+Tinydroid を起動できません。
+
+There is no file {0}.
+ファイル {0} がありません。
+
+The folder "image" is missing. It belongs next to {0}.
+フォルダー "image" がありません。{0} と同じ場所に必要です。
+
+Extract the whole ZIP file to a folder first, then start {0} from there.
+まず ZIP 全体をフォルダーに展開してから、そのフォルダーから {0} を起動してください。
+
+The folder "image" is from another version of Tinydroid and can't be adapted:
+フォルダー "image" は別のバージョンの Tinydroid のもので、合わせることができません:
+
+Extract the ZIP of this version into a new, empty folder, and move only the folder "storage" there.
+このバージョンの ZIP を新しい空のフォルダーに展開し、フォルダー "storage" だけをそこへ移動してください。
+
+Tinydroid can't start itself again: {0}
+Tinydroid を再び起動できません: {0}
+
+Tinydroid stopped because of an error.
+Tinydroid はエラーのため停止しました。
+
+Tinydroid got stuck while starting.
+Tinydroid は起動中に固まりました。
+
+Close Tinydroid?
+Tinydroid を閉じますか？
+
+This app isn't responding.
+このアプリは応答していません。
+
+Open it again? If not, Tinydroid keeps waiting.
+アプリをもう一度開きますか？そうしない場合、Tinydroid は待ち続けます。
+
+This app got stuck while opening.
+このアプリは開いている途中で固まりました。
+
+Go back to the home screen?
+ホーム画面に戻りますか？
+
+Checking for updates...
+アップデートを確認しています...
+
+Tinydroid is up to date
+Tinydroid は最新です
+
+No release has been published yet.
+まだリリースが公開されていません。
+
+Could not check for updates.
+アップデートを確認できませんでした。
+
+Tinydroid {0} is available
+Tinydroid {0} が利用できます
+
+Release page
+リリースページ
+
+Downloads from GitHub and checks the checksum. Nothing is installed without your OK.
+GitHub からダウンロードし、チェックサムを確認します。あなたの許可なしにはインストールされません。
+
+Download
+ダウンロード
+
+This release has no checksum, so it is not installed here. Open the release page to get it.
+このリリースにはチェックサムがないため、ここではインストールされません。リリースページを開いて入手してください。
+
+Downloading...
+ダウンロード中...
+
+Checksum does not match. Nothing was installed.
+チェックサムが一致しません。何もインストールされませんでした。
+
+Could not download the update.
+アップデートをダウンロードできませんでした。
+
+Could not install the update.
+アップデートをインストールできませんでした。
+
+Theme
+テーマ
+
+Orientation
+向き
+
+FPS
+FPS
+
+Game booster
+ゲームブースター
+
+Game booster on: games get more room
+ゲームブースター オン: ゲームにより多くの空きを与えます
+
+Game booster off
+ゲームブースター オフ
+
+Network
+ネットワーク
+
+You are at Home
+すでにホームにいます
+
+Taskbar
+タスクバー
+
+Display
+表示
+
+Density
+密度
+
+Applies now and stays after the app is opened again.
+今すぐ適用され、アプリを再度開いても維持されます。
+
+Portrait
+縦向き
+
+The screen is taller than it is wide, as on a phone.
+画面は横幅より高さがあり、スマートフォンのようです。
+
+The screen is wider than it is tall, as on a desktop.
+画面は高さより横幅があり、デスクトップのようです。
+
+Fullscreen
+全画面
+
+Hides the title bar and the footer.
+タイトルバーとフッターを隠します。
+
+Auto
+自動
+
+Light
+ライト
+
+Dark
+ダーク
+
+AMOLED black
+AMOLED ブラック
+
+Same as the theme button in the footer.
+フッターのテーマボタンと同じです。
+
+Footer
+フッター
+
+The buttons on both sides of the navbar. The navbar stays on.
+ナビゲーションバーの両側のボタンです。ナビゲーションバーは表示されたままです。
+
+Network access
+ネットワークへのアクセス
+
+Apps may connect to the internet.
+アプリがインターネットに接続できます。
+
+Button in the taskbar that gives games more room.
+タスクバーにあるボタンで、ゲームにより多くの空きを与えます。
+
+Show statistics
+統計を表示
+
+RAM, cache and network traffic in the status bar.
+ステータスバーに RAM、キャッシュ、ネットワーク通信量を表示します。
+
