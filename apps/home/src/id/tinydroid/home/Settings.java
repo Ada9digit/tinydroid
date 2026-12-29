@@ -70,6 +70,8 @@ public class Settings extends Activity {
         l.addView(t);
         section(l, tr("Device"));
         row(l, tr("Language and time"), tr("Language, region, time zone and clock. Until you choose something, they are the same as on this computer."), false, null, () -> startActivity(new android.content.Intent().setClassName("android", "tinydroid.Place")));
+        row(l, tr("Portrait"), tr("The screen is taller than it is wide, as on a phone."), true, () -> !Prefs.landscape(), () -> Prefs.landscape(false));
+        row(l, tr("Landscape"), tr("The screen is wider than it is tall, as on a desktop."), true, () -> Prefs.landscape(), () -> Prefs.landscape(true));
         section(l, tr("Status bar"));
         row(l, tr("Show FPS"), tr("How many frames were really shown in the last second."), false, Prefs::meter, () -> Prefs.meter(!Prefs.meter()));
         if (Stats.can()) {
