@@ -1,0 +1,1209 @@
+# Afrikaans
+#
+# Every text stands here in English first, and below it in this language.
+#
+# For another language, copy this file and name the copy after the language: de.txt, or pt-BR.txt for one country. Then write your words into the second line
+# of every pair. The first line stays as it is, because the program finds a text by it. What is missing here is shown in English.
+# "python3 tests/lang.py" tells what is missing, and what is not needed any more.
+#
+# {0} and {1} are places for a name or a number. They may stand in any order. {0|file|files} is the word that goes with the number {0}: the first one with 1,
+# the last one with all others. A language that has only one word for it just writes that. One that has more than two adds a pair with a rule, such as
+#   plurals
+#   *1 -*11 | *2 *3 *4 -*12 -*13 -*14
+# for Russian, and three words: {0|файл|файла|файлов}. *1 is every number that ends with 1, and 1 is only that one; - takes numbers out again.
+#
+# Lines that begin with # are notes like this one. Texts that Android has, too, are the ones that it has there (Android Open Source Project, see NOTICE).
+
+# ---- Used in many places ----
+
+Cancel
+Kanselleer
+
+OK
+OK
+
+Done
+Klaar
+
+Close
+Maak toe
+
+Open
+Maak oop
+
+Allow
+Laat toe
+
+Don't allow
+Moenie toelaat nie
+
+Install
+Installeer
+
+Installing
+Installeer tans
+
+Uninstall
+Verwyder installasie
+
+Delete
+Vee uit
+
+This can't be undone.
+Dit kan nie ongedaan gemaak word nie.
+
+Share
+Deel
+
+Open with
+Maak oop met
+
+Open APK
+Maak APK oop
+
+Settings
+Instellings
+
+# (the app that shows files)
+Files
+Lêers
+
+{0} {0|file|files}
+{0} {0|lêer|lêers}
+
+The file can't be read.
+Die lêer kan nie gelees word nie.
+
+# (how full the storage is, and the name of the topmost folder)
+Storage
+Berging
+
+The storage may be full.
+Die berging is dalk vol.
+
+# ---- Home screen ----
+
+Apps
+Programme
+
+RAM of the whole system, limit {0} MB
+RAM van die hele stelsel, limiet {0} MB
+
+Clear data
+Vee data uit
+
+Cleared the data of {0}
+Die data van {0} is uitgevee
+
+This APK can't be read
+Hierdie APK kan nie gelees word nie
+
+# ---- Settings ----
+
+Automatic
+Outomaties
+
+On
+Aan
+
+Off
+Af
+
+Applies from the next app you open.
+Geld vanaf die volgende program wat jy oopmaak.
+
+Frames per second (FPS)
+Raamwerke per sekonde (FPS)
+
+Dynamic
+Dinamies
+
+Only draws when something has changed, in step with the monitor (about 60). Uses the least power.
+Teken net wanneer iets verander, in pas met die monitor (ongeveer 60). Gebruik die minste krag.
+
+Less smooth, easiest on the CPU.
+Minder glad, die sagste vir die CPU.
+
+Right for most monitors.
+Geskik vir die meeste monitors.
+
+For monitors with 90 Hz or more.
+Vir monitors van 90 Hz of meer.
+
+For monitors with 120 Hz or more. Uses the most power.
+Vir monitors van 120 Hz of meer. Gebruik die meeste krag.
+
+This is how movement looks with the choice above. If an app can't keep up with it, the number is divided evenly, such as 120 to 60, so that nothing stutters. Games are not divided: every frame is shown as soon as it is ready, and Unity games that usually stop at 60 go up to 90 or 120, too. If a game runs too fast, choose 60.
+So lyk beweging met die keuse hierbo. As 'n program nie daarby kan bybly nie, word die getal eweredig verdeel, byvoorbeeld van 120 na 60, sodat niks hakkel nie. Speletjies word nie verdeel nie: elke raam word sodra dit gereed is gewys, en Unity-speletjies wat gewoonlik by 60 stop, gaan na 90 of 120. As 'n speletjie te vinnig loop, kies 60.
+
+Game mode
+Speletjiemodus
+
+Turns on by itself when a game is opened.
+Skakel self aan wanneer 'n speletjie oopgemaak word.
+
+For all apps, not only games.
+Vir alle programme, nie net speletjies nie.
+
+Games use as little RAM as other apps.
+Speletjies gebruik net soveel RAM as ander programme.
+
+In game mode RAM has no limit, and there are 60 frames per second unless something else is chosen above. All of this ends when the game is closed.
+In speletjiemodus is RAM onbeperk, en daar is 60 raamwerke per sekonde tensy iets anders hierbo gekies is. Alles hiervan eindig wanneer die speletjie toegemaak word.
+
+# (of the computer)
+Processor
+Verwerker
+
+Several cores at once
+Verskeie kerne tegelyk
+
+Apps that have a lot to compute use up to four cores and are done sooner. Turn this off if an app has problems with it. Applies from the next app you open.
+Programme wat baie reken, gebruik tot vier kerne en is vroeër klaar. Skakel dit af as 'n program probleme daarmee het. Geld vanaf die volgende program wat jy oopmaak.
+
+Game graphics (OpenGL)
+Speletjiegrafika (OpenGL)
+
+Graphics card
+Grafiese kaart
+
+The graphics card for games, the processor for other apps.
+Die grafiese kaart vir speletjies, die verwerker vir ander programme.
+
+For all apps. The driver alone can use hundreds of MB of RAM.
+Vir alle programme. Die bestuurder alleen kan honderde MB RAM gebruik.
+
+Uses the least RAM. Choose this if a game looks wrong.
+Gebruik die minste RAM. Kies dit as 'n speletjie verkeerd lyk.
+
+Straight to the window
+Direk na die venster
+
+What the graphics card draws is shown without being copied first, which is faster. Turn this off if a game stays blank or flickers.
+Wat die grafiese kaart teken, word sonder eers kopieer gewys, wat vinniger is. Skakel dit af as 'n speletjie leeg bly of flikker.
+
+Web pages
+Webblaaie
+
+Chrome or Chromium of this computer runs without a window, and only while a web page can be seen in an app.
+Chrome of Chromium op hierdie rekenaar loop sonder 'n venster, en net solank 'n webblad in 'n program sigbaar is.
+
+Hidden ones, too
+Ook die versteekte
+
+Also for apps that load pages in the background. Uses more RAM.
+Ook vir programme wat bladsye op die agtergrond laai. Gebruik meer RAM.
+
+Apps only get a button that opens the page in the computer's browser.
+Programme kry net 'n knoppie wat die bladsy in die rekenaar se blaaier oopmaak.
+
+The number in the status bar does not include the RAM of this browser. It is shown separately, such as 38 MB + web 140 MB.
+Die getal in die statusbalk sluit nie die RAM van hierdie blaaier in nie. Dit word apart gewys, byvoorbeeld 38 MB + web 140 MB.
+
+Device
+Toestel
+
+Language and time
+Taal en tyd
+
+Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
+Taal, streek, tydsone en klok. Totdat jy iets kies, is dit dieselfde as op hierdie rekenaar.
+
+Status bar
+Statusbalk
+
+Show FPS
+Wys FPS
+
+How many frames were really shown in the last second.
+Hoeveel raamwerke in die laaste sekonde werklik gewys is.
+
+Statistics
+Statistieke
+
+Send statistics
+Stuur statistieke
+
+Once a day: a random ID, the version, Windows or Linux, the most RAM used, frames per second and the number of crashes. No names of apps, accounts or files.
+Een keer per dag: 'n ewekansige ID, die weergawe, Windows of Linux, die meeste RAM wat gebruik is, raamwerke per sekonde en die aantal ongelukke. Geen name van programme, rekeninge of lêers nie.
+
+Help improve Tinydroid?
+Help om Tinydroid te verbeter?
+
+Tinydroid can send a few numbers once a day: a random ID, its version, Windows or Linux, the most RAM it used, frames per second and the number of crashes. It never sends the names of your apps, your accounts or your files. You can change this in Settings.
+Tinydroid kan een keer per dag 'n paar getalle stuur: 'n ewekansige ID, sy weergawe, Windows of Linux, die meeste RAM wat dit gebruik het, raamwerke per sekonde en die aantal ongelukke. Dit stuur nooit die name van jou programme, jou rekeninge of jou lêers nie. Jy kan dit in Instellings verander.
+
+Don't send
+Moenie stuur nie
+
+Cache in RAM
+Kas in RAM
+
+Temporary videos and pictures of apps are not written to the SSD. Applies from the next app you open.
+Tydelike video's en prente van programme word nie na die SSD geskryf nie. Geld vanaf die volgende program wat jy oopmaak.
+
+Since Tinydroid was opened: {0} written to the SSD, {1} kept in RAM.
+Sedert Tinydroid oopgemaak is: {0} na die SSD geskryf, {1} in RAM gehou.
+
+# ---- Settings: language and time ----
+
+Language and region
+Taal en streek
+
+Same as the computer
+Soos die rekenaar
+
+Same as the computer: {0}
+Soos die rekenaar: {0}
+
+Choose a language
+Kies 'n taal
+
+Search languages
+Soek tale
+
+Time zone
+Tydsone
+
+Search cities
+Soek stede
+
+24-hour format
+24-uur-formaat
+
+# ---- Files, and choosing one for an app ----
+
+Menu
+Kieslys
+
+Downloads
+Aflaaie
+
+Pictures
+Prente
+
+Camera
+Kamera
+
+Videos
+Video's
+
+Music
+Musiek
+
+Documents
+Dokumente
+
+# (the folder that the device has in common with the computer it runs on)
+Computer
+Rekenaar
+
+No files here yet
+Daar is nog geen lêers hier nie
+
+This folder can't be read
+Hierdie gids kan nie gelees word nie
+
+# (a time)
+today {0}
+vandag {0}
+
+{0} selected
+{0} gekies
+
+Select
+Kies
+
+Select all
+Kies alles
+
+Sort by name
+Sorteer volgens naam
+
+Newest first
+Nuutste eerste
+
+Largest first
+Grootste eerste
+
+New folder
+Nuwe gids
+
+Folder name
+Gidsnaam
+
+Create
+Skep
+
+The folder can't be created
+Die gids kan nie geskep word nie
+
+Rename
+Hernoem
+
+That name can't be used
+Daardie naam kan nie gebruik word nie
+
+Copy
+Kopieer
+
+Copy here
+Kopieer hier
+
+Copied
+Gekopieer
+
+Move
+Skuif
+
+Move here
+Skuif hierheen
+
+Moved
+Geskuif
+
+A folder can't be put inside itself
+'n Gids kan nie binne homself geplaas word nie
+
+Delete {0}?
+Verwyder {0}?
+
+Delete {0} {0|file|files}?
+Verwyder {0} {0|lêer|lêers}?
+
+Deleted
+Verwyder
+
+Still busy with the last task
+Nog besig met die vorige taak
+
+Failed: {0}
+Misluk: {0}
+
+Folders can't be shared
+Gidse kan nie gedeel word nie
+
+Open folder on the computer
+Maak gids op die rekenaar oop
+
+Details
+Besonderhede
+
+Location: {0}
+Plek: {0}
+
+Modified: {0}
+Gewysig: {0}
+
+# (how many things are in a folder)
+Items: {0}
+Items: {0}
+
+Size: {0}
+Grootte: {0}
+
+Type: {0}
+Tipe: {0}
+
+Free space: {0}
+Vrye spasie: {0}
+
+This picture is too large or can't be read
+Hierdie prent is te groot of kan nie gelees word nie
+
+(Only the beginning is shown. The whole file has {0}.)
+(Net die begin word gewys. Die hele lêer het {0}.)
+
+Choose a file
+Kies 'n lêer
+
+Choose a folder
+Kies 'n gids
+
+Choose a picture
+Kies 'n prent
+
+Choose a video
+Kies 'n video
+
+Choose audio
+Kies oudio
+
+# (how many have been marked)
+Choose {0}
+Kies {0}
+
+No more than {0}
+Hoogstens {0}
+
+Use this folder
+Gebruik hierdie gids
+
+Save to
+Stoor na
+
+Save
+Stoor
+
+File name
+Lêernaam
+
+Enter a name first
+Gee eers 'n naam
+
+Replace the file?
+Vervang die lêer?
+
+{0} is already in this folder.
+{0} is reeds in hierdie gids.
+
+Replace
+Vervang
+
+Keep both
+Hou albei
+
+Can't write to this folder
+Kan nie na hierdie gids skryf nie
+
+Internal shared storage
+Interne gedeelde berging
+
+# ---- Installing apps ----
+
+Version {0}, {1}
+Weergawe {0}, {1}
+
+Install {0}?
+Installeer {0}?
+
+The app is copied to Tinydroid and appears on the home screen.
+Die program word na Tinydroid gekopieer en verskyn op die tuisskerm.
+
+Installed, see the home screen
+Geïnstalleer, sien op die tuisskerm
+
+Install this app?
+Installeer hierdie program?
+
+Update this app? Its data stays.
+Opdateer hierdie program? Die data bly behou.
+
+Update
+Opdateer
+
+Uninstall this app and delete its data?
+Verwyder hierdie program en vee die data uit?
+
+Reading the file
+Lees die lêer
+
+Installing {0}: {1}%
+Installeer {0}: {1}%
+
+Installing game data: {0}%
+Installeer speletjiedata: {0}%
+
+Installed
+Geïnstalleer
+
+This app can't be installed
+Hierdie program kan nie geïnstalleer word nie
+
+# (a reason follows, one of those below)
+Not installed. {0}
+Nie geïnstalleer nie. {0}
+
+The file is damaged, or it is not an APK.
+Die lêer is beskadig, of dit is nie 'n APK nie.
+
+This app only has code for other processors, not for arm64-v8a.
+Hierdie program het net kode vir ander verwerkers, nie vir arm64-v8a nie.
+
+Its signature doesn't match the {0} that is already installed.
+Die handtekening stem nie ooreen met die {0} wat reeds geïnstalleer is nie.
+
+Uninstall the old one first if you still want to install this one.
+Verwyder eers die ou een as jy steeds hierdie een wil installeer.
+
+The file is incomplete, or it is not an app package.
+Die lêer is onvolledig, of dit is nie 'n programpakket nie.
+
+The list of its contents is damaged.
+Die lys van die inhoud is beskadig.
+
+The package ends too early.
+Die pakket eindig te vroeg.
+
+The package is incomplete or damaged.
+Die pakket is onvolledig of beskadig.
+
+{0} can't be read from the package.
+{0} kan nie uit die pakket gelees word nie.
+
+{0} is damaged.
+{0} is beskadig.
+
+There is no app in it.
+Daar is geen program daarin nie.
+
+This is only a part of the app. Use the whole package (.xapk, .apks, .apkm).
+Dit is net 'n deel van die program. Gebruik die volledige pakket (.xapk, .apks, .apkm).
+
+There isn't enough storage space: {0} needed, {1} free.
+Daar is nie genoeg berging nie: {0} benodig, {1} vry.
+
+{0} is no longer in the storage folder. Install the app again.
+{0} is nie meer in die bergingsgids nie. Installeer die program weer.
+
+{0} can't be opened because the file is damaged. Install the app again.
+{0} kan nie oopgemaak word nie omdat die lêer beskadig is. Installeer die program weer.
+
+There is no Play Store here
+Daar is hier geen Play Store nie
+
+This app is on Google Play, and Tinydroid has no Google Play. If it is open source, F-Droid may have it, too.
+Hierdie program is op Google Play, en Tinydroid het geen Google Play nie. As dit oopbron is, is dit dalk ook op F-Droid.
+
+This page is on Google Play, and Tinydroid has no Google Play.
+Hierdie bladsy is op Google Play, en Tinydroid het geen Google Play nie.
+
+# (another app)
+Search in {0}
+Soek in {0}
+
+Search on the F-Droid site
+Soek op die F-Droid-webwerf
+
+Open in the computer's browser
+Maak in die rekenaar se blaaier oop
+
+# ---- What an app may do ----
+
+Contacts
+Kontakte
+
+Calendar
+Kalender
+
+SMS
+SMS
+
+Call logs
+Oproeplogboeke
+
+Allow {0} to access your contacts?
+Laat {0} toe om jou kontakte te gebruik?
+
+Allow {0} to access your calendar?
+Laat {0} toe om jou kalender te gebruik?
+
+Allow {0} to send and view SMS messages?
+Laat {0} toe om SMS'e te stuur en te sien?
+
+Allow {0} to access your phone call logs?
+Laat {0} toe om jou oproeplogboeke te gebruik?
+
+Allow {0} to see which apps are used and when?
+Laat {0} toe om te sien watter programme gebruik word en wanneer?
+
+Allow {0} to display over other apps?
+Laat {0} toe om oor ander programme te wys?
+
+Allow {0} to change the settings of this device?
+Laat {0} toe om die instellings van hierdie toestel te verander?
+
+Allow {0} to install other apps?
+Laat {0} toe om ander programme te installeer?
+
+Let {0} always run in the background?
+Laat {0} altyd op die agtergrond loop?
+
+Always run in the background
+Altyd op die agtergrond laat loop
+
+Set {0} as your default SMS app?
+Stel {0} as jou verstekprogram vir SMS?
+
+Set {0} as your default phone app?
+Stel {0} as jou verstekfoonprogram?
+
+This app will be able to use SMS, contacts and call logs on this device.
+Hierdie program sal SMS, kontakte en oproeplogboeke op hierdie toestel kan gebruik.
+
+Current default: {0}
+Huidige verstek: {0}
+
+Set as default
+Stel as verstek
+
+Allow {0} to modify this item?
+Laat {0} toe om hierdie item te verander?
+
+Allow {0} to modify {1} {1|item|items}?
+Laat {0} toe om {1} {1|item|items} te verander?
+
+Allow {0} to move this item to trash?
+Laat {0} toe om hierdie item in die asblik te skuif?
+
+Allow {0} to move {1} {1|item|items} to trash?
+Laat {0} toe om {1} {1|item|items} in die asblik te skuif?
+
+Items in the trash are deleted after 30 days.
+Items in die asblik word na 30 dae uitgevee.
+
+Allow {0} to move this item out of trash?
+Laat {0} toe om hierdie item uit die asblik te haal?
+
+Allow {0} to move {1} {1|item|items} out of trash?
+Laat {0} toe om {1} {1|item|items} uit die asblik te haal?
+
+Allow {0} to delete this item?
+Laat {0} toe om hierdie item uit te vee?
+
+Allow {0} to delete {1} {1|item|items}?
+Laat {0} toe om {1} {1|item|items} uit te vee?
+
+Connection request
+Verbindingsversoek
+
+{0} wants to set up a VPN connection that allows it to monitor network traffic. Only accept if you trust the source.
+{0} wil 'n VPN-verbinding opstel wat dit netwerkverkeer laat monitor. Aanvaar net as jy die bron vertrou.
+
+Can't record the screen
+Kan nie die skerm opneem nie
+
+{0} wants to record or share the screen. This device can't do that yet.
+{0} wil die skerm opneem of deel. Hierdie toestel kan dit nog nie doen nie.
+
+# ---- What an app asks for ----
+
+Add account
+Voeg rekening by
+
+# (what kind of account)
+Add account: {0}
+Voeg rekening by: {0}
+
+Choose an account for {0}
+Kies 'n rekening vir {0}
+
+No accounts
+Geen rekeninge nie
+
+{0} wants to use an account of this device, but there is none that fits.
+{0} wil 'n rekening van hierdie toestel gebruik, maar daar is geen wat pas nie.
+
+No certificates
+Geen sertifikate nie
+
+{0} asks for a certificate to sign in, but there is none on this device.
+{0} vra vir 'n sertifikaat om aan te meld, maar daar is geen op hierdie toestel nie.
+
+Certificates can't be installed on this device.
+Sertifikate kan nie op hierdie toestel geïnstalleer word nie.
+
+Choose a contact
+Kies 'n kontak
+
+There are no contacts on this device yet.
+Daar is nog geen kontakte op hierdie toestel nie.
+
+# (a list of sounds to choose from)
+Sounds
+Klanke
+
+Default sound
+Verstekklank
+
+# (no sound at all)
+Silent
+Stil
+
+Ringtone
+Belwysie
+
+Notification sound
+Kennisgewingklank
+
+Alarm sound
+Alarmklank
+
+This picture can't be opened
+Hierdie prent kan nie oopgemaak word nie
+
+The picture can't be saved
+Die prent kan nie gestoor word nie
+
+# ---- Sharing, printing, downloads ----
+
+Install the app
+Installeer die program
+
+It opens right after that
+Dit maak dadelik daarna oop
+
+Save to Files
+Stoor na Lêers
+
+In the Downloads folder
+In die Aflaaie-gids
+
+Copy text
+Kopieer teks
+
+Text copied
+Teks gekopieer
+
+Saved to Downloads: {0}
+Gestoor na Aflaaie: {0}
+
+{0} {0|file|files} saved to Downloads
+{0} {0|lêer|lêers} na Aflaaie gestoor
+
+Print {0}
+Druk {0}
+
+# (how the paper lies)
+Landscape
+Landskap
+
+Save as PDF
+Stoor as PDF
+
+This can't be printed
+Dit kan nie gedruk word nie
+
+Downloaded: {0}
+Afgelaai: {0}
+
+Couldn't download {0}
+Kon nie {0} aflaai nie
+
+# ---- Short messages ----
+
+# (a button that takes all notifications away)
+Clear all
+Vee alles uit
+
+# (a button beside an answer to a notification)
+Send
+Stuur
+
+Volume {0}%
+Volume {0}%
+
+# (a name in the list of apps that can open a page)
+Browser on the computer
+Blaaier op die rekenaar
+
+No apps can perform this action.
+Geen programme kan hierdie handeling uitvoer nie.
+
+{0} has no screen to open
+{0} het geen skerm om oop te maak nie
+
+Tinydroid has no settings page for this
+Tinydroid het geen instellingsbladsy hiervoor nie
+
+This device can't make phone calls
+Hierdie toestel kan nie oproepe maak nie
+
+This device has no camera
+Hierdie toestel het geen kamera nie
+
+There is no SMS app yet
+Daar is nog geen SMS-program nie
+
+There is no email app yet
+Daar is nog geen e-posprogram nie
+
+There is no clock app yet
+Daar is nog geen klokprogram nie
+
+There is no calendar app yet
+Daar is nog geen kalenderprogram nie
+
+This app only works in portrait
+Hierdie program werk net in staande modus
+
+This app only works in landscape
+Hierdie program werk net in liggende modus
+
+Web pages are turned off in the settings
+Webblaaie is in die instellings afgeskakel
+
+Web pages can't be shown here
+Webblaaie kan hier nie gewys word nie
+
+This computer has no Chrome or Chromium
+Hierdie rekenaar het geen Chrome of Chromium nie
+
+Full screen. F11 brings the window back, Esc is still the back button. The other buttons appear when the mouse touches the bottom edge.
+Volskerm. F11 bring die venster terug, Esc is steeds die terugknoppie. Die ander knoppies verskyn wanneer die muis die onderste rand raak.
+
+The next time you open this game, its picture will be sharper.
+Die volgende keer wat jy hierdie speletjie oopmaak, sal die prent skerper wees.
+
+The next time you open this game, its picture will be as sharp as the monitor. F11 brings the window back.
+Die volgende keer wat jy hierdie speletjie oopmaak, sal die prent so skerp wees soos die monitor. F11 bring die venster terug.
+
+The graphics card can't keep up. The next time you open this game, its picture will be a little less sharp, so that it runs smoothly.
+Die grafiese kaart kan nie bybly nie. Die volgende keer wat jy hierdie speletjie oopmaak, sal die prent 'n bietjie minder skerp wees, sodat dit glad loop.
+
+The graphics card isn't used this time, because Tinydroid stopped unexpectedly last time.
+Die grafiese kaart word hierdie keer nie gebruik nie, omdat Tinydroid verlede keer onverwags gestop het.
+
+# ---- When an app has stopped ----
+
+# (an app, and why)
+{0} has stopped: {1}.
+{0} het gestop: {1}.
+
+# (such a why)
+it closed itself (code {0})
+het homself toegemaak (kode {0})
+
+# (an app that has stopped)
+The home screen
+Die tuisskerm
+
+{0} didn't respond and was opened again.
+{0} het nie gereageer nie en is weer oopgemaak.
+
+The app stopped while opening (code {0}).
+Die program het gestop tydens oopmaak (kode {0}).
+
+The app stopped because of an error.
+Die program het gestop weens 'n fout.
+
+The app stopped because of an error and was opened again.
+Die program het gestop weens 'n fout en is weer oopgemaak.
+
+The app got stuck.
+Die program het vasgeloop.
+
+The app got stuck and was opened again.
+Die program het vasgeloop en is weer oopgemaak.
+
+The details are in the storage folder, in the file tinydroid.log.
+Die besonderhede is in die bergingsgids, in die lêer tinydroid.log.
+
+# ---- The window on Windows, and the page of --serve ----
+
+Back
+Terug
+
+Home
+Tuis
+
+Network on
+Netwerk aan
+
+Network off
+Netwerk af
+
+Dynamic FPS
+Dinamiese FPS
+
+# (a button that leaves the full screen)
+Window
+Venster
+
+Full screen
+Volskerm
+
+Exit full screen
+Verlaat volskerm
+
+Dynamic (follows the monitor, as needed)
+Dinamies (volg die monitor, soos nodig)
+
+Game mode: automatic
+Speletjiemodus: outomaties
+
+Game mode: on
+Speletjiemodus: aan
+
+Game mode: off
+Speletjiemodus: af
+
+Rotate screen
+Draai die skerm
+
+# (in the title of the window)
+game mode
+speletjiemodus
+
+Tinydroid, opening...
+Tinydroid maak oop ...
+
+An app wants to open this page in the browser:
+'n Program wil hierdie bladsy in die blaaier oopmaak:
+
+Android apps
+Android-programme
+
+All files
+Alle lêers
+
+Too many files at once. Drag in a few at a time, or the folder they are in.
+Te veel lêers op een slag. Sleep 'n paar op 'n slag, of die gids waarin hulle is.
+
+The file can't be opened.
+Die lêer kan nie oopgemaak word nie.
+
+Copied to Downloads: {0}
+Gekopieer na Aflaaie: {0}
+
+{0} {0|file|files} copied to Downloads
+{0} {0|lêer|lêers} na Aflaaie gekopieer
+
+{0} can't be copied: {1}
+{0} kan nie gekopieer word nie: {1}
+
+The file can't be copied
+Die lêer kan nie gekopieer word nie
+
+# (a folder)
+The file can't be copied to {0}
+Die lêer kan nie na {0} gekopieer word nie
+
+# (a button that brings the keyboard)
+Keyboard
+Sleutelbord
+
+Rotate
+Draai
+
+Frames per second
+Raamwerke per sekonde
+
+Connecting
+Koppel tans
+
+Disconnected, trying again
+Ontkoppel, probeer weer
+
+Copying {0}
+Kopieer {0}
+
+{0} MB RAM, {1} MB of it can't be released
+{0} MB RAM, waarvan {1} MB nie vrygestel kan word nie
+
+browser for web pages: {0} MB
+blaaier vir webblaaie: {0} MB
+
+Put the .apk file into {0}/data/app
+Sit die .apk-lêer in {0}/data/app
+
+# ---- Starting ----
+
+Tinydroid is already running on this computer. A computer can only run one.
+Tinydroid loop reeds op hierdie rekenaar. 'n Rekenaar kan net een laat loop.
+
+Tinydroid is already running on this computer, as administrator. A computer can only run one.
+Tinydroid loop reeds op hierdie rekenaar, as administrateur. 'n Rekenaar kan net een laat loop.
+
+Tinydroid is already running on this computer: without a window, for another user or in a sandbox. A computer can only run one.
+Tinydroid loop reeds op hierdie rekenaar: sonder venster, vir 'n ander gebruiker of in 'n sandboks. 'n Rekenaar kan net een laat loop.
+
+Tinydroid can't make sure that it is the only one on this computer: {0}
+Tinydroid kan nie seker maak dat dit die enigste een op hierdie rekenaar is nie: {0}
+
+Close that one first, then check again.
+Maak daardie een eers toe, en kontroleer dan weer.
+
+The Tinydroid that is open can't take files right now. Try again later.
+Die oop Tinydroid kan nou nie lêers ontvang nie. Probeer later weer.
+
+The Tinydroid that was opened before is stuck.
+Die Tinydroid wat vantevore oopgemaak is, het vasgeloop.
+
+End it and start again?
+Beëindig dit en begin weer?
+
+The other Tinydroid doesn't close. End it in the Task Manager, then try again.
+Die ander Tinydroid sluit nie. Beëindig dit in Taakbestuurder en probeer weer.
+
+# (a version)
+Tinydroid {0} is still open.
+Tinydroid {0} is nog oop.
+
+Another version of Tinydroid is still open.
+'n Ander weergawe van Tinydroid is nog oop.
+
+Close it and open Tinydroid {0}?
+Maak dit toe en maak Tinydroid {0} oop?
+
+The self-check needs two small test apps. Get {0} from the page where you got Tinydroid, unpack it into the folder of the program and try again.
+Die selftoets het twee klein toetsprogramme nodig. Kry {0} op die bladsy waar jy Tinydroid gekry het, pak dit uit in die programgids en probeer weer.
+
+Tinydroid can't start.
+Tinydroid kan nie begin nie.
+
+There is no file {0}.
+Daar is geen lêer {0} nie.
+
+The folder "image" is missing. It belongs next to {0}.
+Die gids "image" ontbreek. Dit hoort langs {0}.
+
+Extract the whole ZIP file to a folder first, then start {0} from there.
+Pak eers die hele ZIP-lêer in 'n gids uit en begin dan {0} vanaf daar.
+
+The folder "image" is from another version of Tinydroid and can't be adapted:
+Die gids "image" is van 'n ander weergawe van Tinydroid en kan nie aangepas word nie:
+
+Extract the ZIP of this version into a new, empty folder, and move only the folder "storage" there.
+Pak die ZIP van hierdie weergawe in 'n nuwe, leë gids uit, en skuif net die gids "storage" daarheen.
+
+Tinydroid can't start itself again: {0}
+Tinydroid kan nie homself weer begin nie: {0}
+
+Tinydroid stopped because of an error.
+Tinydroid het gestop weens 'n fout.
+
+Tinydroid got stuck while starting.
+Tinydroid het vasgeloop tydens begin.
+
+Close Tinydroid?
+Maak Tinydroid toe?
+
+This app isn't responding.
+Hierdie program reageer nie.
+
+Open it again? If not, Tinydroid keeps waiting.
+Maak dit weer oop? As nie, wag Tinydroid aanhoudend.
+
+This app got stuck while opening.
+Hierdie program het vasgeloop tydens oopmaak.
+
+Go back to the home screen?
+Terug na die tuisskerm?
+
+Checking for updates...
+Soek tans na opdaterings ...
+
+Tinydroid is up to date
+Tinydroid is op datum
+
+No release has been published yet.
+Nog geen weergawe is gepubliseer nie.
+
+Could not check for updates.
+Kon nie vir opdaterings soek nie.
+
+Tinydroid {0} is available
+Tinydroid {0} is beskikbaar
+
+Release page
+Weergawe-bladsy
+
+Downloads from GitHub and checks the checksum. Nothing is installed without your OK.
+Laai van GitHub af en kontroleer die kontrolesom. Niks word sonder jou toestemming geïnstalleer nie.
+
+Download
+Laai af
+
+This release has no checksum, so it is not installed here. Open the release page to get it.
+Hierdie weergawe het geen kontrolesom nie, dus word dit nie hier geïnstalleer nie. Maak die weergawe-bladsy oop om dit te kry.
+
+Downloading...
+Laai tans af ...
+
+Checksum does not match. Nothing was installed.
+Die kontrolesom stem nie ooreen nie. Niks is geïnstalleer nie.
+
+Could not download the update.
+Kon nie die opdatering aflaai nie.
+
+Could not install the update.
+Kon nie die opdatering installeer nie.
+
+Theme
+Tema
+
+Orientation
+Oriëntasie
+
+FPS
+FPS
+
+Game booster
+Speletjie-versterker
+
+Game booster on: games get more room
+Speletjie-versterker aan: speletjies kry meer ruimte
+
+Game booster off
+Speletjie-versterker af
+
+Network
+Netwerk
+
+You are at Home
+Jy is reeds op die tuisskerm
+
+Taskbar
+Taakbalk
+
+Display
+Wys
+
+Density
+Digtheid
+
+Applies now and stays after the app is opened again.
+Geld nou en bly behou nadat die program weer oopgemaak is.
+
+Portrait
+Staande
+
+The screen is taller than it is wide, as on a phone.
+Die skerm is hoër as wat dit breed is, soos op 'n foon.
+
+The screen is wider than it is tall, as on a desktop.
+Die skerm is breër as wat dit hoog is, soos op 'n rekenaar.
+
+Fullscreen
+Volskerm
+
+Hides the title bar and the footer.
+Verberg die titelbalk en die voetbalk.
+
+Auto
+Outomaties
+
+Light
+Lig
+
+Dark
+Donker
+
+AMOLED black
+AMOLED-swart
+
+Same as the theme button in the footer.
+Dieselfde as die temaknoppie in die voetbalk.
+
+Footer
+Voetbalk
+
+The buttons on both sides of the navbar. The navbar stays on.
+Die knoppies aan albei kante van die navigasiebalk. Die navigasiebalk bly aan.
+
+Network access
+Netwerktoegang
+
+Apps may connect to the internet.
+Programme mag aan die internet koppel.
+
+Button in the taskbar that gives games more room.
+Knoppie op die taakbalk wat speletjies meer ruimte gee.
+
+Show statistics
+Wys statistieke
+
+RAM, cache and network traffic in the status bar.
+RAM, kas en netwerkverkeer in die statusbalk.
+

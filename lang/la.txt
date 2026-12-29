@@ -1,0 +1,1209 @@
+# Latin
+#
+# Every text stands here in English first, and below it in this language.
+#
+# For another language, copy this file and name the copy after the language: de.txt, or pt-BR.txt for one country. Then write your words into the second line
+# of every pair. The first line stays as it is, because the program finds a text by it. What is missing here is shown in English.
+# "python3 tests/lang.py" tells what is missing, and what is not needed any more.
+#
+# {0} and {1} are places for a name or a number. They may stand in any order. {0|file|files} is the word that goes with the number {0}: the first one with 1,
+# the last one with all others. A language that has only one word for it just writes that. One that has more than two adds a pair with a rule, such as
+#   plurals
+#   *1 -*11 | *2 *3 *4 -*12 -*13 -*14
+# for Russian, and three words: {0|файл|файла|файлов}. *1 is every number that ends with 1, and 1 is only that one; - takes numbers out again.
+#
+# Lines that begin with # are notes like this one. Texts that Android has, too, are the ones that it has there (Android Open Source Project, see NOTICE).
+
+# ---- Used in many places ----
+
+Cancel
+Rescinde
+
+OK
+OK
+
+Done
+Actum
+
+Close
+Claude
+
+Open
+Aperi
+
+Allow
+Permitte
+
+Don't allow
+Noli permittere
+
+Install
+Insere
+
+Installing
+Inseritur
+
+Uninstall
+Exime
+
+Delete
+Dele
+
+This can't be undone.
+Hoc revocari non potest.
+
+Share
+Communica
+
+Open with
+Aperi cum
+
+Open APK
+Aperi APK
+
+Settings
+Optiones
+
+# (the app that shows files)
+Files
+Tabulae
+
+{0} {0|file|files}
+{0} {0|tabula|tabulae}
+
+The file can't be read.
+Tabula legi non potest.
+
+# (how full the storage is, and the name of the topmost folder)
+Storage
+Repositorium
+
+The storage may be full.
+Repositorium plenum esse fortasse.
+
+# ---- Home screen ----
+
+Apps
+Applicationes
+
+RAM of the whole system, limit {0} MB
+Memoria RAM totius systematis, finis {0} MB
+
+Clear data
+Data dele
+
+Cleared the data of {0}
+Data {0} deleta sunt
+
+This APK can't be read
+Hic APK legi non potest
+
+# ---- Settings ----
+
+Automatic
+Automaticum
+
+On
+In
+
+Off
+Ex
+
+Applies from the next app you open.
+Ab applicatione proxima quam aperis valet.
+
+Frames per second (FPS)
+Imagines per secundum (FPS)
+
+Dynamic
+Dynamicum
+
+Only draws when something has changed, in step with the monitor (about 60). Uses the least power.
+Tantum pingit cum aliquid mutatur, ad monitorem concordans (circiter 60). Minimum potentiae consumit.
+
+Less smooth, easiest on the CPU.
+Minus leve, facillimum ad CPU.
+
+Right for most monitors.
+Aptum plerisque monitoribus.
+
+For monitors with 90 Hz or more.
+Pro monitoribus nonaginta Hz vel amplioribus.
+
+For monitors with 120 Hz or more. Uses the most power.
+Pro monitoribus centum viginti Hz vel amplioribus. Plurimum potentiae consumit.
+
+This is how movement looks with the choice above. If an app can't keep up with it, the number is divided evenly, such as 120 to 60, so that nothing stutters. Games are not divided: every frame is shown as soon as it is ready, and Unity games that usually stop at 60 go up to 90 or 120, too. If a game runs too fast, choose 60.
+Ita motus cum optione supra electa apparet. Si applicatio sequi non potest, numerus aequaliter dividitur, ut centum viginti ad sexaginta, ne quid titubet. Ludi non dividuntur: quaeque imago statim ostenditur ubi parata est, et ludi Unity qui sexaginta solent manere ad nonaginta vel centum viginti ascendunt. Si ludus nimis celeriter currit, sexaginta elige.
+
+Game mode
+Modus ludi
+
+Turns on by itself when a game is opened.
+Per se incipit cum ludus aperitur.
+
+For all apps, not only games.
+Pro omnibus applicationibus, non solum ludis.
+
+Games use as little RAM as other apps.
+Ludi tantum memoriae RAM utuntur quantum aliae applicationes.
+
+In game mode RAM has no limit, and there are 60 frames per second unless something else is chosen above. All of this ends when the game is closed.
+In modo ludi memoria RAM sine fine est, et sunt sexaginta imagines per secundum nisi aliud supra electum sit. Haec omnia finiuntur cum ludus clauditur.
+
+# (of the computer)
+Processor
+Processor
+
+Several cores at once
+Plures nuclei simul
+
+Apps that have a lot to compute use up to four cores and are done sooner. Turn this off if an app has problems with it. Applies from the next app you open.
+Applicationes quae multum computant ad quattuor nucleos utuntur et citius finiuntur. Excide si applicatio inde problemata habet. Ab applicatione proxima quam aperis valet.
+
+Game graphics (OpenGL)
+Graphica ludorum (OpenGL)
+
+Graphics card
+Scheda graphica
+
+The graphics card for games, the processor for other apps.
+Scheda graphica ludis, processor ceteris applicationibus.
+
+For all apps. The driver alone can use hundreds of MB of RAM.
+Pro omnibus applicationibus. Coactor solus centena megabyta RAM sumere potest.
+
+Uses the least RAM. Choose this if a game looks wrong.
+Minimam RAM utitur. Elige hoc si ludus perperam apparet.
+
+Straight to the window
+Recta ad fenestram
+
+What the graphics card draws is shown without being copied first, which is faster. Turn this off if a game stays blank or flickers.
+Quod scheda graphica pingit sine prius exemplari ostenditur, quod celerius est. Excide si ludus vacuus manet aut micat.
+
+Web pages
+Paginae interretiales
+
+Chrome or Chromium of this computer runs without a window, and only while a web page can be seen in an app.
+Chrome vel Chromium huius computatri sine fenestra currit, et tantum dum pagina interretialis in applicatione visibilis est.
+
+Hidden ones, too
+Etiam occultae
+
+Also for apps that load pages in the background. Uses more RAM.
+Etiam pro applicationibus quae paginas in fundo onerant. Plus RAM consumit.
+
+Apps only get a button that opens the page in the computer's browser.
+Applicationes tantum buttonem accipiunt qui paginam in navigatro computatri aperit.
+
+The number in the status bar does not include the RAM of this browser. It is shown separately, such as 38 MB + web 140 MB.
+Numerus in barra status memoriam RAM huius navigatri non includit. Seorsum ostenditur, ut 38 MB + web 140 MB.
+
+Device
+Machina
+
+Language and time
+Lingua et tempus
+
+Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
+Lingua, regio, zona temporis et horologium. Donec aliquid eligas, eadem sunt ac in hoc computatro.
+
+Status bar
+Barra status
+
+Show FPS
+Ostende FPS
+
+How many frames were really shown in the last second.
+Quot imagines re vera in ultimo secundo ostensae sint.
+
+Statistics
+Statistica
+
+Send statistics
+Statistica mitte
+
+Once a day: a random ID, the version, Windows or Linux, the most RAM used, frames per second and the number of crashes. No names of apps, accounts or files.
+Semel in die: identificator casualis, versio, Windows vel Linux, memoria RAM maxime usa, imagines per secundum et numerus fractionum. Nulla nomina applicationum, rationum vel tabularum.
+
+Help improve Tinydroid?
+Adiuvare ut Tinydroid melior fiat?
+
+Tinydroid can send a few numbers once a day: a random ID, its version, Windows or Linux, the most RAM it used, frames per second and the number of crashes. It never sends the names of your apps, your accounts or your files. You can change this in Settings.
+Tinydroid semel in die paucos numeros mittere potest: identificatorem casualem, suam versionem, Windows vel Linux, memoriam RAM maxime usam, imagines per secundum et numerum fractionum. Nomina tuarum applicationum, tuas rationes aut tuas tabulas numquam mittit. Hoc in Optionibus mutare potes.
+
+Don't send
+Noli mittere
+
+Cache in RAM
+Cella in RAM
+
+Temporary videos and pictures of apps are not written to the SSD. Applies from the next app you open.
+Videa et imagines temporaria applicationum in SSD non scribuntur. Ab applicatione proxima quam aperis valet.
+
+Since Tinydroid was opened: {0} written to the SSD, {1} kept in RAM.
+Ex quo Tinydroid apertum est: {0} in SSD scripta, {1} in RAM servata.
+
+# ---- Settings: language and time ----
+
+Language and region
+Lingua et regio
+
+Same as the computer
+Ut computatrum
+
+Same as the computer: {0}
+Ut computatrum: {0}
+
+Choose a language
+Lingua elige
+
+Search languages
+Linguas quaere
+
+Time zone
+Zona temporis
+
+Search cities
+Urbes quaere
+
+24-hour format
+Forma horarum viginti quattuor
+
+# ---- Files, and choosing one for an app ----
+
+Menu
+Index
+
+Downloads
+Demissa
+
+Pictures
+Imagines
+
+Camera
+Camera
+
+Videos
+Videa
+
+Music
+Musica
+
+Documents
+Documenta
+
+# (the folder that the device has in common with the computer it runs on)
+Computer
+Computatrum
+
+No files here yet
+Nondum tabulae hic sunt
+
+This folder can't be read
+Hoc repositorium legi non potest
+
+# (a time)
+today {0}
+hodie {0}
+
+{0} selected
+{0} selectum
+
+Select
+Elige
+
+Select all
+Omnia elige
+
+Sort by name
+Ordina per nomen
+
+Newest first
+Recentissima primum
+
+Largest first
+Maxima primum
+
+New folder
+Novum repositorium
+
+Folder name
+Nomen repositorii
+
+Create
+Crea
+
+The folder can't be created
+Repositorium creari non potest
+
+Rename
+Nomen muta
+
+That name can't be used
+Hoc nomen usurpari non potest
+
+Copy
+Exemplare
+
+Copy here
+Hic exemplare
+
+Copied
+Exemplatum
+
+Move
+Move
+
+Move here
+Hic move
+
+Moved
+Motum
+
+A folder can't be put inside itself
+Repositorium in se ipsum poni non potest
+
+Delete {0}?
+Delere {0}?
+
+Delete {0} {0|file|files}?
+Delere {0} {0|tabulam|tabulas}?
+
+Deleted
+Deletum
+
+Still busy with the last task
+Adhuc occupatum cum superiore munere
+
+Failed: {0}
+Frustra: {0}
+
+Folders can't be shared
+Repositoria communicari non possunt
+
+Open folder on the computer
+Repositorium in computatro aperi
+
+Details
+Singula
+
+Location: {0}
+Locus: {0}
+
+Modified: {0}
+Mutatum: {0}
+
+# (how many things are in a folder)
+Items: {0}
+Res: {0}
+
+Size: {0}
+Magnitudo: {0}
+
+Type: {0}
+Genus: {0}
+
+Free space: {0}
+Spatium liberum: {0}
+
+This picture is too large or can't be read
+Haec imago nimis magna est aut legi non potest
+
+(Only the beginning is shown. The whole file has {0}.)
+(Solum initium ostenditur. Tota tabula habet {0}.)
+
+Choose a file
+Tabulam elige
+
+Choose a folder
+Repositorium elige
+
+Choose a picture
+Imaginem elige
+
+Choose a video
+Video elige
+
+Choose audio
+Sonum elige
+
+# (how many have been marked)
+Choose {0}
+{0} elige
+
+No more than {0}
+Non plus quam {0}
+
+Use this folder
+Hoc repositorio utere
+
+Save to
+Serva in
+
+Save
+Serva
+
+File name
+Nomen tabulae
+
+Enter a name first
+Prius nomen indica
+
+Replace the file?
+Tabulam substituere?
+
+{0} is already in this folder.
+{0} iam in hoc repositorio est.
+
+Replace
+Substitue
+
+Keep both
+Utrumque serva
+
+Can't write to this folder
+In hoc repositorio scribi non potest
+
+Internal shared storage
+Repositorium commune internum
+
+# ---- Installing apps ----
+
+Version {0}, {1}
+Versio {0}, {1}
+
+Install {0}?
+{0} insere?
+
+The app is copied to Tinydroid and appears on the home screen.
+Applicatio in Tinydroid exemplatur et in schermo initiali apparet.
+
+Installed, see the home screen
+Insertum, vide in schermo initiali
+
+Install this app?
+Hanc applicationem insere?
+
+Update this app? Its data stays.
+Hanc applicationem renova? Data eius manent.
+
+Update
+Renova
+
+Uninstall this app and delete its data?
+Hanc applicationem exime et data eius dele?
+
+Reading the file
+Tabula legitur
+
+Installing {0}: {1}%
+{0} inseritur: {1}%
+
+Installing game data: {0}%
+Data ludi inseruntur: {0}%
+
+Installed
+Insertum
+
+This app can't be installed
+Haec applicatio insere non potest
+
+# (a reason follows, one of those below)
+Not installed. {0}
+Non insertum. {0}
+
+The file is damaged, or it is not an APK.
+Tabula corrupta est, aut APK non est.
+
+This app only has code for other processors, not for arm64-v8a.
+Haec applicatio tantum codicem aliis processoribus habet, non arm64-v8a.
+
+Its signature doesn't match the {0} that is already installed.
+Subscriptio non congruit cum {0} iam insertā.
+
+Uninstall the old one first if you still want to install this one.
+Prius veterem exime si hanc quoque inserere vis.
+
+The file is incomplete, or it is not an app package.
+Tabula incompleta est, aut paginatio applicationis non est.
+
+The list of its contents is damaged.
+Index contenti corruptus est.
+
+The package ends too early.
+Paginatio nimis cito finitur.
+
+The package is incomplete or damaged.
+Paginatio incompleta aut corrupta est.
+
+{0} can't be read from the package.
+{0} ex pagina legi non potest.
+
+{0} is damaged.
+{0} corruptus est.
+
+There is no app in it.
+Nulla applicatio in ea est.
+
+This is only a part of the app. Use the whole package (.xapk, .apks, .apkm).
+Haec tantum pars applicationis est. Totam paginam adhibe (.xapk, .apks, .apkm).
+
+There isn't enough storage space: {0} needed, {1} free.
+Spatium repositorii non sufficit: {0} opus est, {1} liberum est.
+
+{0} is no longer in the storage folder. Install the app again.
+{0} iam in repositorio stationis non est. Applicationem iterum insere.
+
+{0} can't be opened because the file is damaged. Install the app again.
+{0} aperiri non potest quia tabula corrupta est. Applicationem iterum insere.
+
+There is no Play Store here
+Hic Play Store non est
+
+This app is on Google Play, and Tinydroid has no Google Play. If it is open source, F-Droid may have it, too.
+Haec applicatio in Google Play est, et Tinydroid Google Play non habet. Si fontis apertus est, fortasse in F-Droid quoque est.
+
+This page is on Google Play, and Tinydroid has no Google Play.
+Haec pagina in Google Play est, et Tinydroid Google Play non habet.
+
+# (another app)
+Search in {0}
+Quaere in {0}
+
+Search on the F-Droid site
+Quaere in situ F-Droid
+
+Open in the computer's browser
+Aperi in navigatro computatri
+
+# ---- What an app may do ----
+
+Contacts
+Contactus
+
+Calendar
+Calendarium
+
+SMS
+SMS
+
+Call logs
+Acta vocationum
+
+Allow {0} to access your contacts?
+Permitte {0} contactus tuos adire?
+
+Allow {0} to access your calendar?
+Permitte {0} calendarium tuum adire?
+
+Allow {0} to send and view SMS messages?
+Permitte {0} SMS mittere et videre?
+
+Allow {0} to access your phone call logs?
+Permitte {0} acta vocationum tuarum adire?
+
+Allow {0} to see which apps are used and when?
+Permitte {0} videre quae applicationes et quando usurpentur?
+
+Allow {0} to display over other apps?
+Permitte {0} super aliis applicationibus ostendi?
+
+Allow {0} to change the settings of this device?
+Permitte {0} optiones huius machinae mutare?
+
+Allow {0} to install other apps?
+Permitte {0} alias applicationes insere?
+
+Let {0} always run in the background?
+Permitte {0} semper in fundo currere?
+
+Always run in the background
+Semper in fundo currere
+
+Set {0} as your default SMS app?
+Pone {0} ut applicationem SMS tuam praefinitam?
+
+Set {0} as your default phone app?
+Pone {0} ut applicationem telephonicam tuam praefinitam?
+
+This app will be able to use SMS, contacts and call logs on this device.
+Haec applicatio SMS, contactus et acta vocationum in hac machina usurpare poterit.
+
+Current default: {0}
+Praefinitum nunc: {0}
+
+Set as default
+Pone ut praefinitum
+
+Allow {0} to modify this item?
+Permitte {0} hoc elementum mutare?
+
+Allow {0} to modify {1} {1|item|items}?
+Permitte {0} {1} {1|elementum|elementa} mutare?
+
+Allow {0} to move this item to trash?
+Permitte {0} hoc elementum in corbem movere?
+
+Allow {0} to move {1} {1|item|items} to trash?
+Permitte {0} {1} {1|elementum|elementa} in corbem movere?
+
+Items in the trash are deleted after 30 days.
+Elementa in corbe post triginta dies delentur.
+
+Allow {0} to move this item out of trash?
+Permitte {0} hoc elementum ex corbe proferre?
+
+Allow {0} to move {1} {1|item|items} out of trash?
+Permitte {0} {1} {1|elementum|elementa} ex corbe proferre?
+
+Allow {0} to delete this item?
+Permitte {0} hoc elementum delere?
+
+Allow {0} to delete {1} {1|item|items}?
+Permitte {0} {1} {1|elementum|elementa} delere?
+
+Connection request
+Petitio coniunctionis
+
+{0} wants to set up a VPN connection that allows it to monitor network traffic. Only accept if you trust the source.
+{0} coniunctionem VPN instituere vult, quae retis motum observare possit. Accipe tantum si fonti confidis.
+
+Can't record the screen
+Schermum tabulare non potest
+
+{0} wants to record or share the screen. This device can't do that yet.
+{0} schermum tabulare vel communicare vult. Haec machina hoc nondum potest.
+
+# ---- What an app asks for ----
+
+Add account
+Rationem adde
+
+# (what kind of account)
+Add account: {0}
+Rationem adde: {0}
+
+Choose an account for {0}
+Rationem elige pro {0}
+
+No accounts
+Nullae rationes
+
+{0} wants to use an account of this device, but there is none that fits.
+{0} rationem huius machinae usurpare vult, sed nulla congruit.
+
+No certificates
+Nulla certificata
+
+{0} asks for a certificate to sign in, but there is none on this device.
+{0} certificatum ad subscribendum petit, sed in hac machina nullum est.
+
+Certificates can't be installed on this device.
+Certificata in hac machina insere non possunt.
+
+Choose a contact
+Contactum elige
+
+There are no contacts on this device yet.
+Nondum contactus in hac machina sunt.
+
+# (a list of sounds to choose from)
+Sounds
+Soni
+
+Default sound
+Sonus praefinitus
+
+# (no sound at all)
+Silent
+Silens
+
+Ringtone
+Tintinnabulum
+
+Notification sound
+Sonus notificationis
+
+Alarm sound
+Sonus horologii excitatoris
+
+This picture can't be opened
+Haec imago aperiri non potest
+
+The picture can't be saved
+Imago servari non potest
+
+# ---- Sharing, printing, downloads ----
+
+Install the app
+Applicationem insere
+
+It opens right after that
+Statim post hoc aperitur
+
+Save to Files
+Serva in Tabulas
+
+In the Downloads folder
+In repositorio Receptorum
+
+Copy text
+Textum exemplare
+
+Text copied
+Textus exemplatus
+
+Saved to Downloads: {0}
+Servatum in Receptis: {0}
+
+{0} {0|file|files} saved to Downloads
+{0} {0|tabula|tabulae} in Receptis servatae
+
+Print {0}
+{0} imprime
+
+# (how the paper lies)
+Landscape
+Ad latitudinem
+
+Save as PDF
+Serva ut PDF
+
+This can't be printed
+Imprimi non potest
+
+Downloaded: {0}
+Receptum: {0}
+
+Couldn't download {0}
+{0} recipi non potuit
+
+# ---- Short messages ----
+
+# (a button that takes all notifications away)
+Clear all
+Omnia deleta
+
+# (a button beside an answer to a notification)
+Send
+Mitte
+
+Volume {0}%
+Volumen {0}%
+
+# (a name in the list of apps that can open a page)
+Browser on the computer
+Navigator computatri
+
+No apps can perform this action.
+Nulla applicatio hanc actionem exsequi potest.
+
+{0} has no screen to open
+{0} schermum ad aperiendum non habet
+
+Tinydroid has no settings page for this
+Tinydroid paginam optionum huius rei non habet
+
+This device can't make phone calls
+Haec machina vocationes facere non potest
+
+This device has no camera
+Haec machina cameram non habet
+
+There is no SMS app yet
+Nondum applicatio SMS est
+
+There is no email app yet
+Nondum applicatio nuntiorum electronicorum est
+
+There is no clock app yet
+Nondum applicatio horologii est
+
+There is no calendar app yet
+Nondum applicatio calendarii est
+
+This app only works in portrait
+Haec applicatio tantum in erecto modo funguntur
+
+This app only works in landscape
+Haec applicatio tantum in iacenti modo funguntur
+
+Web pages are turned off in the settings
+Paginae interretiales in optionibus exstinctae sunt
+
+Web pages can't be shown here
+Paginae interretiales hic ostendi non possunt
+
+This computer has no Chrome or Chromium
+Hic computator Chrome vel Chromium non habet
+
+Full screen. F11 brings the window back, Esc is still the back button. The other buttons appear when the mouse touches the bottom edge.
+Plena schema. F11 fenestram reddit, Esc adhuc est clavis retro. Ceterae clavae apparent cum mus marginem inferiorem tangit.
+
+The next time you open this game, its picture will be sharper.
+Proxima vice quo hunc ludum aperis, imago acutior erit.
+
+The next time you open this game, its picture will be as sharp as the monitor. F11 brings the window back.
+Proxima vice quo hunc ludum aperis, imago tam acuta erit quam monitor. F11 fenestram reddit.
+
+The graphics card can't keep up. The next time you open this game, its picture will be a little less sharp, so that it runs smoothly.
+Scheda graphica non sufficit. Proxima vice quo hunc ludum aperis, imago paulo minus acuta erit, ut leviter currat.
+
+The graphics card isn't used this time, because Tinydroid stopped unexpectedly last time.
+Hac vice scheda graphica non adhibetur, quod Tinydroid ultima vice inexpectate constitit.
+
+# ---- When an app has stopped ----
+
+# (an app, and why)
+{0} has stopped: {1}.
+{0} constitit: {1}.
+
+# (such a why)
+it closed itself (code {0})
+se ipsum clausit (codex {0})
+
+# (an app that has stopped)
+The home screen
+Schermus initialis
+
+{0} didn't respond and was opened again.
+{0} non respondit et iterum apertum est.
+
+The app stopped while opening (code {0}).
+Applicatio in apertura constitit (codex {0}).
+
+The app stopped because of an error.
+Applicatio propter errorem constitit.
+
+The app stopped because of an error and was opened again.
+Applicatio propter errorem constitit et iterum aperta est.
+
+The app got stuck.
+Applicatio haesit.
+
+The app got stuck and was opened again.
+Applicatio haesit et iterum aperta est.
+
+The details are in the storage folder, in the file tinydroid.log.
+Singula in repositorio stationis sunt, in tabula tinydroid.log.
+
+# ---- The window on Windows, and the page of --serve ----
+
+Back
+Retro
+
+Home
+Domus
+
+Network on
+Rete in
+
+Network off
+Rete ex
+
+Dynamic FPS
+FPS dynamicus
+
+# (a button that leaves the full screen)
+Window
+Fenestra
+
+Full screen
+Plena schema
+
+Exit full screen
+Schema plena exi
+
+Dynamic (follows the monitor, as needed)
+Dynamicum (sequitur monitorem, ut opus est)
+
+Game mode: automatic
+Modus ludi: automaticus
+
+Game mode: on
+Modus ludi: in
+
+Game mode: off
+Modus ludi: ex
+
+Rotate screen
+Converte schermum
+
+# (in the title of the window)
+game mode
+modus ludi
+
+Tinydroid, opening...
+Tinydroid aperitur...
+
+An app wants to open this page in the browser:
+Applicatio hanc paginam in navigatro aperire vult:
+
+Android apps
+Applicationes Android
+
+All files
+Omnes tabulae
+
+Too many files at once. Drag in a few at a time, or the folder they are in.
+Nimis multae tabulae simul. Paucas simul trahe, aut repositorium in quo sunt.
+
+The file can't be opened.
+Tabula aperiri non potest.
+
+Copied to Downloads: {0}
+In Receptis copiatum: {0}
+
+{0} {0|file|files} copied to Downloads
+{0} {0|tabula|tabulae} in Receptis copiatae
+
+{0} can't be copied: {1}
+{0} copiari non potest: {1}
+
+The file can't be copied
+Tabula copiari non potest
+
+# (a folder)
+The file can't be copied to {0}
+Tabula in {0} copiari non potest
+
+# (a button that brings the keyboard)
+Keyboard
+Clavis
+
+Rotate
+Converte
+
+Frames per second
+Imagines per secundum
+
+Connecting
+Coniungitur
+
+Disconnected, trying again
+Disconiunctum, iterum conatur
+
+Copying {0}
+{0} exemplatur
+
+{0} MB RAM, {1} MB of it can't be released
+{0} MB RAM, quorum {1} MB liberari non possunt
+
+browser for web pages: {0} MB
+navigator paginarum interretialium: {0} MB
+
+Put the .apk file into {0}/data/app
+Pone tabulam .apk in {0}/data/app
+
+# ---- Starting ----
+
+Tinydroid is already running on this computer. A computer can only run one.
+Tinydroid iam in hoc computatro currit. Unus computator tantum unum currere potest.
+
+Tinydroid is already running on this computer, as administrator. A computer can only run one.
+Tinydroid iam in hoc computatro currit ut administrator. Unus computator tantum unum currere potest.
+
+Tinydroid is already running on this computer: without a window, for another user or in a sandbox. A computer can only run one.
+Tinydroid iam in hoc computatro currit: sine fenestra, pro alio usore aut in sandbox. Unus computator tantum unum currere potest.
+
+Tinydroid can't make sure that it is the only one on this computer: {0}
+Tinydroid certum facere non potest se unum esse in hoc computatro: {0}
+
+Close that one first, then check again.
+Illud prius claude, deinde iterum proba.
+
+The Tinydroid that is open can't take files right now. Try again later.
+Tinydroid apertum tabulas nunc accipere non potest. Postea iterum conare.
+
+The Tinydroid that was opened before is stuck.
+Tinydroid prius apertum haesit.
+
+End it and start again?
+Finire et iterum incipere?
+
+The other Tinydroid doesn't close. End it in the Task Manager, then try again.
+Alter Tinydroid non clauditur. Finī in Administratore Muneris et iterum conare.
+
+# (a version)
+Tinydroid {0} is still open.
+Tinydroid {0} adhuc apertum est.
+
+Another version of Tinydroid is still open.
+Alia versio Tinydroid adhuc aperta est.
+
+Close it and open Tinydroid {0}?
+Claudere et Tinydroid {0} aperire?
+
+The self-check needs two small test apps. Get {0} from the page where you got Tinydroid, unpack it into the folder of the program and try again.
+Probatio sui duas applicationes parvas probationis requirit. {0} ex pagina unde Tinydroid accepisti sume, in repositorium programmatis extrahe et iterum conare.
+
+Tinydroid can't start.
+Tinydroid incipere non potest.
+
+There is no file {0}.
+Tabula {0} non est.
+
+The folder "image" is missing. It belongs next to {0}.
+Repositorium "image" deest. Iuxta {0} esse debet.
+
+Extract the whole ZIP file to a folder first, then start {0} from there.
+Totum ZIP primum in repositorium extrahe, deinde {0} inde incipe.
+
+The folder "image" is from another version of Tinydroid and can't be adapted:
+Repositorium "image" ex alia versione Tinydroid est et aptari non potest:
+
+Extract the ZIP of this version into a new, empty folder, and move only the folder "storage" there.
+ZIP huius versionis in novum repositorium vacuum extrahe, et solum repositorium "storage" illuc move.
+
+Tinydroid can't start itself again: {0}
+Tinydroid se iterum incipere non potest: {0}
+
+Tinydroid stopped because of an error.
+Tinydroid propter errorem constitit.
+
+Tinydroid got stuck while starting.
+Tinydroid in incepto haesit.
+
+Close Tinydroid?
+Tinydroid claudere?
+
+This app isn't responding.
+Haec applicatio non respondet.
+
+Open it again? If not, Tinydroid keeps waiting.
+Iterum aperire? Si non, Tinydroid exspectare pergit.
+
+This app got stuck while opening.
+Haec applicatio in apertura haesit.
+
+Go back to the home screen?
+Ad schermum initialem redire?
+
+Checking for updates...
+Renovationes quaeruntur...
+
+Tinydroid is up to date
+Tinydroid recens est
+
+No release has been published yet.
+Nulla versio adhuc edita est.
+
+Could not check for updates.
+Renovationes quaeri non potuerunt.
+
+Tinydroid {0} is available
+Tinydroid {0} praesto est
+
+Release page
+Pagina dimissionis
+
+Downloads from GitHub and checks the checksum. Nothing is installed without your OK.
+Ex GitHub transfert et summam probationis examinat. Nihil sine tuo consensu inseritur.
+
+Download
+Transfer
+
+This release has no checksum, so it is not installed here. Open the release page to get it.
+Haec dimissio summam probationis non habet, itaque hic non inseritur. Pagina dimissionis aperi ut eam accipias.
+
+Downloading...
+Transfertur...
+
+Checksum does not match. Nothing was installed.
+Summa probationis non congruit. Nihil insertum est.
+
+Could not download the update.
+Renovationem transferre non potuit.
+
+Could not install the update.
+Renovationem inserere non potuit.
+
+Theme
+Thema
+
+Orientation
+Directio
+
+FPS
+FPS
+
+Game booster
+Auctor ludorum
+
+Game booster on: games get more room
+Auctor ludorum in: ludi plus spatii accipiunt
+
+Game booster off
+Auctor ludorum ex
+
+Network
+Rete
+
+You are at Home
+Iam in schermo initiali es
+
+Taskbar
+Barra munerum
+
+Display
+Ostende
+
+Density
+Densitas
+
+Applies now and stays after the app is opened again.
+Nunc valet et post iterum aperitionem applicationis manet.
+
+Portrait
+Erectus
+
+The screen is taller than it is wide, as on a phone.
+Schermus altior est quam latior, ut in telephono.
+
+The screen is wider than it is tall, as on a desktop.
+Schermus latior est quam altior, ut in desktop.
+
+Fullscreen
+Plena schema
+
+Hides the title bar and the footer.
+Abscondit barram tituli et pedem.
+
+Auto
+Automaticus
+
+Light
+Lucidus
+
+Dark
+Obscurus
+
+AMOLED black
+AMOLED niger
+
+Same as the theme button in the footer.
+Idem ac buttonus themati in pede.
+
+Footer
+Pes
+
+The buttons on both sides of the navbar. The navbar stays on.
+Buttones ad utrumque latus barrae navigationis. Barra navigationis in est.
+
+Network access
+Accessus ad rete
+
+Apps may connect to the internet.
+Applicationes ad interretum connecti possunt.
+
+Button in the taskbar that gives games more room.
+Butto in barra munerum qui ludis plus spatii dat.
+
+Show statistics
+Statistica ostende
+
+RAM, cache and network traffic in the status bar.
+RAM, cella et retis motus in barra status.
+
