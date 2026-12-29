@@ -359,7 +359,8 @@ unsafe fn choose() {
 /// Which of the three was chosen for games: 0 as the app is, 1 always, 2 never
 pub fn chosen(n: u8) { s().how = n; }
 unsafe fn toggle() { let on = !s().big; fill(on); s().asks.push(Ask::Full(on)); }
-/// What the device runs with now
+/// Network on or off, chosen in Settings: the same as the button in the bar
+pub fn net(on: bool) { let t = s(); if t.net != on { t.net = on; t.asks.push(Ask::Net); } }
 pub fn fps(n: u32) { let t = s(); if t.fps != n { t.fps = n; if t.shown { bar_changed(); } } }
 /// Something has happened on another thread.
 pub fn wake() { unsafe { PostMessageW(s().wnd, 0, 0, 0); } }

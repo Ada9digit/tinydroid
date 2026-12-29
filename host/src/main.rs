@@ -936,6 +936,8 @@ fn window_first(o: &mut Opt) -> Result<(), String> {
     if o.cfg.net { o.cfg.net = disk::text(format!("{d}\\network")).map_or(true, |s| s.trim() != "0"); }
     if !std::env::args().any(|a| a == "--size" || a == "--tv") { let (x, y, z) = w::fit(); o.cfg.w = x; o.cfg.h = y; if !std::env::args().any(|a| a == "--dpi") { o.cfg.dpi = z; } }
     if let Some((x, y, z)) = sharp(o, &d) { o.cfg.w = x; o.cfg.h = y; o.cfg.dpi = z; }
+    // (Settings shows the switch only where this is said: here is a window that can turn it)
+    if !std::env::args().any(|a| a == "--no-net") { o.cfg.props.push(("tinydroid.net".into(), if o.cfg.net { "1" } else { "0" }.into())); }
     w::open(o.cfg.w, o.cfg.h, o.cfg.net);
     w::dots(o.cfg.dpi);
     Ok(())
@@ -1010,6 +1012,7 @@ fn window(o: Opt, mut m: Machine, guest: String, t0: std::time::Instant, sound: 
                 Event::Other(s) if s == "pick" => w::pick(None),
                 Event::Other(s) if s.starts_with("fps ") => w::fps(s[4..].parse().unwrap_or(0)),
                 Event::Other(s) if s.starts_with("full ") => w::full(s.ends_with('1')),
+                Event::Other(s) if s.starts_with("net ") => w::net(s.ends_with('1')),
                 Event::Other(s) if s.starts_with("typing ") => w::typing(s.ends_with('1')),
                 Event::Other(s) if s.starts_with("caret ") => { let v: Vec<i32> = s.split(' ').filter_map(|n| n.parse().ok()).collect(); if let [l, t, r, b] = v[..] { w::caret(l, t, r, b); } }
                 Event::Other(s) if s.starts_with("chosen ") => w::chosen(match &s[7..] { "on" => 1, "off" => 2, _ => 0 }),
