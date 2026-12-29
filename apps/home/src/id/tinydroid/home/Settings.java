@@ -69,6 +69,20 @@ public class Settings extends Activity {
         l.addView(t);
         section(l, tr("Device"));
         row(l, tr("Language and time"), tr("Language, region, time zone and clock. Until you choose something, they are the same as on this computer."), false, null, () -> startActivity(new android.content.Intent().setClassName("android", "tinydroid.Place")));
+        section(l, tr("Display"));
+        section(l, tr("Density"));
+        String[] dn = { tr("Automatic"), "160 dpi", "240 dpi", "320 dpi", "480 dpi", "640 dpi" }; int[] dv = { 0, 160, 240, 320, 480, 640 };
+        for (int i = 0; i < dv.length; i++) { int v = dv[i]; row(l, dn[i], tr("Applies after the app is opened again."), true, () -> Prefs.word("dpi", "0").equals("" + v), () -> Prefs.dpi(v)); }
+        row(l, tr("Portrait"), tr("The screen is taller than it is wide, as on a phone."), true, () -> Prefs.word("orient", "portrait").equals("portrait"), () -> Prefs.orient("portrait"));
+        row(l, tr("Landscape"), tr("The screen is wider than it is tall, as on a desktop."), true, () -> Prefs.word("orient", "portrait").equals("landscape"), () -> Prefs.orient("landscape"));
+        row(l, tr("Fullscreen"), tr("Hides the title bar and the footer."), false, () -> Prefs.flag("fullscreen", false), () -> Prefs.fullscreen(!Prefs.flag("fullscreen", false)));
+        section(l, tr("Theme"));
+        String[] th = { "auto", "light", "dark", "amoled" }, thName = { tr("Auto"), tr("Light"), tr("Dark"), tr("AMOLED black") };
+        for (int i = 0; i < th.length; i++) { String v = th[i]; row(l, thName[i], tr("Same as the theme button in the footer."), true, () -> Prefs.word("theme", "auto").equals(v), () -> Prefs.setWord("theme", v)); }
+        section(l, tr("Footer"));
+        row(l, tr("Taskbar"), tr("The buttons on both sides of the navbar. The navbar stays on."), false, () -> Prefs.flag("taskbar", true), () -> Prefs.setFlag("taskbar", !Prefs.flag("taskbar", true)));
+        row(l, tr("Game booster"), tr("Button in the taskbar that gives games more room."), false, () -> Prefs.flag("gameBooster", false), () -> Prefs.setFlag("gameBooster", !Prefs.flag("gameBooster", false)));
+        row(l, tr("Show statistics"), tr("RAM, cache and network traffic in the status bar."), false, () -> Prefs.flag("statsShow", true), () -> Prefs.setFlag("statsShow", !Prefs.flag("statsShow", true)));
         section(l, tr("Status bar"));
         row(l, tr("Show FPS"), tr("How many frames were really shown in the last second."), false, Prefs::meter, () -> Prefs.meter(!Prefs.meter()));
         if (Stats.can()) {

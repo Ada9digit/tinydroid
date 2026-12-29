@@ -12,6 +12,7 @@ import android.view.*;
 import android.widget.*;
 import java.util.*;
 import tinydroid.Apps;
+import tinydroid.Prefs;
 import tinydroid.Stats;
 import tinydroid.Sys;
 
@@ -73,9 +74,73 @@ public class Home extends Activity {
         grid = new Grid(this);
         sheet.addView(grid, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(sheet, lies ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(root);
+        LinearLayout outer = new LinearLayout(this);
+        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.addView(root, new LinearLayout.LayoutParams(-1, 0, 1));
+        if (!Prefs.flag("fullscreen", false)) outer.addView(footer(), new LinearLayout.LayoutParams(-1, -2));
+        setContentView(outer);
         reload();
     }
+
+    void toast(String msg) { Toast.makeText(this, msg, Toast.LENGTH_SHORT).show(); }
+    /** A round text button for the footer: the label is a symbol, the description is spoken. */
+    TextView button(String sym, String what, View.OnClickListener go) {
+        TextView b = new TextView(this);
+        b.setText(sym); b.setTextSize(18); b.setTextColor(0xffcfd6e4); b.setGravity(Gravity.CENTER);
+        b.setContentDescription(what); b.setPadding(dp(10), dp(6), dp(10), dp(6));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x331f57c3), null, null));
+        b.setOnClickListener(go);
+        return b;
+    }
+    /** Footer: buttons on both sides, the navbar in the middle. The navbar is always shown; the side buttons follow Taskbar. */
+    LinearLayout footer() {
+        LinearLayout f = new LinearLayout(this);
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        f.setBackgroundColor(0xff151a24);
+        f.setPadding(dp(8), dp(4), dp(8), dp(4));
+        LinearLayout left = new LinearLayout(this), right = new LinearLayout(this), nav = new LinearLayout(this);
+        left.setGravity(Gravity.CENTER_VERTICAL);
+        right.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+        nav.setGravity(Gravity.CENTER);
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(0xff222a38); pill.setCornerRadius(dp(24));
+        nav.setBackground(pill);
+        nav.setPadding(dp(6), dp(4), dp(6), dp(4));
+        boolean task = Prefs.flag("taskbar", true);
+        if (task) {
+            left.addView(button("\u21BB", tr("Update"), v -> toast(tr("Tinydroid is up to date"))));
+            left.addView(button("\u2699", tr("Settings"), v -> startActivity(new Intent(this, Settings.class))));
+            left.addView(button("\u25D0", tr("Theme"), v -> cycleTheme()));
+            left.addView(button("\u25AF", tr("Orientation"), v -> toggleOrient()));
+            right.addView(button(fpsLabel(), tr("FPS"), v -> cycleFps()));
+            right.addView(button(Prefs.flag("gameBooster", false) ? "\u25B6" : "\u25B7", tr("Game booster"), v -> { Prefs.setFlag("gameBooster", !Prefs.flag("gameBooster", false)); toast(Prefs.flag("gameBooster", false) ? tr("Game booster on: games get more room") : tr("Game booster off")); recreate(); }));
+            right.addView(button("\u2261", tr("Statistics"), v -> { Prefs.setFlag("statsShow", !Prefs.flag("statsShow", true)); recreate(); }));
+            right.addView(button("\u21C5", tr("Network"), v -> toast(tr("Network: see Settings"))));
+            right.addView(button("+", tr("Open APK"), v -> toast(tr("Open APK is not in this version"))));
+            right.addView(button("\u26F6", tr("Full screen"), v -> { Prefs.fullscreen(!Prefs.flag("fullscreen", false)); recreate(); }));
+        }
+        nav.addView(button("\u2039", tr("Back"), v -> finish()));
+        nav.addView(button("\u25CB", tr("Home"), v -> toast(tr("You are at Home"))));
+        nav.addView(button("\u25A2", tr("Recents"), v -> toast(tr("Recents is not in this version"))));
+        right.addView(button(task ? "\u25AC" : "\u25AC", tr("Taskbar"), v -> { Prefs.setFlag("taskbar", !Prefs.flag("taskbar", true)); recreate(); }));
+        f.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
+        f.addView(nav, new LinearLayout.LayoutParams(-2, -2));
+        f.addView(right, new LinearLayout.LayoutParams(0, -2, 1));
+        if (!task) left.setVisibility(View.INVISIBLE);
+        return f;
+    }
+    String fpsLabel() { int n = Prefs.fps(); return (n == 0 ? "Dyn" : n + "") ; }
+    void cycleFps() {
+        int i = 0; for (int k = 0; k < Prefs.FPS.length; k++) if (Prefs.FPS[k] == Prefs.fps()) i = k;
+        Prefs.fps(Prefs.FPS[(i + 1) % Prefs.FPS.length]); recreate();
+    }
+    void cycleTheme() {
+        String[] order = { "auto", "light", "dark", "amoled" };
+        String cur = Prefs.word("theme", "auto"); int i = 0;
+        for (int k = 0; k < order.length; k++) if (order[k].equals(cur)) i = k;
+        Prefs.setWord("theme", order[(i + 1) % order.length]); recreate();
+    }
+    void toggleOrient() { Prefs.orient(Prefs.word("orient", "portrait").equals("portrait") ? "landscape" : "portrait"); recreate(); }
 
     @Override protected void onResume() { super.onResume(); h.post(tick); h.post(meter); h.postDelayed(stats, Stats.ask() ? 200 : 1500); }
     @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); h.removeCallbacks(meter); h.removeCallbacks(stats); }
