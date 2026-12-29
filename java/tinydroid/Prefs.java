@@ -99,6 +99,9 @@ public final class Prefs {
         once("told-lighter", tr("The graphics card can't keep up. The next time you open this game, its picture will be a little less sharp, so that it runs smoothly."));
     }
 
+    /** The version of this build; keep it in step with host/Cargo.toml. */
+    public static final String VERSION = "0.11.5";
+
     // ---- mode for games: no limit for memory, smooth pictures ----
     public static final String[] GAME = { "auto", "on", "off" };
     /** What was chosen: always, never, or for whatever is a game */

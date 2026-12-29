@@ -373,6 +373,9 @@ fn stress(m: &mut Machine, data: &str) {
     if let Ok(k) = std::env::var("TINYDROID_SLICE") { m.vm.slice = k.parse().unwrap_or(0); }
     m.vm.steady = skipped() != 0;
 }
+/// The density the device starts with, which "dpi 0" (Automatic) goes back to
+static AUTO_DPI: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
+
 fn run(mut o: Opt, raw: Vec<String>) -> Result<(), String> {
     if std::env::var("TINYDROID_CLOCK").map_or(false, |v| v == "work") { SKIPPED.store(1_000_000_000, std::sync::atomic::Ordering::Relaxed); }
     if let Ok(k) = std::env::var("TINYDROID_WROTE") { disk::resume(&k); }
@@ -889,6 +892,7 @@ fn window_first(o: &mut Opt) -> Result<(), String> {
     if let Some((x, y, z)) = sharp(o, &d) { o.cfg.w = x; o.cfg.h = y; o.cfg.dpi = z; }
     w::open(o.cfg.w, o.cfg.h, o.cfg.net);
     w::dots(o.cfg.dpi);
+    AUTO_DPI.store(o.cfg.dpi, std::sync::atomic::Ordering::Relaxed);
     Ok(())
 }
 /// Where the rest of it can be read. (Without the heap: `farewell`)
@@ -961,7 +965,7 @@ fn window(o: Opt, mut m: Machine, guest: String, t0: std::time::Instant, sound: 
                 Event::Other(s) if s.starts_with("fps ") => w::fps(s[4..].parse().unwrap_or(0)),
                 Event::Other(s) if s.starts_with("full ") => w::full(s.ends_with('1')),
                 Event::Other(s) if s == "traffic" => { let (r, t) = (net::TOTAL[0].load(std::sync::atomic::Ordering::Relaxed), net::TOTAL[2].load(std::sync::atomic::Ordering::Relaxed)); m.tell("Ltinydroid/Prefs;", "traffic(Ljava/lang/String;)V", &format!("{r} {t}")); }
-                Event::Other(s) if s.starts_with("dpi ") => { if let Ok(n) = s[4..].parse::<i32>() { if n > 0 { w::dots(n) } } }
+                Event::Other(s) if s.starts_with("dpi ") => { if let Ok(n) = s[4..].parse::<i32>() { w::dots(if n > 0 { n } else { AUTO_DPI.load(std::sync::atomic::Ordering::Relaxed) }) } }
                 Event::Other(s) if s.starts_with("typing ") => w::typing(s.ends_with('1')),
                 Event::Other(s) if s.starts_with("caret ") => { let v: Vec<i32> = s.split(' ').filter_map(|n| n.parse().ok()).collect(); if let [l, t, r, b] = v[..] { w::caret(l, t, r, b); } }
                 Event::Other(s) if s.starts_with("chosen ") => w::chosen(match &s[7..] { "on" => 1, "off" => 2, _ => 0 }),

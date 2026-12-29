@@ -101,6 +101,44 @@ public class Home extends Activity {
     }
 
     void toast(String msg) { Toast.makeText(this, msg, Toast.LENGTH_SHORT).show(); }
+
+    /** Asks GitHub for the newest release of Tinydroid, off the screen's thread, and says what it found. */
+    void update() {
+        toast(tr("Checking for updates..."));
+        new Thread(() -> {
+            String msg;
+            try {
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL("https://api.github.com/repos/zhinea/tinydroid/releases/latest").openConnection();
+                try {
+                    c.setConnectTimeout(15000); c.setReadTimeout(15000);
+                    c.setRequestProperty("Accept", "application/vnd.github+json");
+                    c.setRequestProperty("User-Agent", "tinydroid/" + Prefs.VERSION);
+                    int code = c.getResponseCode();
+                    if (code == 404) msg = tr("No release has been published yet.");
+                    else if (code != 200) msg = tr("Could not check for updates.");
+                    else {
+                        java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                        try (java.io.InputStream in = c.getInputStream()) { byte[] buf = new byte[4096]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); }
+                        String tag = new org.json.JSONObject(b.toString("UTF-8")).getString("tag_name").replaceFirst("^v", "");
+                        msg = newer(tag, Prefs.VERSION) ? tr("Tinydroid update available:") + " " + tag : tr("Tinydroid is up to date");
+                    }
+                } finally { c.disconnect(); }
+            } catch (Exception e) { msg = tr("Could not check for updates."); }
+            final String text = msg;
+            runOnUiThread(() -> toast(text));
+        }).start();
+    }
+
+    /** True when version a (like 0.12.0) is higher than b, number by number. */
+    static boolean newer(String a, String b) {
+        String[] x = a.split("\\."), y = b.split("\\.");
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            int p = i < x.length ? parse(x[i]) : 0, q = i < y.length ? parse(y[i]) : 0;
+            if (p != q) return p > q;
+        }
+        return false;
+    }
+    private static int parse(String s) { try { return Integer.parseInt(s.replaceAll("\\D.*", "")); } catch (NumberFormatException e) { return 0; } }
     /** A round text button for the footer: the label is a symbol, the description is spoken. */
     TextView button(String sym, String what, View.OnClickListener go) {
         TextView b = new TextView(this);
@@ -126,14 +164,14 @@ public class Home extends Activity {
         nav.setPadding(dp(6), dp(4), dp(6), dp(4));
         boolean task = Prefs.flag("taskbar", true);
         if (task) {
-            left.addView(button("\u21BB", tr("Update"), v -> toast(tr("Tinydroid is up to date"))));
+            left.addView(button("\u21BB", tr("Update"), v -> update()));
             left.addView(button("\u2699", tr("Settings"), v -> startActivity(new Intent(this, Settings.class))));
             left.addView(button("\u25D0", tr("Theme"), v -> cycleTheme()));
             left.addView(button("\u25AF", tr("Orientation"), v -> toggleOrient()));
             TextView fb = button(Prefs.flag("fpsShow", true) ? fpsLabel() : "\u2013", tr("FPS"), v -> cycleFps());
             fb.setOnLongClickListener(v -> { Prefs.setFlag("fpsShow", !Prefs.flag("fpsShow", true)); recreate(); return true; });
             right.addView(fb);
-            right.addView(button(Prefs.flag("gameBooster", false) ? "\u25B6" : "\u25B7", tr("Game booster"), v -> { Prefs.setFlag("gameBooster", !Prefs.flag("gameBooster", false)); toast(Prefs.flag("gameBooster", false) ? tr("Game booster on: games get more room") : tr("Game booster off")); recreate(); }));
+            right.addView(button(Prefs.game().equals("on") ? "\u25B6" : "\u25B7", tr("Game booster"), v -> { boolean on = !Prefs.game().equals("on"); Prefs.game(on ? "on" : "auto"); toast(on ? tr("Game booster on: games get more room") : tr("Game booster off")); recreate(); }));
             right.addView(button("\u2261", tr("Statistics"), v -> { Prefs.setFlag("statsShow", !Prefs.flag("statsShow", true)); recreate(); }));
             right.addView(button(Prefs.flag("net", true) ? "\u21C5" : "\u2715", tr("Network"), v -> { Prefs.setFlag("net", !Prefs.flag("net", true)); toast(Prefs.flag("net", true) ? tr("Network on") : tr("Network off")); recreate(); }));
             right.addView(button("+", tr("Open APK"), v -> startActivity(new Intent(this, Files.class))));
