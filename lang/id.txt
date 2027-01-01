@@ -64,6 +64,9 @@ Buka APK
 Settings
 Setelan
 
+Quick settings
+Setelan cepat
+
 # (the app that shows files)
 Files
 Berkas
@@ -111,6 +114,33 @@ Mati
 
 Applies from the next app you open.
 Berlaku mulai aplikasi berikutnya yang dibuka.
+
+Window
+Jendela
+
+Full screen
+Layar penuh
+
+The picture fills the whole monitor.
+Gambar memenuhi seluruh monitor.
+
+Key: {0}
+Tombol: {0}
+
+Rotate screen
+Putar layar
+
+Turns the device on its side and back, if the app allows it.
+Memutar perangkat ke samping dan kembali, kalau aplikasinya mengizinkan.
+
+Network
+Jaringan
+
+Apps may use the network
+Aplikasi boleh memakai jaringan
+
+Turn this off and no app reaches the internet. Applies from the next app you open.
+Matikan supaya tidak ada aplikasi yang terhubung ke internet. Berlaku mulai aplikasi berikutnya yang dibuka.
 
 Frames per second (FPS)
 Gambar per detik (FPS)
@@ -860,6 +890,9 @@ Kartu grafis tidak dipakai kali ini, karena terakhir kali Tinydroid berhenti di 
 {0} has stopped: {1}.
 {0} telah berhenti: {1}.
 
+{0} can't run here: it is protected by Google Play, and that protection does not work in Tinydroid.
+{0} tidak bisa berjalan di sini: aplikasi ini dilindungi Google Play, dan perlindungan itu tidak berfungsi di Tinydroid.
+
 # (such a why)
 it closed itself (code {0})
 menutup dirinya sendiri (kode {0})
@@ -896,40 +929,6 @@ Kembali
 
 Home
 Beranda
-
-Network on
-Jaringan nyala
-
-Network off
-Jaringan mati
-
-Dynamic FPS
-FPS dinamis
-
-# (a button that leaves the full screen)
-Window
-Jendela
-
-Full screen
-Layar penuh
-
-Exit full screen
-Kembali ke jendela
-
-Dynamic (follows the monitor, as needed)
-Dinamis (mengikuti monitor, seperlunya)
-
-Game mode: automatic
-Mode game otomatis
-
-Game mode: on
-Mode game nyala
-
-Game mode: off
-Mode game mati
-
-Rotate screen
-Putar layar
 
 # (in the title of the window)
 game mode
@@ -973,12 +972,6 @@ Berkas tidak bisa disalin ke {0}
 Keyboard
 Papan ketik
 
-Rotate
-Putar
-
-Frames per second
-Gambar per detik
-
 Connecting
 Menghubungkan
 
@@ -1010,6 +1003,9 @@ Tinydroid sudah berjalan di komputer ini, tanpa jendela, pada pengguna lain atau
 
 Tinydroid can't make sure that it is the only one on this computer: {0}
 Tinydroid tidak bisa memastikan bahwa ia satu-satunya di komputer ini: {0}
+
+Tinydroid doesn't run in a virtual machine, an emulator or a container. Start it on the computer itself. ({0})
+Tinydroid tidak berjalan di mesin virtual, emulator, atau kontainer. Jalankan langsung di komputernya. ({0})
 
 Close that one first, then check again.
 Tutup yang itu dulu, lalu periksa lagi.
@@ -1114,11 +1110,11 @@ Hapus tombol untuk {0}?
 Open a game first, then press Ctrl+Shift+F9.
 Buka game dulu, lalu tekan Ctrl+Shift+F9.
 
-Press the key that is to do something here.
-Tekan tombol yang akan dipakai di sini.
+Press a key or a gamepad button.
+Tekan tombol pada keyboard atau gamepad.
 
-Press a key, or click a circle to delete it.
-Tekan tombol, atau klik lingkaran untuk menghapusnya.
+Press a key or a gamepad button, or click a circle to delete it.
+Tekan tombol pada keyboard atau gamepad, atau klik lingkaran untuk menghapusnya.
 
 {0}: click the place that it touches, or drag for a swipe.
 {0}: klik tempat yang disentuhnya, atau seret untuk usapan.

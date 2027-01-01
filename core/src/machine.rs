@@ -333,7 +333,7 @@ impl Machine {
             ("ro.product.first_api_level", "30"), ("ro.build.id", "TINYDROID"), ("ro.build.display.id", "Tinydroid"), ("ro.build.type", "user"), ("ro.build.tags", "release-keys"), ("ro.build.user", "tinydroid"), ("ro.build.host", "tinydroid"), ("ro.build.date.utc", "1633046400"), ("ro.build.fingerprint", "tinydroid/tinydroid/tinydroid:11/TINYDROID/1:user/release-keys"),
             ("ro.product.brand", "Tinydroid"), ("ro.product.manufacturer", "Tinydroid"), ("ro.product.model", "Tinydroid"), ("ro.product.name", "tinydroid"), ("ro.product.device", "tinydroid"), ("ro.product.board", "tinydroid"), ("ro.board.platform", "tinydroid"), ("ro.hardware", "tinydroid"), ("ro.bootloader", "none"), ("ro.serialno", "unknown"),
             ("tinydroid.net", if c.net { "true" } else { "false" }), ("ro.product.cpu.abi", "arm64-v8a"), ("ro.product.cpu.abilist", "arm64-v8a"), ("ro.product.cpu.abilist64", "arm64-v8a"), ("ro.product.cpu.abilist32", ""), ("ro.config.low_ram", "true"), ("ro.debuggable", "0"), ("ro.secure", "1"), ("ro.opengles.version", "196608"), ("ro.zygote", "none"),
-            /* what an installer writes goes straight into the file */ ("fw.revocable_fd", "true"), ("dalvik.vm.heapsize", "64m"), ("dalvik.vm.heapgrowthlimit", "64m"), ("persist.sys.timezone", &zone), ("persist.sys.locale", locale), ("tinydroid.locales", &locales), ("tinydroid.hours", match c.hours { Some(true) => "24", Some(false) => "12", None => "" }), ("ro.product.locale", locale), ("sys.boot_completed", "1"), ("dev.bootcomplete", "1"), ("init.svc.bootanim", "stopped"), ("debug.force_rtl", "false"), ("persist.debug.new_insets", "2"), ("persist.sys.strictmode.disable", "true"), ("debug.hwui.render_dirty_regions", "true"),
+            /* what an installer writes goes straight into the file */ ("fw.revocable_fd", "true"), ("dalvik.vm.heapsize", "64m"), ("dalvik.vm.heapgrowthlimit", "64m"), ("persist.sys.timezone", &zone), ("persist.sys.locale", locale), ("tinydroid.locales", &locales), ("tinydroid.budget", &c.budget_mb.to_string()), ("tinydroid.hours", match c.hours { Some(true) => "24", Some(false) => "12", None => "" }), ("ro.product.locale", locale), ("sys.boot_completed", "1"), ("dev.bootcomplete", "1"), ("init.svc.bootanim", "stopped"), ("debug.force_rtl", "false"), ("persist.debug.new_insets", "2"), ("persist.sys.strictmode.disable", "true"), ("debug.hwui.render_dirty_regions", "true"),
         ] { crate::fw::os::set_prop(&mut vm, k, v); }
         for (k, v) in [("ro.sf.lcd_density", c.dpi.to_string()), ("qemu.sf.lcd_density", c.dpi.to_string())] { crate::fw::os::set_prop(&mut vm, k, &v); }
         if let Some(mcc) = MCC.split(' ').find(|m| m[..2] == c.sim).map(|m| &m[2..]) {
@@ -472,6 +472,8 @@ impl Machine {
     /// Hold the device another way: 0 to 3 quarters of a turn; "" for the other one of upright and lying. It counts for apps that do not ask for
     /// one of them.
     pub fn turn(&mut self, how: &str) { self.tell("Ltinydroid/Wm;", "user(Ljava/lang/String;)V", how) }
+    /// The panel with what one changes often opens above the app in front, or closes.
+    pub fn quick(&mut self) { self.tell("Ltinydroid/Quick;", "toggle(Ljava/lang/String;)V", "") }
     /// Who draws OpenGL from the next app on: "gpu", "cpu", or "auto" as it fits
     pub fn gl(&mut self, how: &str) { self.tell("Ltinydroid/Prefs;", "gl(Ljava/lang/String;)V", how) }
     /// May native code use several processors, from the next app on: "auto", or "1" for one only

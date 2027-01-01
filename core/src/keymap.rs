@@ -2,7 +2,7 @@
 //! and that is all there can be: nothing here presses twice, plays back several presses or waits for a time to come. The only clock is that of a swipe, which needs a
 //! moment to get from one place to the other. What programs send does not come through here (robot.rs).
 //!
-//! The map of an app is the file /data/system/keys/<package>, a line for each key (written by tinydroid/Keymap.java). Keys have the numbers of Android; places are parts
+//! The map of an app is the file /data/system/keys/<package>, a line for each key (written by tinydroid/Keymap.java). Keyboard keys have the numbers of Android, gamepad inputs use the range below; places are parts
 //! of the width and of the height of the screen, and how far a stick goes is a part of the shorter side.
 //!     tap 62 0.5 0.9                    a finger that is there as long as the key is down
 //!     swipe 45 0.2 0.5 0.8 0.5          a finger that goes from one place to another and lifts
@@ -15,6 +15,8 @@ use crate::vm::Vm;
 /// So long a swipe takes, and so long it is from one step of it to the next, in ns
 const WAY: u64 = 150_000_000;
 const PACE: u64 = 8_000_000;
+/// Host-only sources: standard gamepad buttons, then left stick up, down, left and right. 820 cancels the pad.
+pub const PAD: std::ops::Range<i32> = 800..820;
 /// Home and Back are never anything else: there is always a way out.
 const OUT: [i32; 2] = [3, 4];
 /// Ctrl+Shift+F9 opens the layer in which the map is made, and closes it (tinydroid/KeyEditor.java).
@@ -28,16 +30,16 @@ struct Entry { does: Does, keys: [i32; 4], at: [f32; 4], /* which of its keys ar
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Act { /* down, up or move, which finger, where on the screen */ Touch(i32, i32, f32, f32), /* down or up, and which one */ Key(i32, i32), /* for the layer in which the map is made */ Pressed(i32), Edit }
 #[derive(Default)]
-pub struct Map { all: Vec<Entry>, /* keys that are down and that the app knows nothing of */ held: Vec<i32>, /* somebody writes text */ pub typing: bool, /* the map is being made */ edit: bool, /* Ctrl or Shift, if one of them went down last while it is */ alone: Option<i32>, /* when swipes went on last */ went: u64, out: Vec<Act> }
+pub struct Map { all: Vec<Entry>, pad: bool, /* keys that are down and that the app knows nothing of */ held: Vec<i32>, /* somebody writes text */ pub typing: bool, /* the map is being made */ edit: bool, /* Ctrl or Shift, if one of them went down last while it is */ alone: Option<i32>, /* when swipes went on last */ went: u64, out: Vec<Act> }
 
 /// A line of the file; None: nobody understands it
 fn entry(l: &str) -> Option<Entry> {
     let w: Vec<&str> = l.split_ascii_whitespace().collect();
     let key = |i: usize| w.get(i).and_then(|k| k.parse().ok()).filter(|k| (1..1000).contains(k));
     let part = |i: usize| w.get(i).and_then(|p| p.parse().ok()).filter(|p| (0. ..=1.).contains(p));
-    let (does, n, m) = match *w.first()? { "tap" => (Does::Tap, 1, 2), "swipe" => (Does::Swipe, 1, 4), "stick" => (Does::Stick, 4, 3), "key" => (Does::Key(key(2)?), 1, 0), _ => return None };
+    let (does, n, m) = match *w.first()? { "tap" => (Does::Tap, 1, 2), "swipe" => (Does::Swipe, 1, 4), "stick" => (Does::Stick, 4, 3), "key" => (Does::Key(key(2).filter(|k| !(PAD.start..=PAD.end).contains(k))?), 1, 0), _ => return None };
     let (mut keys, mut at) = ([0; 4], [0.; 4]);
-    for i in 0..n { keys[i] = key(1 + i).filter(|k| !OUT.contains(k))?; }
+    for i in 0..n { keys[i] = key(1 + i).filter(|k| !OUT.contains(k) && *k != PAD.end)?; }
     for i in 0..m { at[i] = part(1 + n + i)?; }
     Some(Entry { does, keys, at, down: 0, since: 0 })
 }
@@ -60,8 +62,26 @@ impl Entry {
     }
 }
 impl Map {
+    /// Only the editor or an app with a binding needs the window to look for a controller.
+    pub fn wants_pad(&self) -> bool { self.edit || self.pad && !self.typing }
+    fn set(&mut self, all: Vec<Entry>, edit: bool) {
+        self.pad = all.iter().any(|e| e.keys.iter().any(|k| PAD.contains(k)));
+        (self.all, self.edit, self.alone) = (all, edit, None);
+    }
     /// A key goes down (0) or comes up (1). If the app is not to hear of it, what comes of it instead is in `out`.
     fn key(&mut self, action: i32, code: i32, meta: i32, now: u64, s: (f32, f32)) -> bool {
+        if code == PAD.end {
+            // A swipe can still be moving after its button came up. Leave the keyboard and mouse alone.
+            for k in PAD { self.key(1, k, 0, now, s); }
+            for (i, e) in self.all.iter_mut().enumerate() {
+                if e.since != 0 && PAD.contains(&e.keys[0]) {
+                    let p = e.swipe(now, s);
+                    self.out.push(Act::Touch(1, i as i32 + 1, p.0, p.1));
+                    e.since = 0;
+                }
+            }
+            return true;
+        }
         let held = self.held.iter().position(|k| *k == code);
         if action == 0 {
             // whoever holds a key down has pressed it once
@@ -74,12 +94,12 @@ impl Map {
                 if self.alone.is_none() { self.out.push(if done { Act::Edit } else { Act::Pressed(code) }); }
                 return true;
             }
-            if self.typing { return false; }
+            if self.typing { return PAD.contains(&code); }
         } else if let Some(i) = held {
             self.held.swap_remove(i);
             if self.alone == Some(code) { self.alone = None; self.out.push(Act::Pressed(code)); }
-        } else { return false; }
-        let Some((i, k)) = self.all.iter().enumerate().find_map(|(i, e)| e.keys.iter().position(|x| *x == code && code > 0).map(|k| (i, k))) else { return action != 0 };
+        } else { return PAD.contains(&code); }
+        let Some((i, k)) = self.all.iter().enumerate().find_map(|(i, e)| e.keys.iter().position(|x| *x == code && code > 0).map(|k| (i, k))) else { return action != 0 || PAD.contains(&code) };
         // each entry has one finger at most, and 0 is that of the mouse
         let (e, who, out) = (&mut self.all[i], i as i32 + 1, &mut self.out);
         let was = e.down;
@@ -171,7 +191,7 @@ pub fn begin(vm: &mut Vm, edit: bool) {
     let f = format!("/data/system/keys/{}", vm.ext.fw.pkg);
     let s = if edit { None } else { vm.ext.files.slurp(&f) };
     let m = &mut vm.ext.fw.keymap;
-    (m.all, m.edit, m.alone) = (s.map_or(vec![], |s| read(&String::from_utf8_lossy(&s))), edit, None);
+    m.set(s.map_or(vec![], |s| read(&String::from_utf8_lossy(&s))), edit);
 }
 /// Somebody begins to write text, or has done so: until then every key is what it is.
 pub fn typing(vm: &mut Vm, on: bool) { if on { lift(vm); } vm.ext.fw.keymap.typing = on; }
@@ -266,5 +286,48 @@ mod tests {
         for k in [59, 139, 113] { assert_eq!(key(&mut m, 1, k, 700), (true, vec![])); }
         // with one of them down any other key is what it always is
         assert_eq!((key(&mut m, 0, 59, 800), key(&mut m, 0, 51, 810), key(&mut m, 1, 51, 820), key(&mut m, 1, 59, 830)), ((true, vec![]), (true, vec![Pressed(51)]), (true, vec![]), (true, vec![])));
+    }
+    #[test]
+    fn gamepad_needed() {
+        let mut m = Map::default();
+        for (s, edit, want) in [("", false, false), ("key 29 30", false, false), ("stick 51 29 47 819 0.5 0.5 0.2", false, true), ("off\ntap 800 0 0", false, false), ("", true, true), ("tap 800 0 0", false, true)] {
+            m.set(read(s), edit);
+            assert_eq!(m.wants_pad(), want);
+        }
+        m.typing = true;
+        assert!(!m.wants_pad());
+        m.set(vec![], true);
+        assert!(m.wants_pad());
+    }
+    #[test]
+    fn gamepad_switch() {
+        let mut m = map("stick 816 818 817 819 0.5 0.5 0.2");
+        key(&mut m, 0, 816, 0);
+        key(&mut m, 0, 819, 1);
+        m.lift(2, S);
+        near(&std::mem::take(&mut m.out), &[Touch(1, 1, 128.28, 171.72)]);
+        m.all = read("key 816 66");
+        assert_eq!(key(&mut m, 0, 816, 3), (true, vec![]));
+        assert_eq!(key(&mut m, 1, 816, 4), (true, vec![]));
+        assert_eq!(key(&mut m, 0, 816, 5).1, [Key(0, 66)]);
+        assert_eq!(key(&mut m, 1, 820, 6).1, [Key(1, 66)]);
+        assert!(read("key 29 800\nkey 29 820\ntap 820 0 0").is_empty());
+    }
+    #[test]
+    fn gamepad() {
+        let mut m = map("tap 800 0.5 0.5\nkey 801 66\nswipe 812 0 0 1 1\nkey 29 30");
+        assert_eq!(key(&mut m, 0, 800, 1), (true, vec![Touch(0, 1, 100., 200.)]));
+        assert_eq!(key(&mut m, 0, 800, 2), (true, vec![]));
+        key(&mut m, 0, 801, 3);
+        key(&mut m, 0, 812, 4);
+        key(&mut m, 1, 812, 5);
+        key(&mut m, 0, 29, 6);
+        near(&key(&mut m, 1, 820, 79).1, &[Touch(1, 1, 100., 200.), Key(1, 66), Touch(1, 3, 100., 200.)]);
+        assert_eq!(key(&mut m, 1, 29, 80).1, vec![Key(1, 30)]);
+        assert_eq!(m.go(999999999, S), u64::MAX);
+        m.typing = true;
+        assert_eq!(key(&mut m, 0, 800, 81), (true, vec![]));
+        assert!(!key(&mut m, 0, 29, 82).0);
+        assert_eq!(key(&mut map("off\ntap 800 0 0"), 0, 800, 83), (true, vec![]));
     }
 }

@@ -45,6 +45,8 @@ pub type Map = (u64, u64, String, u64, i32, u16);
 pub struct Proc {
     /// Path.mNativePath, once native code has asked for that field: what it points to is made when somebody reads it
     pub path: u64,
+    /// Executable.artMethod, once native code has asked for that field: what it points to is a readable method record
+    pub art_method: u64,
     pub ctx: HashMap<u32, Box<Ctx>>, // by VM thread
     pub ready: bool,
     pub scs: bool, /* where a thread's shadow stack got less room than it asked for */ short: std::collections::HashSet<u64>, pub tls: (u8, u32), /* the JNIEnv of the main thread, the table of functions that all begin with, and those of threads that are over */ pub env: u64, pub table: u64, pub envs: Vec<u64>, pub jvm: u64, pub ret: u64, pub park: u64,
@@ -1075,6 +1077,16 @@ fn proc_file(vm: &mut Vm, p: &str) -> Option<Vec<u8>> {
     let rss = if p.ends_with("/status") || p.ends_with("/statm") { match vm.host.resident().0 { 0 => vm.host.rss_kb().0, r => r } } else { 0 };
     Some(match p {
         "/proc/self/maps" | "/proc/self/smaps" => {
+            // On Android the APK itself is mapped read-only, and native code reads /proc/self/maps to find it.
+            if !vm.ext.fw.pkg.is_empty() {
+                let apk = format!("/data/app/{}-1/base.apk", vm.ext.fw.pkg);
+                if !vm.proc().maps.iter().any(|x| x.2 == apk) {
+                    if let Ok(fd) = vm.ext.files.open(&apk, 0, 0) {
+                        if let Ok(st) = vm.ext.files.fstat(fd) { if st.size > 0 { let _ = mmap(vm, 0, st.size, 1, 2, fd, 0); } }
+                        let _ = vm.ext.files.close(fd);
+                    }
+                }
+            }
             let mut m = vm.proc().maps.clone();
             let st = vm.proc().stack;
             if st.1 != 0 { m.push((st.0, st.1, "[stack]".into(), 0, 3, 0)); }

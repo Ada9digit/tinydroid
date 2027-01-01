@@ -13,7 +13,7 @@ It is experimental. Of 368 free apps that were tried, 169 do what they are for, 
 
 ## Windows
 
-You need 64-bit Windows 10 (1803) or newer.
+You need 64-bit Windows 10 (1803) or newer on a real computer. Tinydroid does not start in a virtual machine.
 
 1. Download `tinydroid-v<version>.zip` from [Releases](https://github.com/zhinea/tinydroid/releases).
 2. Unpack the whole ZIP into a folder of its own.
@@ -22,11 +22,11 @@ You need 64-bit Windows 10 (1803) or newer.
 
 The program is not signed. Windows may show "Windows protected your PC" the first time, and Windows Defender may flag the download. [Why that is, and how to check](../../docs/usage.md#a-virus-warning).
 
-Apps may use the network. A button below the screen blocks it.
+The buttons below the screen are Back, Home and, on the right, three dots with the quick settings. Apps may use the network, unless you turn that off there.
 
 ## Linux
 
-You need x86-64 and glibc 2.35 or newer, as in Ubuntu 22.04, Debian 12 or Fedora 36.
+You need x86-64 and glibc 2.35 or newer, as in Ubuntu 22.04, Debian 12 or Fedora 36, on a real computer: no virtual machine, no WSL and no container.
 
 1. Download `tinydroid-v<version>-linux-x86_64.tar.xz` from [Releases](https://github.com/zhinea/tinydroid/releases).
 2. Unpack it and go into the folder:
