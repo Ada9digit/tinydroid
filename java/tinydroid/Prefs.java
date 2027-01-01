@@ -41,7 +41,7 @@ public final class Prefs {
     public static boolean meter() { return get("meter", "0").equals("1"); }
     public static void meter(boolean on) { put("meter", on ? "1" : "0"); apply(); }
     /** The host keeps this choice, the same one as in its window menu. "" where it cannot be changed (in a browser, for one). */
-    public static String net() { return android.os.SystemProperties.get("tinydroid.net", ""); }
+    public static String net() { return android.os.SystemProperties.get("tinydroid.net.switch", ""); }
     public static void net(boolean on) { Sys.host("net " + (on ? 1 : 0)); }
 
     /** Does everything go to the disk at once, as on a phone? If not, caches stay in memory. The host reads it when the next app starts. */

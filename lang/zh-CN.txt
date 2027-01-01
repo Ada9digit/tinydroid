@@ -1141,5 +1141,5 @@ Press the key that is to be another one.
 Space
 空格
 
-Apps can go online. A change opens this screen again.
-应用可以联网。更改后会重新打开此界面。
+Apps can go online. A change goes back to the home screen.
+应用可以联网。更改后会回到主屏幕。
