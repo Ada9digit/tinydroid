@@ -72,7 +72,7 @@ public class Settings extends Activity {
         row(l, tr("Language and time"), tr("Language, region, time zone and clock. Until you choose something, they are the same as on this computer."), false, null, () -> startActivity(new android.content.Intent().setClassName("android", "tinydroid.Place")));
         TextView used = text("", 13, 0xff5b6b8a, "sans-serif");
         used.setPadding(dp(20), dp(6), dp(20), dp(8)); used.setVisibility(View.GONE);
-        cur.addView(used);
+        l.addView(used);
         Prefs.traffic((in, out) -> { used.setText(tr("Since Tinydroid was opened, apps received {0} and sent {1} over the network. These numbers stay on this computer.", size(in), size(out))); used.setVisibility(View.VISIBLE); });
         section(l, tr("Status bar"));
         row(l, tr("Show FPS"), tr("How many frames were really shown in the last second."), false, Prefs::meter, () -> Prefs.meter(!Prefs.meter()));
