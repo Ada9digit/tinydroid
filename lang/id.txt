@@ -1084,9 +1084,6 @@ Kembali ke beranda?
 Screen density
 Kepadatan layar
 
-Takes effect when Tinydroid is started again.
-Berlaku setelah Tinydroid dijalankan lagi.
-
 Keys for games
 Tombol untuk game
 
