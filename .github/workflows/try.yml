@@ -1,0 +1,26 @@
+# Only for the branch tv-try: screenshots of Settings on a phone, a television and a wide screen.
+name: try
+on: { push: { branches: [tv-try] } }
+permissions: { contents: write }
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: A="sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=20"; $A update -q && $A install -yq clang lld openjdk-17-jdk-headless e2fsprogs zip
+      - uses: actions/cache@v4
+        id: android
+        with:
+          path: |
+            image
+            ~/tinydroid-tools
+          key: android-${{ hashFiles('tools/mkimage.py', 'tools/dev/sysroot.py', 'tools/dev/setup.sh', 'tools/dev/fdroid.sh', 'tools/start.used') }}
+      - if: steps.android.outputs.cache-hit != 'true'
+        run: bash tools/dev/setup.sh -y && bash tools/dev/fdroid.sh
+      - run: bash tools/dev/java.sh
+      - run: cargo build --profile quick -p tinydroid
+      - run: bash .github/try.sh
+      - run: |
+          git config user.name try; git config user.email try@localhost
+          git add shots && git commit -qm "Screenshots" && git push -q origin HEAD:tv-try
