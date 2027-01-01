@@ -1,0 +1,42 @@
+# Only for the branch win-try: does --update apply replace the running program on Windows?
+name: wintry
+on: { push: { branches: [win-try] } }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add x86_64-pc-windows-gnu && pip install --quiet --require-hashes -r tools/dev/zig.txt
+      - run: cargo zigbuild --profile quick -p tinydroid --no-default-features --target x86_64-pc-windows-gnu
+      - uses: actions/upload-artifact@v4
+        with: { name: exe, path: target/x86_64-pc-windows-gnu/quick/tinydroid.exe }
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: exe, path: built }
+      - shell: pwsh
+        run: |
+          $h = "$env:RUNNER_TEMP\home dir"; New-Item -ItemType Directory -Force "$h\image\system","$h\storage","$h\update\new\image\system" | Out-Null
+          Copy-Item built\tinydroid.exe "$h\tinydroid-v0.11.5.exe"
+          Set-Content "$h\image\mark" old; Set-Content "$h\storage\mine" kept; Set-Content "$h\update\new\image\mark" new
+          # a stand-in for the new program: it writes down its own name and its options
+          Set-Content stand.rs 'fn main() { let e = std::env::current_exe().unwrap(); std::fs::write(e.parent().unwrap().join("started.txt"), format!("{} {:?}", e.file_name().unwrap().to_string_lossy(), std::env::args().skip(1).collect::<Vec<_>>())).unwrap(); }'
+          rustc stand.rs -o "$h\update\new\tinydroid-v9.9.9.exe"
+          $p = Start-Process -PassThru -Wait -FilePath "$h\tinydroid-v0.11.5.exe" -ArgumentList '--update','apply','--locale','en-US'
+          Start-Sleep 3
+          $out = @("exit: $($p.ExitCode)", "files: $((Get-ChildItem $h).Name -join ', ')", "started: $(Get-Content "$h\started.txt" -ErrorAction SilentlyContinue)",
+            "image: $(Get-Content "$h\image\mark")", "storage: $(Get-Content "$h\storage\mine")", "old: $((Get-ChildItem "$h\update\old").Name -join ', ')")
+          $out | Tee-Object out.txt
+      - shell: bash
+        run: |
+          cargo test --target x86_64-pc-windows-gnu -p tinydroid --no-default-features update > test.txt 2>&1; echo "cargo test update: exit $?" >> out.txt; grep -E '^test |test result|^error' test.txt >> out.txt || tail -15 test.txt >> out.txt
+      - shell: bash
+        run: |
+          git config user.name try; git config user.email try@localhost
+          git add -f out.txt && git commit -qm "Windows result" && git push -q origin HEAD:win-try
