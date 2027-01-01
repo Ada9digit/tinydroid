@@ -1,0 +1,11 @@
+  0.016 Other("fps 0")
+  0.374 Drawn("id.tinydroid.home/id.tinydroid.home.Home")
+  0.374 Keyboard(false)
+  0.374 Idle("id.tinydroid.home.Home")
+  2.402 Keyboard(false)
+  2.629 Drawn("android/tinydroid.Setup")
+  2.634 Keyboard(false)
+  2.652 Idle("tinydroid.Setup")
+ 10.051 W tinydroid: memory 12 MB, goal 50, files 7 of it: program heap 3, Java heap 1, room for what is packed 0, 98 pages a second opened again (0.1% of the time), 1x slower, translated code 0. What it has: Java 1 (at least 4), photos 0, video frames 0, native blocks of the app 0
+ 23.587 saved /home/runner/work/tinydroid/tinydroid/shots/wide-6.png
+ 25.153 saved /home/runner/work/tinydroid/tinydroid/shots/wide-7.png
