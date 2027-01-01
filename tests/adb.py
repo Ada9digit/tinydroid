@@ -2,7 +2,7 @@
 app under development and to no other, what a shell may see, connections in both directions, and what Android Studio, Gradle, Flutter and React Native
 send. The app is tests/dev, built three times: under development, released, and tests for it that somebody else has signed. ADB=<client>, PORT, KEEP=1: the log stays.
 adb.py halves <port>: a message that comes in two halves, which the real adb does only once in a while"""
-import contextlib, hashlib, os, re, select, shutil, signal, socket, struct, subprocess, sys, tempfile, threading, time
+import contextlib, hashlib, os, re, select, shutil, signal, socket, struct, subprocess, sys, tempfile, threading, time, zipfile
 import xml.etree.ElementTree as XML
 
 def halves(port):
@@ -462,6 +462,10 @@ def tools(d):
     session(lambda *a, **k: (0, d.service(b'abb_exec:' + b'\0'.join(x.encode() for x in ('package', *a)), k.get('input', b''))))
     d.a('push', APK['dev'], '/data/local/tmp/dev.apk'); d.says('pm install of a file', 0, r'\ASuccess\Z', 'shell', 'pm install -r -t "/data/local/tmp/dev.apk"'); d.out('rm "/data/local/tmp/dev.apk"')
     d.says('an app that somebody else has signed', 1, r'Failure \[INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package id.tinydroid.dev signatures do not match', 'install', '-r', other_dev())
+    # an update whose signature does not cover the file, and one signed only the old way, may not replace the app
+    for name, apk in (('tampered', tampered_dev()), ('only signed the old way', old_dev()), ('with a signing block entry twice', twice_dev()), ('with another public key than in its certificate', key_dev())):
+        d.says(f'an update that is {name}', 1, r'Failure \[INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package id.tinydroid.dev signatures do not match.*Uninstall the old one first', 'install', '-r', apk)
+    d.says('the app that was there is still there', 0, '^Success$', 'install', '-r', APK['dev'])
     d.like('list of packages', f'^package:{DEV}$', d.out(f'pm list packages --user 0 {DEV}')); d.like('path', f'^package:/data/app/.*apk$', d.out(f'pm path --user 0 {DEV}')); d.says('no path', 1, r'\A\Z', 'shell', 'pm path no.such')
     d.out(f'am force-stop {DEV}'); d.front(HOME); d.like('am start', '^Starting: Intent { act=android.intent.action.MAIN cat=\\[android.intent.category.LAUNCHER\\] flg=0x10000000 cmp=id.tinydroid.dev/.Main }$', d.out(f'am start -n "{A}" -a android.intent.action.MAIN -c android.intent.category.LAUNCHER')); d.front(DEV)
     d.eq('pidof', (d.sh(f'pidof {DEV}'), d.sh(f'pidof -s {DEV}'), d.sh('pidof no.such')), ((0, '4321'), (0, '4321'), (1, ''))); d.says('an activity that is not there', 1, '^Error: Activity class {id.tinydroid.dev/id.tinydroid.dev.None} does not exist.$', 'shell', f'am start -n {DEV}/.None')
@@ -488,6 +492,40 @@ def other_dev():
     """The app under its own name, signed with another key"""
     o = f'{HERE}/target/dev2.apk'; b = os.environ.get('TOOLS') or os.path.expanduser('~/tinydroid-tools')
     subprocess.run(['java', '-jar', f'{b}/android-15/lib/apksigner.jar', 'sign', '--ks', f'{HERE}/target/other.keystore', '--ks-pass', 'pass:android', '--out', o, APK['dev']], capture_output=True, check=True); return o
+def tampered_dev():
+    """The app with one byte changed after it was signed"""
+    o = f'{HERE}/target/dev-tampered.apk'; b = bytearray(open(APK['dev'], 'rb').read()); i = zipfile.ZipFile(APK['dev']).getinfo('classes.dex'); n, e = struct.unpack_from('<HH', b, i.header_offset + 26); b[i.header_offset + 30 + n + e + 100] ^= 1; open(o, 'wb').write(b); return o
+def block(b):
+    eocd = b.rfind(b'PK\x05\x06'); cd = struct.unpack_from('<I', b, eocd + 16)[0]; size = struct.unpack_from('<Q', b, cd - 24)[0]; at = cd - size - 8
+    o, found = at + 8, None
+    while o + 12 <= cd - 24:
+        n, id = struct.unpack_from('<QI', b, o)
+        if id == 0xf05368c0: return eocd, cd, at, o, 8 + n
+        if id == 0x7109871a: found = eocd, cd, at, o, 8 + n
+        o += 8 + n
+    if found: return found
+    raise ValueError('no signing block entry')
+def twice_dev():
+    """The app with its signing block entry in the block twice; what is signed does not cover the block"""
+    o = f'{HERE}/target/dev-twice.apk'; b = bytearray(open(APK['dev'], 'rb').read()); eocd, cd, at, entry, n = block(b)
+    b[cd - 24:cd - 24] = b[entry:entry + n]
+    for q in (at, cd + n - 24): struct.pack_into('<Q', b, q, struct.unpack_from('<Q', b, q)[0] + n)
+    struct.pack_into('<I', b, eocd + n + 16, cd + n); open(o, 'wb').write(b); return o
+def key_dev():
+    """The app with one byte of the signer's public key changed; the signature still checks against the certificate"""
+    o = f'{HERE}/target/dev-key.apk'; b = bytearray(open(APK['dev'], 'rb').read()); _, _, _, entry, _ = block(b)
+    def part(q):
+        n = struct.unpack_from('<I', b, q)[0]; return q + 4, n
+    q, _ = part(entry + 12); q, _ = part(q)  # the sequence, then the first signer
+    q, n = part(q); q += n  # its signed data
+    if struct.unpack_from('<I', b, entry + 8)[0] == 0xf05368c0: q += 8  # the oldest and newest Android of a v3 signer
+    q, n = part(q); q += n  # its signatures
+    q, n = part(q); b[q + n - 1] ^= 1  # its public key
+    open(o, 'wb').write(b); return o
+def old_dev():
+    """The app signed only with the scheme of Android before 7, by the same key"""
+    o = f'{HERE}/target/dev-v1.apk'; b = os.environ.get('TOOLS') or os.path.expanduser('~/tinydroid-tools')
+    subprocess.run(['java', '-jar', f'{b}/android-15/lib/apksigner.jar', 'sign', '--ks', f'{b}/debug.keystore', '--ks-pass', 'pass:android', '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'false', '--v3-signing-enabled', 'false', '--out', o, APK['dev']], capture_output=True, check=True); return o
 if __name__ == '__main__':
     if sys.argv[1] == 'halves': halves(int(sys.argv[2])); sys.exit()
     APK = build(); d = Device(os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), int(os.environ.get('PORT', 6300)), os.environ.get('ADB') or shutil.which('adb') or os.path.expanduser('~/tinydroid-tools/platform-tools/adb'))

@@ -21,10 +21,17 @@ fn package(tag: &str) -> String { if cfg!(windows) { format!("tinydroid-{tag}.zi
 pub fn possible(sys: &str) -> bool {
     let Some(h) = home() else { return false };
     let ours = crate::own::packaged() || cfg!(feature = "trace") && std::env::var_os("TINYDROID_RELEASES").is_some();
-    ours && cfg!(target_arch = "x86_64") && std::path::absolute(sys).is_ok_and(|s| s == h.join("image")) && writable(&h.join(DIR))
+    ours && cfg!(target_arch = "x86_64") && std::path::absolute(sys).is_ok_and(|s| s == h.join("image")) && writable(&h)
 }
-/// (The folder that is made to find out goes again, if nothing is in it)
-fn writable(d: &Path) -> bool { let ok = std::fs::create_dir_all(d).is_ok(); let _ = std::fs::remove_dir(d); ok }
+/// May new files be made there? The system is asked: nothing is written to find out.
+#[cfg(unix)]
+fn writable(d: &Path) -> bool { std::ffi::CString::new(std::os::unix::ffi::OsStrExt::as_bytes(d.as_os_str())).is_ok_and(|p| unsafe { libc::access(p.as_ptr(), libc::W_OK | libc::X_OK) == 0 }) }
+#[cfg(windows)]
+fn writable(d: &Path) -> bool {
+    use std::os::windows::fs::OpenOptionsExt;
+    // FILE_ADD_FILE | FILE_ADD_SUBDIRECTORY, and FILE_FLAG_BACKUP_SEMANTICS to open a folder
+    std::fs::OpenOptions::new().access_mode(0x2 | 0x4).custom_flags(0x0200_0000).open(d).is_ok()
+}
 fn run(program: &str, args: &[&str]) -> Result<String, String> {
     // those of Windows itself, not others of the same name that somebody has installed
     let p = if cfg!(windows) { format!("{}\\System32\\{program}.exe", std::env::var("SystemRoot").unwrap_or("C:\\Windows".into())) } else { program.into() };
@@ -82,9 +89,9 @@ fn program(d: &Path) -> Option<std::ffi::OsString> {
 fn swap(home: &Path, was: &std::ffi::OsStr) -> Result<(), String> {
     let (new, old) = (home.join(DIR).join("new"), home.join(DIR).join("old"));
     std::fs::create_dir_all(&old).map_err(|e| e.to_string())?;
-    let mut names: Vec<_> = std::fs::read_dir(&new).map_err(|e| e.to_string())?.flatten().map(|e| e.file_name()).filter(|n| n != "storage").collect();
-    // the program with the version before this one in its name goes, too
-    if !names.iter().any(|n| n == was) { names.push(was.to_os_string()); }
+    // the program keeps the name it has, so that shortcuts and pins still find it
+    if let Some(p) = program(&new).filter(|p| p != was) { std::fs::rename(new.join(&p), new.join(was)).map_err(|e| format!("{}: {e}", p.to_string_lossy()))?; }
+    let names: Vec<_> = std::fs::read_dir(&new).map_err(|e| e.to_string())?.flatten().map(|e| e.file_name()).filter(|n| n != "storage").collect();
     let mut done: Vec<(PathBuf, PathBuf)> = vec![];
     let mut step = |from: PathBuf, to: PathBuf| std::fs::rename(&from, &to).map(|()| done.push((from.clone(), to))).map_err(|e| format!("{}: {e}", from.display()));
     let r = names.iter().try_for_each(|n| {
@@ -113,13 +120,11 @@ pub fn step(a: &[String]) -> i32 {
         }
         Some("apply") => {
             let Some(was) = std::env::current_exe().ok().and_then(|p| p.file_name().map(|n| n.to_os_string())) else { return 1 };
-            let now = program(&dir.join("new"));
             // the device that has started this is still on its way out, and Windows keeps its files until then
             let t = Instant::now();
             let r = loop { match swap(&home, &was) { Err(_) if t.elapsed() < Duration::from_secs(30) => std::thread::sleep(Duration::from_millis(200)), r => break r } };
-            let start = match (&r, now) { (Ok(()), Some(n)) => n, _ => was.clone() };
             if let Err(e) = &r { eprintln!("update: {e}"); let _ = std::fs::write(dir.join("said"), format!("failed {e}")); }
-            if let Err(e) = Command::new(home.join(start)).args(&a[1..]).spawn() { eprintln!("update: {e}"); return 1; }
+            if let Err(e) = Command::new(home.join(&was)).args(&a[1..]).spawn() { eprintln!("update: {e}"); return 1; }
             r.is_err() as i32
         }
         _ => 2,
@@ -177,10 +182,10 @@ mod tests {
     fn storage_stays_and_the_rest_is_new() {
         let h = tmp("swap");
         for (p, s) in [("image/system/a", "old"), ("image/system/gone", "old"), ("storage/data/x", "mine"), ("tinydroid-v1.exe", "old"), ("note.txt", "mine")] { put(h.join(p), s); }
-        for (p, s) in [("update/new/image/system/a", "new"), ("update/new/storage/data/x", "theirs"), ("update/new/tinydroid-v2.exe", "new")] { put(h.join(p), s); }
+        for (p, s) in [("update/new/image/system/a", "new"), ("update/new/storage/data/x", "theirs"), (if cfg!(windows) { "update/new/tinydroid-v2.exe" } else { "update/new/tinydroid" }, "new")] { put(h.join(p), s); }
         swap(&h, "tinydroid-v1.exe".as_ref()).unwrap();
-        assert_eq!((is(h.join("image/system/a")), is(h.join("tinydroid-v2.exe"))), ("new".into(), "new".into()));
-        assert!(!h.join("image/system/gone").exists() && !h.join("tinydroid-v1.exe").exists());
+        assert_eq!((is(h.join("image/system/a")), is(h.join("tinydroid-v1.exe"))), ("new".into(), "new".into()));
+        assert!(!h.join("image/system/gone").exists() && !h.join("tinydroid-v2.exe").exists() && !h.join("tinydroid").exists());
         assert_eq!((is(h.join("storage/data/x")), is(h.join("note.txt"))), ("mine".into(), "mine".into()));
         let _ = std::fs::remove_dir_all(h);
     }
