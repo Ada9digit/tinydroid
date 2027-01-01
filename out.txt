@@ -1,0 +1,11 @@
+exit: 0
+files: image, storage, update, started.txt, tinydroid-v0.11.5.exe, tinydroid-v9.9.9.pdb
+started: tinydroid-v0.11.5.exe ["--locale", "en-US"]
+image: new
+storage: kept
+old: image, tinydroid-v0.11.5.exe
+cargo test update: exit 0
+test update::tests::versions ... ok
+test update::tests::checksum ... ok
+test update::tests::storage_stays_and_the_rest_is_new ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.01s
