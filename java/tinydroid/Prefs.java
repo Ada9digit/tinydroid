@@ -79,7 +79,9 @@ public final class Prefs {
     static void stays(boolean on) { put(own("background"), on ? "1" : null); }
     static void held(int r) { put(own("rotate"), r == lying() ? null : "" + r); }
     /** What Settings chose for every app that was not turned by itself: 1 lying, 0 standing */
-    private static int lying() { return get("orient", "").equals("landscape") ? 1 : 0; }
+    private static int lying() { return !wide() && get("orient", "").equals("landscape") ? 1 : 0; }
+    /** Was the device made wider than it is tall? `Wm.user` counts from how it was made. */
+    public static boolean wide() { int[] d = Sys.display(); return (d[4] & 1) == 0 ? d[0] > d[1] : d[1] > d[0]; }
     /** How the screen is held now, for the marks in Settings */
     public static boolean landscape() { return (Wm.user & 1) != 0; }
     /** From Settings: this way up and no other, and it is kept for the next start. */
