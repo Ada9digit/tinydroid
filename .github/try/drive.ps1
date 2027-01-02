@@ -46,6 +46,7 @@ foreach ($line in Get-Content .github\try\steps.txt) {
     }
     'reset' { Remove-Item -Recurse -Force tinydroid-windows\storage -ErrorAction SilentlyContinue }
     'prefs' { $f='tinydroid-windows\storage\data\system\prefs'; Say "$($a[1]): $(if (Test-Path $f) { (Get-Content $f) -join ' | ' } else { 'no prefs file' })" }
+    'type'  { [System.Windows.Forms.SendKeys]::SendWait($a[1]); Start-Sleep -Milliseconds 500 }
     'stop'  { Stop-All; Say "stopped, processes left: $(@(Get-Process tinydroid* -ErrorAction SilentlyContinue).Count)" }
   }
 }

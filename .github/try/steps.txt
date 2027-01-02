@@ -9,19 +9,14 @@ drag 512 620 512 300
 wait 3
 drag 512 620 512 300
 wait 3
-click 639 430
+click 639 473
 wait 3
 prefs verylarge
-shot d1-chosen
+shot f1-chosen
 stop
 start
 wait 35
-shot d2-restart
-click 659 690
-wait 6
-click 543 635
-wait 10
-shot d3-settings
+shot f2-restart
 stop
 reset
 start
@@ -32,5 +27,23 @@ click 543 635
 wait 10
 click 639 602
 wait 5
-shot e1-dialog
+click 408 372
+wait 1
+type 1280
+click 502 372
+wait 1
+type 800
+click 596 372
+wait 1
+type 200
+wait 2
+shot g1-typed
+click 623 422
+wait 3
+prefs custom
+shot g2-ok
+stop
+start
+wait 35
+shot g3-restart
 stop
