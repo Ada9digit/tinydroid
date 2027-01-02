@@ -7,7 +7,7 @@ wait 40
 shot 01-home320
 click 659 690
 wait 6
-click 543 660
+click 543 635
 wait 10
 stored in-settings-320
 shot 02-settings320
