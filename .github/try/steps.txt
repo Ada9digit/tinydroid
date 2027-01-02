@@ -3,21 +3,9 @@ wait 30
 stop
 dpi 320
 start
-wait 30
+wait 40
+stored while-running
 shot 01-home320
 click 659 690
 wait 6
 shot 02-home320-dots
-stop
-dpi 240
-start
-wait 30
-shot 03-home240
-click 553 420
-wait 8
-shot 04-after-click240
-stop
-dpi 480
-start
-wait 30
-shot 05-home480
