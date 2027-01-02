@@ -1,6 +1,6 @@
 #!/bin/bash
 # window.sh <tinydroid binary> <image>: the window on Linux (host/src/unix/window.rs) on a display that nobody sees: it opens, shows the device, hears mouse and keyboard, stays when another app
-# comes, fills the screen, and saves when it is closed. And what it costs: the memory of the home screen in it, a while after the last picture. Needs Xvfb, openbox, xdotool and xprop.
+# comes, fills the screen, has the shape that the settings say, and saves when it is closed. And what it costs: the memory of the home screen in it, a while after the last picture. Needs Xvfb, openbox, xdotool and xprop.
 B=$(realpath "$1"); I=$(realpath "$2"); cd "$(dirname "$0")/.."; T=$(mktemp -d); N=0; F=0
 for x in Xvfb openbox xdotool xprop xwd; do command -v $x > /dev/null || { echo "$x is missing"; exit 1; }; done
 ok() { if eval "$2"; then N=$((N + 1)); else F=$((F + 1)); echo "FAILED: $1"; tail -15 $T/log | cut -c1-300; fi; }
@@ -12,6 +12,9 @@ mkdir -p $T/d/data/app; cp target/suite.apk $T/d/data/app/
 win() { xdotool search --class tinydroid 2> /dev/null | tail -1; }
 # how many colours the window shows
 colours() { xwd -silent -id $1 2> /dev/null | python3 -c 'import sys; d = sys.stdin.buffer.read()[4000:]; print(len({d[i:i + 3] for i in range(0, len(d) - 4, 4)}))'; }
+# is the picture in it so many pixels wide and high, give or take two? The bar below it has 44
+sized() { local WIDTH HEIGHT; eval "$(xdotool getwindowgeometry --shell $(win) | grep -E '^(WIDTH|HEIGHT)=')"; [ $((WIDTH - $1)) -ge -2 ] && [ $((WIDTH - $1)) -le 2 ] && [ $((HEIGHT - 44 - $2)) -ge -2 ] && [ $((HEIGHT - 44 - $2)) -le 2 ]; }
+picture() { command -v ffmpeg > /dev/null && mkdir -p target/tests && ffmpeg -loglevel error -y -f x11grab -video_size 1600x1000 -i $DISPLAY -frames:v 1 target/tests/window-$1.png < /dev/null; }
 begin() { $B --sys $I --data $T/d --log 4 --locale en-US --no-stats "$@" > $T/log 2>&1 & P=$!; }
 
 # (both are measured as long after they have started)
@@ -60,15 +63,28 @@ ok "the quick settings open above the app and close again" "till 10 'grep -q \"t
 # their last line opens the settings, and from there Back leads to the app as well
 dots; for i in 1 2 3 4 5 6 7 8; do xdotool key Down; sleep .2; done; xdotool key Return
 ok "the settings open above the app" "till 20 'grep -q \"START .*tinydroid.Setup\" $T/log' && sleep 3 && ! tr '\\0' ' ' < /proc/$P/cmdline | grep -q -- '--fds x11'"
+# there somebody chooses another shape: the fourth line from the top is the tall phone. The first key may go to the first line or to the second
+picture settings; for i in 1 2 3 4; do xdotool key Down; sleep .2; done; xdotool key Return; sleep 1
+case $(grep '^screen=' $T/d/data/system/prefs) in screen=tablet) xdotool key Up; sleep .2; xdotool key Return; sleep 1;; '') xdotool key Down; sleep .2; xdotool key Return; sleep 1;; esac; picture settings-tall
+ok "another shape can be chosen there" "grep -qx screen=tall $T/d/data/system/prefs"
 xdotool mousemove --window $W 32 $((HEIGHT - 20)) click 1; sleep 2; xdotool windowfocus --sync $W; xdotool key b
 ok "and Back leads to it again" "till 10 'grep -q \"touches: key 30 down\" $T/log'"
 # Home is beside it
 xdotool mousemove --window $W 96 $((HEIGHT - 20)) click 1
 ok "Home is another process with the same window" "till 30 'tr \"\\0\" \" \" < /proc/$P/cmdline | grep -q -- \"--fds x11\"' && sleep 4 && [ \"\$(win)\" = $W ] && [ \$(colours $W) -gt 20 ]"
+ok "and has the new shape" "till 10 'sized 396 880'"; picture home-tall
 xdotool windowquit $W 2> /dev/null || xdotool key --window $W alt+F4 2> /dev/null
 ok "it ends when somebody closes it" "till 10 '! kill -0 $P 2> /dev/null'"
 wait $P; E=$?; ok "without an error" "[ $E = 0 ]"
 ok "the display has nothing to complain about" "! grep -q 'display: error' $T/log"
+# ---- the shapes that one can choose, in a window that begins with them. What is too big for the monitor is shown smaller ----
+shape() { printf "$1\n" > $T/d/data/system/prefs; begin --offline "${@:4}"; ok "$1 ${*:4}: a window of $2x$3" "till 60 '[ -n \"\$(win)\" ]' && W=\$(win) && till 10 'sized $2 $3'"; }
+done_() { kill $P; wait $P 2> /dev/null; }
+shape screen=tablet 660 880; ok "a tablet shows the home screen" "till 90 '[ \$(colours $W) -gt 20 ]'"; sleep 2; picture home-tablet; done_
+shape 'screen=1280x800@200' 1280 800; done_
+shape 'screen=1080x1920@480' 515 916; done_
+shape 'screen=1x1@1' 480 854; done_
+shape screen=tablet 600 900 --size 600x900; done_
 env -u DISPLAY $B --sys $I --data $T/d > $T/log 2>&1; E=$?
 ok "without a display it says what to do" "[ $E = 2 ] && grep -q -- --serve $T/log"
 kill $DESK $SERVER; echo "$N ok, $F failed; the home screen at rest: $((R / 1024)).$((R % 1024 * 10 / 1024)) MB in a window, $((S / 1024)).$((S % 1024 * 10 / 1024)) MB without"; rm -rf $T; [ $F = 0 ]

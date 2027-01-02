@@ -257,6 +257,75 @@ Tampilkan FPS
 How many frames were really shown in the last second.
 Berapa gambar yang benar-benar tampil dalam satu detik terakhir.
 
+Screen
+Layar
+
+Phone
+Ponsel
+
+Tall phone
+Ponsel tinggi
+
+Tablet
+Tablet
+
+The shape of most phones. Right for nearly all apps and games.
+Bentuk kebanyakan ponsel. Cocok untuk hampir semua aplikasi dan game.
+
+More room from top to bottom, as on newer phones.
+Lebih panjang ke bawah, seperti ponsel baru.
+
+Much wider. Many apps show more at once.
+Jauh lebih lebar. Banyak aplikasi menampilkan lebih banyak sekaligus.
+
+Custom
+Atur sendiri
+
+Your own width, height and DPI.
+Lebar, tinggi, dan DPI pilihanmu sendiri.
+
+Tinydroid takes the largest size that fits on your monitor. Now it is {0} x {1} with {2} DPI. Applies from the next app you open.
+Tinydroid memakai ukuran terbesar yang muat di monitormu. Sekarang {0} x {1} dengan {2} DPI. Berlaku mulai aplikasi berikutnya yang kamu buka.
+
+Text and buttons
+Teks dan tombol
+
+This is how big text will be.
+Sebesar inilah teksnya nanti.
+
+Small
+Kecil
+
+Normal
+Normal
+
+Large
+Besar
+
+Very large
+Sangat besar
+
+More fits on the screen.
+Lebih banyak yang muat di layar.
+
+As on a phone.
+Seperti di ponsel.
+
+Easier to read.
+Lebih mudah dibaca.
+
+Easiest to read. Some apps may cut off long texts.
+Paling mudah dibaca. Beberapa aplikasi mungkin memotong teks panjang.
+
+Width
+Lebar
+
+Height
+Tinggi
+
+This size can't be used. Width and height can be 240 to 4096, about 4 million pixels in all, and DPI at most half of the shorter side.
+Ukuran ini tidak bisa dipakai. Lebar dan tinggi boleh 240 sampai 4096, totalnya sekitar 4 juta piksel, dan DPI paling besar setengah sisi yang lebih pendek.
+
 Statistics
 Statistik
 

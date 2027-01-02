@@ -141,6 +141,16 @@ public final class Prefs {
     public static boolean straight() { return !get("straight", "1").equals("0"); }
     public static void straight(boolean on) { put("straight", on ? null : "0"); }
 
+    // ---- how big the device is ----
+    /** As most phones, as newer ones, as a tablet, or a size of its own such as "1080x1920@480". The host makes the next app start with it (host/src/shape.rs). */
+    public static final String[] SCREEN = { "auto", "tall", "tablet" };
+    public static String screen() { return get("screen", "auto"); }
+    public static void screen(String v) { put("screen", v.equals("auto") ? null : v); }
+    /** How big text and buttons are, in hundredths of what is usual */
+    public static final int[] SCALE = { 85, 100, 115, 130 };
+    public static int scale() { try { return Integer.parseInt(get("scale", "100")); } catch (NumberFormatException e) { return 100; } }
+    public static void scale(int n) { put("scale", n == 100 ? null : "" + n); }
+
     // ---- where the device is (Place) ----
     /** Languages, the best one first, with commas between them; "": those of the computer */
     public static String languages() { return get("languages", ""); }

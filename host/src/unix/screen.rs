@@ -14,7 +14,7 @@ impl Screen {
     pub fn new() -> Result<Screen, String> { Window::new(&std::env::var("DISPLAY").unwrap_or_default()).map(Screen::of) }
     pub fn resume(s: &str) -> Option<Screen> { Window::resume(s).map(Screen::of) }
     fn of(w: Window) -> Screen { Screen { w, s: Speaker::default(), data: String::new(), open: None, close: false, shot_until: None } }
-    pub fn fit(&mut self) -> (i32, i32, i32) { self.w.fit() }
+    pub fn fit(&mut self, set: &str) -> (i32, i32, i32) { self.w.fit(set) }
     /// The device behind it has this size, and its files lie there.
     pub fn begin(&mut self, new: bool, w: i32, h: i32, data: &str) { self.data = data.into(); if new { self.w.open(w, h); } else { self.w.become_(w, h); } }
 }
