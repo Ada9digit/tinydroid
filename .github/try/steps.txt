@@ -13,10 +13,23 @@ wait 3
 drag 512 620 512 140
 wait 3
 wait 3
-shot 02
-drag 512 620 512 300
+stored before
+click 639 166
 wait 4
-shot 03
-drag 512 620 512 250
-wait 4
-shot 04
+stored chosen-320
+shot 02-chosen
+click 429 690
+wait 5
+shot 03-home-same-run
+click 386 385
+wait 10
+shot 04-files-next-app
+stop
+stored after-stop
+start
+wait 30
+shot 05-home-after-restart
+stored after-restart
+click 386 385
+wait 10
+shot 06-files-after-restart
