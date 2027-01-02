@@ -6,8 +6,9 @@ wait 15
 shot 02-apk-before
 click 429 690
 wait 10
-click 470 385
+click 553 385
 wait 10
+shot 02b-settings
 drag 512 620 512 140
 wait 3
 drag 512 620 512 140
