@@ -1171,3 +1171,30 @@ Press the key that is to be another one.
 
 Space
 空格
+
+Screenshot
+截图
+
+Screenshot saved: {0}
+截图已保存：{0}
+
+The screenshot could not be saved in {0}.
+无法将截图保存到 {0}。
+
+There is no picture of the screen yet. Try again in a moment.
+还没有屏幕画面，请稍后再试。
+
+Updates
+更新
+
+Tinydroid {0} is available
+Tinydroid {0} 已发布
+
+You have {0}. Opens the page where you can download it.
+当前版本为 {0}。点按可打开下载页面。
+
+Tell me about new versions
+有新版本时通知我
+
+Once a day the home screen asks GitHub for the number of the newest version. Nothing is downloaded.
+主屏幕每天向 GitHub 查询一次最新版本号，不会下载任何内容。

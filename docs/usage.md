@@ -34,7 +34,7 @@ A heuristic like this can be wrong, so it is worth checking rather than trusting
 
 Drag an `.apk`, `.xapk`, `.apks`, `.apkm`, `.apk+` or a `.zip` with APKs into the window to install it. Other files go to the Download folder of the device. The buttons below the picture are Back, Home and, on the right, three dots with the quick settings. There you can also keep all apps off the network.
 
-Everything lies in the folder of the program. `image` is Android, `storage` has the apps, their data and the log `tinydroid.log`. If that folder cannot be written to, the data goes to `%LOCALAPPDATA%\Tinydroid`. To update, put the new program into the old folder and start it. To uninstall, delete the folder.
+Everything lies in the folder of the program. `image` is Android, `storage` has the apps, their data and the log `tinydroid.log`. If that folder cannot be written to, the data goes to `%LOCALAPPDATA%\Tinydroid`. When there is a new version, the home screen says so below the date. To update, put the new program into the old folder and start it. To uninstall, delete the folder.
 
 ## Linux
 
@@ -122,7 +122,7 @@ The port is open to this computer only, and it does not ask for a key. The shell
 | `--serve PORT` | show the screen as a page at `http://localhost:PORT` |
 | `--app FILE` | install an APK for this run; can be given more than once. An archive (`.xapk` and so on) is installed for good |
 | `--net`, `--offline` | allow the network (with `--serve` or a script, off unless given), block it (in a window, on unless given) |
-| `--no-stats` | send no [statistics](privacy.md) in this run; `--no-telemetry` is the same |
+| `--no-stats` | send no [statistics](privacy.md) in this run and don't ask for a new version; `--no-telemetry` is the same |
 | `--share FOLDER` | a folder of the computer that apps see as `/sdcard/Computer` |
 | `--adb [PORT]`, `--no-adb` | let `adb` connect, on port 5555 or another one; do not |
 | `--console` | a shell of the device in this terminal |

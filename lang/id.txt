@@ -1172,6 +1172,21 @@ Tekan tombol yang akan menjadi tombol lain.
 Space
 Spasi
 
+Updates
+Pembaruan
+
+Tinydroid {0} is available
+Tinydroid {0} sudah tersedia
+
+You have {0}. Opens the page where you can download it.
+Kamu memakai {0}. Membuka halaman untuk mengunduhnya.
+
+Tell me about new versions
+Beri tahu saya soal versi baru
+
+Once a day the home screen asks GitHub for the number of the newest version. Nothing is downloaded.
+Sekali sehari layar utama menanyakan nomor versi terbaru ke GitHub. Tidak ada yang diunduh.
+
 Screenshot
 Tangkapan layar
 

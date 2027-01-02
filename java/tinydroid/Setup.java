@@ -103,6 +103,12 @@ public final class Setup extends Activity {
             row(l, tr("Send statistics"), tr("Once a day: how well Tinydroid ran, which apps crashed, and what kind of computer it runs on."), false, Stats::on, () -> Stats.on(!Stats.on()));
             cur.addView(more(this, 20));
         }
+        if (News.can()) {
+            section(l, tr("Updates"));
+            String v = News.newer();
+            if (v != null) row(l, tr("Tinydroid {0} is available", v), tr("You have {0}. Opens the page where you can download it.", News.version()), false, null, News::open);
+            row(l, tr("Tell me about new versions"), tr("Once a day the home screen asks GitHub for the number of the newest version. Nothing is downloaded."), false, News::on, () -> News.on(!News.on()));
+        }
         // a device in a browser has no disk
         long[] w = Prefs.written();
         if (w[0] + w[1] > 0) {

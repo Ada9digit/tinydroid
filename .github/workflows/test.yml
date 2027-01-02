@@ -22,12 +22,12 @@ jobs:
         include:
           - { id: a, groups: queries window }
           - { id: b, groups: lang sqlite suite plain tv }
-          - { id: c, groups: one stats keys }
+          - { id: c, groups: one stats news keys }
           - { id: d, groups: adb split link away jit suite2 suite3 }
           - { id: e, groups: kill damaged kept kept-damaged patch services fuzz gc }
           - { arm: true, id: a, groups: lang sqlite one suite jit }
           - { arm: true, id: b, groups: adb plain keys tv queries }
-          - { arm: true, id: c, groups: suite2 stats away split link services kept-damaged fuzz }
+          - { arm: true, id: c, groups: suite2 stats news away split link services kept-damaged fuzz }
           - { arm: true, id: d, groups: suite3 kill damaged patch gc }
           - { arm: true, id: e, groups: kept }
     steps:
@@ -87,6 +87,10 @@ jobs:
           echo "WINEPREFIX=$HOME/wine" >> $GITHUB_ENV; Xvfb :77 -screen 0 1920x1080x24 > /dev/null 2>&1 &
           DISPLAY=:77 WINEPREFIX=$HOME/wine WINEDEBUG=-all WINEDLLOVERRIDES=mscoree=,mshtml= wineboot -i > /dev/null 2>&1
       - run: bash tests/all.sh ${{ matrix.groups }}
+      # what the new line on the home screen looks like, for whoever reviews it
+      - if: ${{ !cancelled() && contains(matrix.groups, 'news') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "pictures-${{ runner.arch }}-${{ strategy.job-index }}", path: target/tests/*.png, retention-days: 3, if-no-files-found: ignore }
       - if: failure()
         run: grep -a FAILED target/tests/*.log; tail -n 40 target/tests/*.log
       - if: failure() && startsWith(matrix.groups, 'lang')
