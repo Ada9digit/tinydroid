@@ -1,11 +1,22 @@
 start
-wait 30
+wait 25
 click 470 385
-wait 12
-shot 02-settings
+wait 10
+drag 512 620 512 140
+wait 3
+drag 512 620 512 140
+wait 3
+drag 512 620 512 140
+wait 3
+drag 512 620 512 140
+wait 3
+drag 512 620 512 140
+wait 3
+wait 3
+shot 02
+drag 512 620 512 300
+wait 4
+shot 03
 drag 512 620 512 250
-wait 5
-shot 03-scroll1
-drag 512 620 512 250
-wait 5
-shot 04-scroll2
+wait 4
+shot 04
