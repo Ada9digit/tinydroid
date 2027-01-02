@@ -1,0 +1,38 @@
+# Only for the branch win-389: a look at pull request 389 on Windows
+name: wintry389
+on: { push: { branches: [win-389] } }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: pkg
+        with: { path: out, key: "pkg389-${{ hashFiles('core/**','host/**','java/**','lang/**','tools/**','Cargo.lock') }}" }
+      - if: steps.pkg.outputs.cache-hit != 'true'
+        run: |
+          A="sudo apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=20"; $A update -q && $A install -yq clang lld openjdk-17-jdk-headless e2fsprogs zip
+          rustup target add x86_64-pc-windows-gnu && pip install --quiet --require-hashes -r tools/dev/zig.txt
+          bash tools/dev/setup.sh -y
+          bash tools/dev/java.sh
+          mkdir -p out && bash tools/dist-win.sh image out/tinydroid.zip
+          TINYDROID_OWN=$PWD/target/own.zip cargo zigbuild --release -p tinydroid --no-default-features --features github --target x86_64-pc-windows-gnu
+          cp target/x86_64-pc-windows-gnu/release/tinydroid.exe out/ci.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: pkg, path: out }
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pkg }
+      - shell: pwsh
+        run: tar -xf tinydroid.zip; Copy-Item ci.exe (Get-ChildItem tinydroid-windows\tinydroid-v*.exe).FullName -Force; ./.github/try/drive.ps1
+      - shell: bash
+        run: |
+          git config user.name try; git config user.email try@localhost
+          git fetch -q origin; git add -f shots && git stash -q && git checkout -qB res && rm -rf shots && git stash pop -q && git add -f shots && git commit -qm "Windows result" && git push -qf origin res:win-389-results

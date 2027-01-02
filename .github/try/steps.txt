@@ -1,0 +1,7 @@
+start
+wait 35
+shot 01-home
+click 659 690
+wait 6
+shot 02-panel
+stop
