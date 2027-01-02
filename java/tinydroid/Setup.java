@@ -96,6 +96,7 @@ public final class Setup extends Activity {
         l.addView(t);
         section(l, tr("Device"));
         row(l, tr("Language and time"), tr("Language, region, time zone and clock. Until you choose something, they are the same as on this computer."), false, null, () -> startActivity(new Intent().setClassName("android", Place.PAGE)));
+        row(l, tr("Dark mode"), tr("Apps that follow the system become dark at once. Others have a choice of their own in their settings."), false, Prefs::dark, () -> Prefs.dark(!Prefs.dark()));
         section(l, tr("Status bar"));
         row(l, tr("Show FPS"), tr("How many frames were really shown in the last second."), false, Prefs::meter, () -> Prefs.meter(!Prefs.meter()));
         if (Stats.can()) {

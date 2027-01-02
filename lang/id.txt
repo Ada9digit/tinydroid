@@ -248,6 +248,12 @@ Bahasa dan waktu
 Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
 Bahasa, wilayah, zona waktu, dan format jam. Selama tidak dipilih, semuanya seperti komputer ini.
 
+Dark mode
+Mode gelap
+
+Apps that follow the system become dark at once. Others have a choice of their own in their settings.
+Aplikasi yang mengikuti sistem langsung menjadi gelap. Aplikasi lain punya pilihannya sendiri di pengaturannya.
+
 Status bar
 Bilah status
 

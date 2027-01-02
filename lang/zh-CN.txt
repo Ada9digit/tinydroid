@@ -248,6 +248,12 @@ Language and time
 Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
 语言、地区、时区和时间格式默认与电脑一致。
 
+Dark mode
+深色模式
+
+Apps that follow the system become dark at once. Others have a choice of their own in their settings.
+跟随系统的应用会立即变为深色。其他应用请在各自的设置中选择。
+
 Status bar
 状态栏
 

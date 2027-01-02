@@ -141,6 +141,19 @@ class Handset {
             eq(w.isIgnoringBatteryOptimizations(p), false); eq(page(s, stay, "Don't allow"), "9 0"); eq(w.isIgnoringBatteryOptimizations(p), false); eq(page(s, stay, "Allow"), "9 -1"); eq(w.isIgnoringBatteryOptimizations(p), true); eq(page(s, stay), "9 -1");
             eq(page(s, own, "*Always run in the background", "Done"), "9 0"); eq(w.isIgnoringBatteryOptimizations(p), false);
         });
+        s.test("light and dark", () -> {
+            java.lang.reflect.Method dark = Class.forName("tinydroid.Prefs").getMethod("dark", boolean.class); UiModeManager u = s.getSystemService(UiModeManager.class); List<Boolean> told = Collections.synchronizedList(new ArrayList<>());
+            android.content.ComponentCallbacks k = new android.content.ComponentCallbacks() { public void onConfigurationChanged(android.content.res.Configuration c) { told.add(c.isNightModeActive()); } public void onLowMemory() { } };
+            // what a theme that follows the device makes of it, in a context that is made now
+            java.util.concurrent.Callable<Boolean> light = () -> { android.util.TypedValue v = new android.util.TypedValue(); new android.view.ContextThemeWrapper(s, android.R.style.Theme_DeviceDefault_DayNight).getTheme().resolveAttribute(android.R.attr.isLightTheme, v, true); return v.data != 0; };
+            eq(light.call(), true); s.getApplication().registerComponentCallbacks(k);
+            try {
+                for (boolean on : new boolean[] { true, false }) {
+                    Toolkit.main(s, () -> dark.invoke(null, on)); Phonebook.until(s, () -> s.getResources().getConfiguration().isNightModeActive() == on && told.contains(on));
+                    eq(u.getNightMode(), on ? UiModeManager.MODE_NIGHT_YES : UiModeManager.MODE_NIGHT_NO); eq(s.getApplication().getResources().getConfiguration().isNightModeActive(), on); eq(light.call(), !on); eq(u.getCurrentModeType(), 1);
+                }
+            } finally { Toolkit.main(s, () -> dark.invoke(null, false)); s.getApplication().unregisterComponentCallbacks(k); }
+        });
         s.test("around the device", () -> {
             log.clear();
             PowerManager p = s.getSystemService(PowerManager.class); PowerManager.OnThermalStatusChangedListener h = n -> log.add("heat " + n); p.addThermalStatusListener(s.getMainExecutor(), h); heard("heat 0"); p.removeThermalStatusListener(h);

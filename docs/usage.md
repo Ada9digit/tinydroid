@@ -18,7 +18,7 @@
 - [Limitations](#limitations)
 - [Patents](#patents)
 
-Most settings are in Settings, on the home screen. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode and the keys for games. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
+Most settings are in Settings, on the home screen, such as a dark mode for the apps that follow the system. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode and the keys for games. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
 
 ## Windows
 

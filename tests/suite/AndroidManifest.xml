@@ -21,7 +21,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <instrumentation android:name=".Instrument" android:targetPackage="id.tinydroid.suite" />
     <application android:label="Suite" android:supportsRtl="true" android:networkSecurityConfig="@xml/network">
-        <activity android:name=".Suite" android:configChanges="locale|layoutDirection"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter><meta-data android:name="android.app.default_searchable" android:value=".Answers$Finder" /></activity>
+        <activity android:name=".Suite" android:configChanges="locale|layoutDirection|uiMode"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter><meta-data android:name="android.app.default_searchable" android:value=".Answers$Finder" /></activity>
         <activity android:name=".Answers$Finder"><intent-filter><action android:name="android.intent.action.SEARCH" /></intent-filter><meta-data android:name="android.app.searchable" android:resource="@xml/finder" /></activity>
         <provider android:name=".Answers$Hints" android:authorities="id.tinydroid.suite.hints" android:exported="false" />
         <activity android:name=".Answers$Stays" />

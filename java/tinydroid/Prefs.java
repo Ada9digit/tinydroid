@@ -130,6 +130,10 @@ public final class Prefs {
     public static boolean straight() { return !get("straight", "1").equals("0"); }
     public static void straight(boolean on) { put("straight", on ? null : "0"); }
 
+    /** Are apps dark that do as the device does? They hear of it at once. */
+    public static boolean dark() { return get("dark", "").equals("1"); }
+    public static void dark(boolean on) { put("dark", on ? "1" : null); Boot.dark(); }
+
     // ---- where the device is (Place) ----
     /** Languages, the best one first, with commas between them; "": those of the computer */
     public static String languages() { return get("languages", ""); }
