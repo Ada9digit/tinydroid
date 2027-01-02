@@ -19,7 +19,7 @@ function Shot($n) {
   $m.Save("$pwd\shots\$n.png"); $g.Dispose(); $m.Dispose()
 }
 function Click($x, $y) { [U]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 150; [U]::mouse_event(2,0,0,0,[IntPtr]::Zero); Start-Sleep -Milliseconds 80; [U]::mouse_event(4,0,0,0,[IntPtr]::Zero) }
-function Drag($x, $y, $x2, $y2) { [U]::SetCursorPos($x, $y) | Out-Null; [U]::mouse_event(2,0,0,0,[IntPtr]::Zero); 1..12 | ForEach-Object { [U]::SetCursorPos($x + ($x2-$x)*$_/12, $y + ($y2-$y)*$_/12) | Out-Null; Start-Sleep -Milliseconds 25 }; [U]::mouse_event(4,0,0,0,[IntPtr]::Zero) }
+function Drag($x, $y, $x2, $y2) { [U]::SetCursorPos($x, $y) | Out-Null; [U]::mouse_event(2,0,0,0,[IntPtr]::Zero); 1..12 | ForEach-Object { [U]::SetCursorPos($x + ($x2-$x)*$_/12, $y + ($y2-$y)*$_/12) | Out-Null; Start-Sleep -Milliseconds 25 }; Start-Sleep -Milliseconds 600; [U]::mouse_event(4,0,0,0,[IntPtr]::Zero) }
 function Stored { $f = Get-ChildItem tinydroid-windows\storage\dpi, "$env:LOCALAPPDATA\tinydroid*\dpi" -ErrorAction SilentlyContinue | Select-Object -First 1; if ($f) { "$($f.FullName): $(Get-Content $f)" } else { "no dpi file" } }
 function Stop-All { Get-Process tinydroid* -ErrorAction SilentlyContinue | ForEach-Object { $_.CloseMainWindow() | Out-Null }; Start-Sleep 4; Get-Process tinydroid* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 foreach ($line in Get-Content .github\try\steps.txt) {
