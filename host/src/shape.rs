@@ -18,6 +18,7 @@ fn own(s: &str) -> Option<Size> {
     ok.then_some((w, h, d))
 }
 /// Has somebody chosen another shape than that of most phones? `set`: what the file with the settings says
+#[cfg(any(windows, test))]
 pub fn chosen(set: &str) -> bool { said(set, "screen").is_some_and(|s| matches!(s, "tall" | "tablet") || own(s).is_some()) }
 /// The largest device of the chosen shape that fits. `fits`: is there room for a window with so many pixels?
 pub fn fit(set: &str, mut fits: impl FnMut(i32, i32) -> bool) -> Size {
