@@ -58,7 +58,7 @@ public final class Setup extends Activity {
             section(l, tr("Screen"));
             String[] shape = { tr("Phone"), tr("Tall phone"), tr("Tablet") }, as = { tr("The shape of most phones. Right for nearly all apps and games."), tr("More room from top to bottom, as on newer phones."), tr("Much wider. Many apps show more at once.") };
             for (int i = 0; i < Prefs.SCREEN.length; i++) { String n = Prefs.SCREEN[i]; row(l, shape[i], as[i], true, () -> Prefs.screen().equals(n), () -> Prefs.screen(n)); }
-            row(l, tr("Custom"), tr("Your own width, height and DPI."), true, () -> own(Prefs.screen()) != null, this::size);
+            row(l, tr("Custom"), tr("Your own width, height and DPI."), true, () -> sizes(Prefs.screen()) != null, this::size);
             int[] d = Sys.display();
             note(l, tr("Tinydroid takes the largest size that fits on your monitor. Now it is {0} x {1} with {2} DPI. Applies from the next app you open.", "" + d[0], "" + d[1], "" + d[2]));
             section(l, tr("Text and buttons"));
@@ -146,7 +146,7 @@ public final class Setup extends Activity {
     /** With which size of text this device has started (the class is there before somebody can choose another one) */
     private static final int SCALED = Prefs.scale();
     /** "1080x1920@480" in numbers, if that is a device that somebody can use. The host looks at the same (`own` in host/src/shape.rs). */
-    private static int[] own(String s) {
+    private static int[] sizes(String s) {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d{2,4})x(\\d{2,4})@(\\d{2,3})").matcher(s);
         if (!m.matches()) return null;
         int[] r = { Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)) };
@@ -155,7 +155,7 @@ public final class Setup extends Activity {
     }
     /** Asks for a width, a height and DPI. What is there already is what the device has now, as it is held when nobody turns it. */
     private void size() {
-        int[] d = Sys.display(), was = own(Prefs.screen());
+        int[] d = Sys.display(), was = sizes(Prefs.screen());
         if (was == null) was = new int[] { d[d[4] & 1], d[1 - (d[4] & 1)], d[2] * 100 / SCALED };
         String[] name = { tr("Width"), tr("Height"), "DPI" };
         EditText[] f = new EditText[3];
@@ -175,7 +175,7 @@ public final class Setup extends Activity {
         Browse.show(new android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Light_Dialog_Alert).setTitle(tr("Custom")).setView(r).setNegativeButton(tr("Cancel"), null).setPositiveButton(android.R.string.ok, (x, k) -> {
             String s = f[0].getText() + "x" + f[1].getText() + "@" + f[2].getText();
             // (a screen without room for these settings could not be changed back)
-            if (own(s) == null) { Toast.makeText(this, tr("This size can't be used. Width and height can be 240 to 4096, about 4 million pixels in all, and DPI at most half of the shorter side."), 1).show(); return; }
+            if (sizes(s) == null) { Toast.makeText(this, tr("This size can't be used. Width and height can be 240 to 4096, about 4 million pixels in all, and DPI at most half of the shorter side."), 1).show(); return; }
             Prefs.screen(s);
             for (Runnable q : marks) q.run();
         }));
