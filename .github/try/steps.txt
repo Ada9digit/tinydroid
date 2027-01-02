@@ -9,5 +9,18 @@ drag 512 620 512 300
 wait 3
 drag 512 620 512 300
 wait 3
-shot h0-scrolled
+click 639 447
+wait 3
+prefs verylarge
+shot i1-chosen
+stop
+start
+wait 35
+shot i2-restart
+click 659 690
+wait 6
+shot i3-panel
+click 543 635
+wait 10
+shot i4-settings
 stop
