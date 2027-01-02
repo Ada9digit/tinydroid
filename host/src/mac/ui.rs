@@ -1,4 +1,4 @@
-//! What the menu of the window offers, with its words and its keys, and the sizes a device may have. What one wants to change is in the quick settings, as in every other window.
+//! What the menu of the window offers, with its words and its keys. What one wants to change is in the quick settings, as in every other window.
 use tinydroid_core::tr;
 
 /// What somebody can ask the window to do, from its menu. `P` in a key is Command and `C` is Control.
@@ -20,13 +20,6 @@ pub fn menu(full: bool) -> ([(&'static str, &'static str); 4], Vec<Item>) {
     ])
 }
 
-/// The sizes a device may have when nobody chose one, the largest first, with dots per inch.
-pub const FITS: [(i32, i32, i32); 5] = [(720, 1280, 320), (600, 1066, 266), (540, 960, 240), (480, 854, 213), (432, 768, 192)];
-/// When nothing of them fits
-pub const SMALLEST: (i32, i32, i32) = (360, 640, 160);
-/// The largest usual device that fits, or the smallest.
-pub fn fit(fits: impl Fn(i32, i32) -> bool) -> (i32, i32, i32) { FITS.into_iter().find(|s| fits(s.0, s.1)).unwrap_or(SMALLEST) }
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -39,11 +32,5 @@ mod tests {
         }
         let full = |on| menu(on).1.into_iter().find(|i| i.id == "full").unwrap().label;
         assert_ne!(full(true), full(false));
-    }
-    #[test]
-    fn a_device_fits_where_there_is_room() {
-        assert_eq!(fit(|w, h| w <= 1920 && h <= 2000), FITS[0]);
-        assert_eq!(fit(|w, h| w <= 600 && h <= 960), FITS[2]);
-        assert_eq!(fit(|w, h| w <= 100 && h <= 100), SMALLEST);
     }
 }

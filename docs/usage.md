@@ -18,7 +18,7 @@
 - [Limitations](#limitations)
 - [Patents](#patents)
 
-Most settings are in Settings, on the home screen. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode and the keys for games. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
+Most settings are in Settings, on the home screen. There you can also give the screen of the device another shape (phone, tall phone, tablet or a size of your own) and make text and buttons smaller or larger. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode and the keys for games. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
 
 ## Windows
 
@@ -131,7 +131,7 @@ The port is open to this computer only, and it does not ask for a key. The shell
 | `--gl gpu`, `cpu`, `auto` | who draws OpenGL; on a Mac also `angle` or `apple`, the graphics card with one of its two drivers |
 | `--landscape` | hold the device lying, for apps that do not mind |
 | `--tv` | a television instead of a phone: 1920x1080 unless `--size` says something else, a remote control (the arrow keys, Enter and Esc) instead of fingers, and the page that an app has for televisions |
-| `--size WxH`, `--dpi N` | another screen, for example `--size 1080x1920 --dpi 480` |
+| `--size WxH`, `--dpi N` | another screen for this run, for example `--size 1080x1920 --dpi 480`. For good it is chosen in Settings |
 | `--locale id-ID` | another language and country than that of the computer |
 | `--565` | 16-bit colours, which takes less memory |
 | `--budget MB` | above this, pages of files are released and unused memory is packed (50) |

@@ -56,12 +56,13 @@ pub fn aware() { unsafe { let f = far("user32.dll", c"SetProcessDpiAwarenessCont
 pub fn dpi() -> i32 { unsafe { let d = GetDC(0); let v = GetDeviceCaps(d, 88); ReleaseDC(0, d); v.max(96) } }
 fn frame(w: i32, h: i32) -> (i32, i32) { let mut r = Rect { l: 0, t: 0, r: w, b: h }; unsafe { AdjustWindowRectEx(&mut r, STYLE, 0, 0x10); } (r.r - r.l, r.b - r.t) }
 /// The biggest usual screen that fits on this one without scaling: width, height, dots per inch
-pub fn fit() -> (i32, i32, i32) {
+pub fn fit() -> (i32, i32, i32) { fit_to("") }
+/// The same for what somebody has chosen in the settings
+pub fn fit_to(set: &str) -> (i32, i32, i32) {
     let mut a = Rect::default();
     unsafe { SystemParametersInfoW(0x30, 0, &mut a, 0); }
     let bar = 44 * dpi() / 96;
-    let l = [(720, 1280, 320), (600, 1066, 266), (540, 960, 240), (480, 854, 213), (432, 768, 192)];
-    l.into_iter().find(|s| { let (w, h) = frame(s.0, s.1 + bar); w <= a.r - a.l && h <= a.b - a.t }).unwrap_or((360, 640, 160))
+    crate::shape::fit(set, |x, y| { let (w, h) = frame(x, y + bar); w <= a.r - a.l && h <= a.b - a.t })
 }
 /// Does a picture of this size have to grow a lot to fill the monitor?
 pub fn grows(w: i32, h: i32) -> bool { unsafe { GetSystemMetrics(0) * 5 >= w * 6 && GetSystemMetrics(1) * 5 >= h * 6 } }

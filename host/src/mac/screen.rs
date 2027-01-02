@@ -184,7 +184,7 @@ impl Screen {
         Some(Screen { link, frame, room: (num(2)?, num(3)?), dev: (0, 0), data: String::new(), full: num(4)? != 0, title: String::new(), sound: num(5)? != 0, busy: num(6)? as u32, open: None, close: false, look: (0, 1.), pad: false })
     }
     /// Pixels and dots per inch of a device that fits on the screen as it is
-    pub fn fit(&mut self) -> (i32, i32, i32) { let (w, h) = self.room; ui::fit(|dw, dh| dw <= w && dh <= h) }
+    pub fn fit(&mut self, set: &str) -> (i32, i32, i32) { let (w, h) = self.room; crate::shape::fit(set, |dw, dh| dw <= w && dh <= h) }
     /// The device behind the window has this size, and its files lie there.
     pub fn begin(&mut self, _new: bool, w: i32, h: i32, data: &str) {
         if w as i64 * h as i64 > (frame::LEN / 4) as i64 { eprintln!("The window shows at most 4 million pixels, and {w}x{h} are more: a smaller --size is needed"); }
@@ -382,7 +382,7 @@ mod tests {
             }
         }
         let mut s = Screen::new().unwrap();
-        let (w, h, _) = s.fit();
+        let (w, h, _) = s.fit("");
         s.begin(true, w, h, "");
         crate::serve::Front::title(&mut s, "Tinydroid, 23 MB RAM");
         shown(&mut s, [200, 60, 40, 0]);

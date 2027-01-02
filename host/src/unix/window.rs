@@ -82,10 +82,10 @@ impl Window {
         self.render = self.l.extension("RENDER").and_then(|(op, _)| { self.l.ask(op, 0, &[0, 11]); self.l.answer()?; self.l.ask(op, 1, &[]); let r = self.l.answer()?; self.clear = clear(&r); Some((op, format(&r, self.l.on.visual)?)) });
     }
     /// Pixels and dots per inch of a device that fits on the monitor as it is, bar and frame included
-    pub fn fit(&mut self) -> (i32, i32, i32) {
+    pub fn fit(&mut self, set: &str) -> (i32, i32, i32) {
         let (w, h) = self.room();
         let (bar, edge) = (self.bar, 40 * self.dots / 96);
-        [(720, 1280, 320), (600, 1066, 266), (540, 960, 240), (480, 854, 213), (432, 768, 192)].into_iter().find(|s| s.0 <= w && s.1 + bar + edge <= h).unwrap_or((360, 640, 160))
+        crate::shape::fit(set, |x, y| x <= w && y + bar + edge <= h)
     }
     /// How much room there is on the first monitor, without the bars of the desktop
     fn room(&mut self) -> (i32, i32) {

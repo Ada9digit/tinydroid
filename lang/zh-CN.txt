@@ -257,6 +257,75 @@ Show FPS
 How many frames were really shown in the last second.
 过去一秒内实际显示的帧数。
 
+Screen
+屏幕
+
+Phone
+手机
+
+Tall phone
+长屏手机
+
+Tablet
+平板电脑
+
+The shape of most phones. Right for nearly all apps and games.
+大多数手机的形状，几乎适合所有应用和游戏。
+
+More room from top to bottom, as on newer phones.
+像新款手机一样，纵向空间更大。
+
+Much wider. Many apps show more at once.
+宽得多，许多应用可以一次显示更多内容。
+
+Custom
+自定义
+
+Your own width, height and DPI.
+自行设置宽度、高度和 DPI。
+
+Tinydroid takes the largest size that fits on your monitor. Now it is {0} x {1} with {2} DPI. Applies from the next app you open.
+Tinydroid 会使用显示器能容纳的最大尺寸。当前为 {0} x {1}，{2} DPI。从下一个打开的应用开始生效。
+
+Text and buttons
+文字和按钮
+
+This is how big text will be.
+文字将会是这个大小。
+
+Small
+小
+
+Normal
+标准
+
+Large
+大
+
+Very large
+特大
+
+More fits on the screen.
+屏幕上能显示更多内容。
+
+As on a phone.
+与手机相同。
+
+Easier to read.
+更容易阅读。
+
+Easiest to read. Some apps may cut off long texts.
+最容易阅读，但有些应用可能会截断较长的文字。
+
+Width
+宽度
+
+Height
+高度
+
+This size can't be used. Width and height can be 240 to 4096, about 4 million pixels in all, and DPI at most half of the shorter side.
+无法使用此尺寸。宽度和高度应为 240 到 4096，总像素约 400 万以内，DPI 不得超过较短边的一半。
+
 Statistics
 统计信息
 

@@ -39,6 +39,8 @@ mod os;
 mod os;
 mod roam;
 mod serve;
+#[cfg(any(windows, target_os = "linux", target_vendor = "apple"))]
+mod shape;
 mod web;
 mod card;
 mod vault; mod tally;
@@ -409,6 +411,8 @@ fn language(o: &Opt) -> String {
 }
 /// Does this line stand in the settings of the device?
 fn chosen(data: &str, line: &str) -> bool { disk::text(format!("{data}/data/system/prefs")).is_ok_and(|s| s.lines().any(|l| l == line)) }
+/// All that somebody has chosen
+fn settings(data: &str) -> String { disk::text(format!("{data}/data/system/prefs")).unwrap_or_default() }
 /// TINYDROID_GC=<KiB>: collect after so much, and look at every reference. TINYDROID_SLICE=<units of work>: let a thread run only so far at a time.
 /// TINYDROID_STEPS=<microseconds>: mark old objects in steps of that length all the time, and mark everything once more at each end to see that nothing was missed.
 /// TINYDROID_HANDS=<n>: so many threads of this computer for native code at most, when it computes for long (as without it, but then there are up to four);
@@ -436,7 +440,7 @@ fn run(mut o: Opt, raw: Vec<String>) -> Result<(), String> {
     let mut screen = if o.screen { let old = o.fds.as_deref().and_then(os::screen::Screen::resume); let new = old.is_none(); Some((match old { Some(s) => s, None => os::screen::Screen::new().map_err(|e| format!("{e}. With --serve 8080 the screen is a page in the browser"))? }, new)) } else { None };
     #[cfg(any(target_os = "linux", target_vendor = "apple"))]
     if let Some((s, new)) = &mut screen {
-        if !std::env::args().any(|a| a == "--size" || a == "--tv") { let (w, h, dpi) = s.fit(); (o.cfg.w, o.cfg.h) = (w, h); if !std::env::args().any(|a| a == "--dpi") { o.cfg.dpi = dpi; } }
+        if !std::env::args().any(|a| a == "--size" || a == "--tv") { let set = settings(&o.data); let (w, h, dpi) = s.fit(&set); (o.cfg.w, o.cfg.h) = (w, h); if !std::env::args().any(|a| a == "--dpi") { o.cfg.dpi = shape::dots(&set, dpi); } }
         s.begin(*new, o.cfg.w, o.cfg.h, &o.data);
     }
     // (a program, or another app of the same device, comes later than that)
@@ -452,6 +456,8 @@ fn run(mut o: Opt, raw: Vec<String>) -> Result<(), String> {
     if framed { o.cfg.props.push(("tinydroid.window".into(), if o.cfg.net { "net" } else { "1" }.into())); if chosen(&o.data, "net=0") { o.cfg.net = false; } }
     // (two drivers of the graphics card to choose from: java/tinydroid/Setup.java)
     if cfg!(target_vendor = "apple") { o.cfg.props.push(("tinydroid.drivers".into(), "2".into())); }
+    // (the command line has the last word on how big the device is, and then the settings do not offer it)
+    if framed && !std::env::args().any(|a| a == "--size" || a == "--tv") { o.cfg.props.push(("tinydroid.screen".into(), "1".into())); }
     // (it has keys of its own: java/tinydroid/Prefs.java)
     if framed && cfg!(target_vendor = "apple") { o.cfg.props.push(("tinydroid.mac".into(), "1".into())); }
     // (a program may start others)
@@ -935,7 +941,9 @@ fn sharp(o: &Opt, data: &str) -> Option<(i32, i32, i32)> {
     if std::env::args().any(|a| a == "--size" || a == "--tv") { return None; }
     let app = apk(o.open.as_deref()?);
     let what = disk::text(format!("{data}/data/system/apps/{}.txt", app.get(1..)?.replace('/', "-"))).ok()?;
-    let set = disk::text(format!("{data}/data/system/prefs")).ok()?;
+    let set = settings(data);
+    // (somebody wants the device to be as it is)
+    if shape::chosen(&set) { return None; }
     let (pkg, has) = (what.lines().nth(1)?, |k: &str| set.lines().any(|l| l == k));
     card::of(data, app);
     let lies = set.lines().find_map(|l| l.strip_prefix(&format!("sharp.{pkg}=")))? == "2";
@@ -974,8 +982,7 @@ fn window_first(o: &mut Opt) -> Result<(), String> {
         let kept = s.trim() != "0" || chosen(&d, "net=0") || std::fs::create_dir_all(format!("{d}\\data\\system")).and_then(|_| std::fs::OpenOptions::new().create(true).append(true).open(&set)).and_then(|mut f| std::io::Write::write_all(&mut f, b"net=0\n")).is_ok();
         if kept { let _ = std::fs::remove_file(&was); }
     }
-    if !std::env::args().any(|a| a == "--size" || a == "--tv") { let (x, y, z) = w::fit(); o.cfg.w = x; o.cfg.h = y; if !std::env::args().any(|a| a == "--dpi") { o.cfg.dpi = z; } }
-    if let Some((x, y, z)) = sharp(o, &d) { o.cfg.w = x; o.cfg.h = y; o.cfg.dpi = z; }
+    if !std::env::args().any(|a| a == "--size" || a == "--tv") { let set = settings(&d); let (x, y, z) = sharp(o, &d).unwrap_or_else(|| w::fit_to(&set)); o.cfg.w = x; o.cfg.h = y; if !std::env::args().any(|a| a == "--dpi") { o.cfg.dpi = shape::dots(&set, z); } }
     w::open(o.cfg.w, o.cfg.h);
     w::dots(o.cfg.dpi);
     Ok(())
