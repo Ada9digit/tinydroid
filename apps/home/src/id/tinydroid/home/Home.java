@@ -13,6 +13,7 @@ import android.widget.*;
 import java.util.*;
 import tinydroid.Apps;
 import tinydroid.Browse;
+import tinydroid.News;
 import tinydroid.Setup;
 import tinydroid.Stats;
 import tinydroid.Sys;
@@ -30,6 +31,7 @@ public class Home extends Activity {
     String chosen = "";
     Grid grid;
     TextView clock, date, used;
+    LinearLayout top;
     Gauge gauge;
     int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
@@ -51,6 +53,8 @@ public class Home extends Activity {
         top.addView(clock);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2); lp.topMargin = dp(6);
         top.addView(date, lp);
+        this.top = top;
+        news();
         root.addView(top, lies ? new LinearLayout.LayoutParams(dp(250), -1) : new LinearLayout.LayoutParams(-1, dp(236)));
 
         LinearLayout sheet = new LinearLayout(this);
@@ -77,14 +81,16 @@ public class Home extends Activity {
         LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-1, dp(8)); gl.setMargins(dp(12), dp(10), dp(12), dp(10));
         sheet.addView(gauge, gl);
         grid = new Grid(this);
+        // (the keys go to the apps first, also if there is a line about a new version above them)
+        grid.c.setFocusedByDefault(true);
         sheet.addView(grid, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(sheet, lies ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         reload();
     }
 
-    @Override protected void onResume() { super.onResume(); h.post(tick); h.post(meter); h.postDelayed(stats, Stats.untold() ? 200 : 1500); }
-    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); h.removeCallbacks(meter); h.removeCallbacks(stats); }
+    @Override protected void onResume() { super.onResume(); h.post(tick); h.post(meter); h.postDelayed(stats, Stats.untold() ? 200 : 1500); h.postDelayed(look, 1500); }
+    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); h.removeCallbacks(meter); h.removeCallbacks(stats); h.removeCallbacks(look); }
     @Override public void onBackPressed() { }
 
     final Runnable tick = new Runnable() { public void run() {
@@ -115,6 +121,33 @@ public class Home extends Activity {
         Button ok = notice.getButton(AlertDialog.BUTTON_POSITIVE);
         ok.setFocusedByDefault(true); ok.requestFocus();
     };
+
+    /** Nobody is asked before the first notice is closed. */
+    final Runnable look = () -> { if (!Stats.untold()) News.look(() -> h.post(this::news)); };
+    private View told;
+    /** There is a newer Tinydroid: a line below the date, where it moves nothing that a finger may be on its way to. A tap opens the page of the release, and the cross puts it away until there is another one. */
+    void news() {
+        if (told != null) { top.removeView(told); told = null; }
+        String v = News.fresh();
+        if (v == null || isDestroyed()) return;
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable g = new GradientDrawable(); g.setColor(0xffe9f2ff); g.setCornerRadius(dp(20));
+        r.setBackground(g); r.setClipToOutline(true);
+        TextView t = text(14, 0xff0b2a6f, "sans-serif-medium");
+        t.setText(tr("Tinydroid {0} is available", v)); t.setGravity(Gravity.CENTER_VERTICAL); t.setSingleLine(); t.setEllipsize(TextUtils.TruncateAt.END);
+        t.setPaddingRelative(dp(16), 0, dp(4), 0); t.setBackground(tap()); t.setOnClickListener(x -> News.open());
+        r.addView(t, new LinearLayout.LayoutParams(0, -1, 1));
+        View c = new View(this) {
+            final Paint p = new Paint(1);
+            @Override protected void onDraw(Canvas q) { float x = getWidth() / 2f, y = getHeight() / 2f, k = dp(5); p.setColor(0xff0b2a6f); p.setStrokeWidth(dp(1.8f)); p.setStrokeCap(Paint.Cap.ROUND); q.drawLine(x - k, y - k, x + k, y + k, p); q.drawLine(x - k, y + k, x + k, y - k, p); }
+        };
+        c.setContentDescription(tr("Close")); c.setBackground(tap()); c.setOnClickListener(x -> { News.away(); news(); });
+        r.addView(c, new LinearLayout.LayoutParams(dp(44), -1));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(40)); p.topMargin = dp(14);
+        top.addView(told = r, p);
+    }
+    private static Drawable tap() { return new RippleDrawable(android.content.res.ColorStateList.valueOf(0x221f57c3), null, new ColorDrawable(-1)); }
 
     /** Show what is known, then look into new files one at a time. */
     void reload() {

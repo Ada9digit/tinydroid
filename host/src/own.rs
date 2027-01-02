@@ -10,6 +10,8 @@ pub static WAS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 /// Says which version the image is of, for a glance at each start
 const STAMP: &str = "system/etc/tinydroid.version";
 fn stamp() -> String { format!("{} {:016x}\n", env!("CARGO_PKG_VERSION"), OWN.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ *b as u64).wrapping_mul(0x100_0000_01b3))) }
+/// Is this the program of a package?
+pub fn packaged() -> bool { !OWN.is_empty() }
 /// None: all is as it has to be. Otherwise which version the image was of, and whether it could be put right.
 pub fn mend(sys: &str) -> Option<(String, Result<(), String>)> {
     if OWN.is_empty() { return None; }
