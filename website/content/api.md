@@ -76,7 +76,7 @@ A development build knows a few more options for tests, among them `--trace`. [B
 | `0` | The program has ended, or a script has run to its end. |
 | `1` | It could not start, or a command of a script failed. The error output says why. |
 | `2` | An option that does not exist, a value that does not fit, or an APK that is not there. |
-| `3` | Tinydroid is already running on this computer, or it cannot make sure that it is the only one. |
+| `3` | Tinydroid is already running on this computer, or it cannot make sure that it is the only one. Or this is no real computer but a virtual machine, an emulator or a container. |
 
 An app that crashes does not change the code of a script. Look for `Crash(` in what the script prints.
 
@@ -184,6 +184,7 @@ The port is open to this computer only, and it does not ask for a key. If an adb
 ### What is different from a phone
 
 - One app is alive at a time, and every app gets a new process. `adb` stays connected over that. A plain `adb logcat` goes on with the next app, and so do the ports of `forward` and `reverse`. An open shell ends, and so does `logcat | grep` inside the device: filter on the computer instead.
+- While `am instrument` runs, no other app opens, and `am start` ends with an error that says so.
 - The log begins anew with each app. `logcat -d` shows the lines of the app that is in front now.
 - `pidof` and `ps` give every app the same number, 4321.
 - The device announces one processor, `arm64-v8a`.

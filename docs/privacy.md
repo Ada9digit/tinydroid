@@ -20,13 +20,13 @@ After you have used an app, one event `day`. It has the random ID. That is made 
 | Field | Example | What it is |
 |---|---|---|
 | `version` | `0.11.5` | the version of Tinydroid |
-| `system` | `windows` | `windows` or `linux` |
+| `system` | `windows` | `windows`, `linux` or `macos` |
 | `ram_mb` | `61` | the most RAM that Tinydroid used, in MB |
 | `fps` | `58` | frames per second while something on the screen was moving; missing if nothing did |
 | `crashes` | `3` | how many times an app or Tinydroid crashed |
 | `os` | `Windows 10.0.22631` | the system with its version; on Linux the name of the distribution, such as `ubuntu 24.04` |
 | `pc_ram_gb` | `16` | the RAM of the computer, in GB |
-| `cpu` | `AMD Ryzen 5 5600 6-Core Processor` | the name of the processor |
+| `cpu` | `AMD Ryzen 5 5600 6-Core Processor` | the name of the processor; empty on ARM64 |
 | `threads` | `12` | how many threads it has |
 | `arch` | `x86_64` | its kind: `x86_64` or `arm64` |
 | `gpu` | `NVIDIA GeForce RTX 3060 PCIe SSE2` | the name of the graphics card; missing unless a game has used it |
@@ -74,6 +74,12 @@ Until it is sent, all of this waits in the file `storage/data/system/tally`, whi
 The messages go to [PostHog](https://posthog.com), a service for statistics, on servers in the USA. Like every server that you connect to, theirs sees the IP address of your computer. Our messages name 0.0.0.0 instead, ask PostHog not to look up a place for it, and our project there is set to discard addresses.
 
 The code for this is in [Stats.java](../java/tinydroid/Stats.java), [tally.rs](../host/src/tally.rs) and [fall.rs](../core/src/fall.rs).
+
+## New versions
+
+Once a day the home screen of a package asks GitHub for the address of the newest release, `https://github.com/zhinea/tinydroid/releases/latest`. The number of the version is in that address, and if it is newer than yours, the home screen says so. Nothing is downloaded, and nothing about you, your computer or your version is sent. Like every server that you connect to, GitHub sees the IP address of your computer.
+
+To turn this off, open Settings on the home screen and turn off "Tell me about new versions". It is also off in a run with `--no-stats` or `--offline`, and in a Tinydroid that you build yourself. The code for this is in [News.java](../java/tinydroid/News.java).
 
 ## Apps
 

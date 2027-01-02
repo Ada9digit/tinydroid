@@ -35,9 +35,11 @@ class Native {
     @CriticalNative static native long bare(int a, long b, float c, double d, int e, long f, int g, int h, int i, int j, long k);
     @CriticalNative static native double third(double x);
     static native int register(); static native boolean describe(Runnable r); static native int letters();
+    static native String string(int how, byte[] b, String charset);
     static native int itself(int[] large, int[] small);
     /** A part of an open file, or a whole one by its name, played by OpenSL ES: 0, or which step went wrong */
     static native int song(int fd, long off, long len, String path, int ms);
+    static native int frame();
     static void all(Suite s) {
         if (Native.class.getClassLoader().getResource("lib/arm64-v8a/libnative.so") == null) return;
         System.loadLibrary("native");
@@ -105,6 +107,11 @@ class Native {
         });
         // the frame of a proxy stands in no file
         s.test("a large array comes as itself", () -> { int[] a = new int[100000], b = new int[4]; for (int k = 0; k < 2; k++) { a[0] = 0; Suite.eq(itself(a, b), 4); Suite.eq(a[0] + a[99999] + b[0], 3); System.gc(); } });
+        s.test("a string whose constructor native code calls itself", () -> {
+            for (int k = 0; k < 5; k++) Suite.eq(string(k, new byte[] { 'h', (byte) 0xc3, (byte) 0xa9, '!' }, "UTF-8"), "h\u00e9!");
+            // what goes wrong in there is an exception for whoever called
+            try { string(0, new byte[1], "none"); Suite.eq("no exception", ""); } catch (Exception e) { Suite.eq(e.getClass().getSimpleName(), "UnsupportedEncodingException"); }
+        });
         s.test("letters beyond ASCII in the C library", () -> Suite.eq(Integer.toHexString(letters()), "1ffff"));
         s.test("native code describes what came out of a proxy", () -> Suite.eq(describe((Runnable) java.lang.reflect.Proxy.newProxyInstance(Native.class.getClassLoader(), new Class<?>[] { Runnable.class }, (p, m, a) -> { throw new IllegalStateException("this one is described"); })), true));
         s.test("a mapped file that grows, moves and is emptied", () -> {
@@ -114,6 +121,7 @@ class Native {
             System.loadLibrary("keep"); Suite.eq(keep(), 7);
             Suite.eq(grows("", at), 0L); Suite.eq(mapped(f), "[]"); f.delete();
         });
+        s.test("a worker posts a frame to another thread", () -> { System.loadLibrary("keep"); Suite.eq(frame(), 1); });
         s.test("a library that needs only libandroid", () -> { System.loadLibrary("keep"); Suite.eq(keep(), 7); });
         s.test("native code takes the lock of the assets itself", () -> { System.loadLibrary("keep"); for (int k = 0; k < 2; k++) { Suite.eq(lockAssets(s.getAssets()), 0); Suite.eq(s.getString(android.R.string.ok).isEmpty(), false); } });
         s.test("an event that native code reads after it has given it back", () -> {
