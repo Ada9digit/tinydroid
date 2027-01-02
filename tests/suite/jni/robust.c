@@ -48,6 +48,19 @@ int Java_id_tinydroid_suite_Robust_sound(void **env, void *cls) {
     return 0;
 }
 
+// ---- sound that the application writes itself: with time to wait, however little, all of the block is taken, and without any only what has room ----
+int Java_id_tinydroid_suite_Robust_block(void **env, void *cls) {
+    void *a = dlopen("libaaudio.so", 2); OK(a);
+    F(int, a, AAudio_createStreamBuilder, void **); F(void, a, AAudioStreamBuilder_setFormat, void *, int); F(void, a, AAudioStreamBuilder_setChannelCount, void *, int); F(int, a, AAudioStreamBuilder_openStream, void *, void **); F(int, a, AAudioStreamBuilder_delete, void *);
+    F(int, a, AAudioStream_requestStart, void *); F(int, a, AAudioStream_write, void *, const void *, int, long); F(long, a, AAudioStream_getFramesWritten, void *); F(int, a, AAudioStream_close, void *);
+    void *b = 0, *s = 0; OK(AAudio_createStreamBuilder(&b) == 0); AAudioStreamBuilder_setFormat(b, 1); AAudioStreamBuilder_setChannelCount(b, 1); OK(AAudioStreamBuilder_openStream(b, &s) == 0); AAudioStreamBuilder_delete(b);
+    OK(AAudioStream_requestStart(s) == 0);
+    for (int k = 1; k <= 3; k++) { OK(AAudioStream_write(s, some, 4410, 1000000) == 4410); OK(AAudioStream_getFramesWritten(s) == 4410 * k); }
+    int n = AAudioStream_write(s, some, 4410, 0); OK(n >= 0 && n < 4410); OK(AAudioStream_getFramesWritten(s) == 4410 * 3 + n);
+    OK(AAudioStream_close(s) == 0);
+    return 0;
+}
+
 // ---- a bitmap that is recycled while native code draws into it ----
 int Java_id_tinydroid_suite_Robust_lock(void **env, void *cls, void *b, void *back) {
     int (*lock)(void *, void *, void **) = dlsym(dlopen("libjnigraphics.so", 2), "AndroidBitmap_lockPixels"); void *p = 0; int r = lock(env, b, &p);
