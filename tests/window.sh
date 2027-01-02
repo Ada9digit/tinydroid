@@ -75,11 +75,13 @@ ok "Home is another process with the same window" "till 30 'tr \"\\0\" \" \" < /
 ok "and has the new shape" "till 10 'sized 396 880'"; picture home-tall
 xdotool windowquit $W 2> /dev/null || xdotool key --window $W alt+F4 2> /dev/null
 ok "it ends when somebody closes it" "till 10 '! kill -0 $P 2> /dev/null'"
+# (the window is gone before xdotool lets go of the keys, and held as they are they would close the next one as well)
+xdotool keyup F4 keyup Alt_L
 wait $P; E=$?; ok "without an error" "[ $E = 0 ]"
 ok "the display has nothing to complain about" "! grep -q 'display: error' $T/log"
 # ---- the shapes that one can choose, in a window that begins with them. What is too big for the monitor is shown smaller ----
 shape() { printf "$1\n" > $T/d/data/system/prefs; begin --offline "${@:4}"; ok "$1 ${*:4}: a window of $2x$3" "till 60 '[ -n \"\$(win)\" ]' && W=\$(win) && till 10 'sized $2 $3'"; }
-done_() { kill $P; wait $P 2> /dev/null; }
+done_() { local there=1; kill -0 $P 2> /dev/null || there=0; kill $P 2> /dev/null; wait $P 2> /dev/null; E=$?; ok "and it stays there (it ended with $E)" "[ $there = 1 ]"; }
 shape screen=tablet 660 880; ok "a tablet shows the home screen" "till 90 '[ \$(colours $W) -gt 20 ]'"; sleep 2; picture home-tablet; done_
 shape 'screen=1280x800@200' 1280 800; done_
 shape 'screen=1080x1920@480' 515 916; done_
