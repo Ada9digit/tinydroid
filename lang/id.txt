@@ -1273,3 +1273,12 @@ Tangkapan layar tidak bisa disimpan di {0}.
 
 There is no picture of the screen yet. Try again in a moment.
 Belum ada gambar layar. Coba lagi sebentar lagi.
+
+Portrait
+Potret
+
+The screen is taller than it is wide, as on a phone.
+Layar lebih tinggi daripada lebarnya, seperti pada ponsel.
+
+The screen is wider than it is tall, as on a desktop.
+Layar lebih lebar daripada tingginya, seperti pada komputer.

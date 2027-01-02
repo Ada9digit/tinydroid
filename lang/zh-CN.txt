@@ -1273,3 +1273,12 @@ Tell me about new versions
 
 Once a day the home screen asks GitHub for the number of the newest version. Nothing is downloaded.
 主屏幕每天向 GitHub 查询一次最新版本号，不会下载任何内容。
+
+Portrait
+竖向
+
+The screen is taller than it is wide, as on a phone.
+屏幕比宽度高，与手机相同。
+
+The screen is wider than it is tall, as on a desktop.
+屏幕比高度宽，与电脑相同。

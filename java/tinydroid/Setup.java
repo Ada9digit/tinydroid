@@ -113,6 +113,11 @@ public final class Setup extends Activity {
         l.addView(t);
         section(l, tr("Device"));
         row(l, tr("Language and time"), tr("Language, region, time zone and clock. Until you choose something, they are the same as on this computer."), false, null, () -> startActivity(new Intent().setClassName("android", Place.PAGE)));
+        // (a device that was made wide, as a TV, has only the one way)
+        if (!Prefs.wide()) {
+            row(l, tr("Portrait"), tr("The screen is taller than it is wide, as on a phone."), true, () -> !Prefs.landscape(), () -> Prefs.landscape(false));
+            row(l, tr("Landscape"), tr("The screen is wider than it is tall, as on a desktop."), true, () -> Prefs.landscape(), () -> Prefs.landscape(true));
+        }
         row(l, tr("Dark mode"), tr("Apps that follow the system become dark at once. Others have a choice of their own in their settings."), false, Prefs::dark, () -> Prefs.dark(!Prefs.dark()));
         section(l, tr("Status bar"));
         row(l, tr("Show FPS"), tr("How many frames were really shown in the last second."), false, Prefs::meter, () -> Prefs.meter(!Prefs.meter()));
