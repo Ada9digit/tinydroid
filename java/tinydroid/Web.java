@@ -57,7 +57,7 @@ public abstract class Web implements WebViewFactoryProvider {
         public void initSafeBrowsing(Context c, ValueCallback<Boolean> r) { if (r != null) WebEngine.main.post(() -> r.onReceiveValue(false)); }
         public void setSafeBrowsingWhitelist(List<String> h, ValueCallback<Boolean> r) { if (r != null) WebEngine.main.post(() -> r.onReceiveValue(true)); }
         public Uri getSafeBrowsingPrivacyPolicyUrl() { return Uri.parse("https://www.google.com/chrome/privacy/"); }
-        public void clearClientCertPreferences(Runnable r) { if (r != null) WebEngine.main.post(r); }
+        public void clearClientCertPreferences(Runnable r) { WebEngine.main.post(() -> { WebCerts.forget(); if (r != null) r.run(); }); }
         public Uri[] parseFileChooserResult(int code, Intent i) {
             if (code != -1 || i == null) return null;
             android.content.ClipData c = i.getClipData();

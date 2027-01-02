@@ -273,6 +273,36 @@ public class WebTest extends Activity {
             eq(on(x[0], "innerWidth"), "980");
             ui(() -> { root.removeView(r[0]); x[0].destroy(); });
         });
+        // the page of an app talks to a server that wants to see a certificate, and the app has the key
+        if (!prop("debug.tls").isEmpty()) test("a certificate for a page", () -> {
+            java.security.KeyStore k = java.security.KeyStore.getInstance("PKCS12"); char[] word = "changeit".toCharArray(); try (InputStream i = new java.net.URL("http://10.0.2.2:" + prop("debug.port") + "/key/rsa.p12").openStream()) { k.load(i, word); }
+            java.security.PrivateKey key = (java.security.PrivateKey) k.getKey("rsa", word); java.security.cert.Certificate[] l = k.getCertificateChain("rsa"); java.security.cert.X509Certificate[] chain = Arrays.copyOf(l, l.length, java.security.cert.X509Certificate[].class);
+            boolean[] have = new boolean[1]; WebView x = get(() -> new WebView(this));
+            ui(() -> {
+                x.getSettings().setJavaScriptEnabled(true);
+                x.setWebViewClient(new Client() { public void onReceivedClientCertRequest(WebView v, ClientCertRequest r) {
+                    say("asked " + r.getHost() + " " + r.getPort() + " " + Arrays.asList(r.getKeyTypes()).contains("RSA") + " " + (r.getPrincipals() == null));
+                    // as with KeyChain: the answer comes later, from another thread
+                    if (have[0]) new Thread(() -> r.proceed(key, chain)).start(); else r.cancel();
+                } });
+                x.setWebChromeClient(new Glass()); root.addView(x, 300, 300);
+            });
+            for (String p : prop("debug.tls").split(" ")) {
+                String to = "https://10.0.2.2:" + p, ask = "asked 10.0.2.2 " + p + " true true"; have[0] = false; said.clear();
+                // an app that shows none: the browser goes there without
+                ui(() -> x.loadUrl(to + "/who")); eq(until("asked"), ask); until("finished");
+                // the first answer holds until the app takes it back
+                have[0] = true; said.clear(); ui(() -> x.loadUrl(to + "/who")); until("finished"); is(!said.toString().contains("asked"), "asked twice");
+                CountDownLatch c = new CountDownLatch(1); ui(() -> WebView.clearClientCertPreferences(c::countDown)); is(c.await(5, TimeUnit.SECONDS), "clearClientCertPreferences"); said.clear();
+                // a document that sends on to another, with a cookie, and a header of the app
+                ui(() -> x.loadUrl(to + "/key/moved")); eq(until("asked"), ask); until("finished " + to + "/key/end"); eq(on(x, "document.body.innerText"), "\"client with rsa|GET|key=1||\"");
+                ui(() -> x.loadUrl(to + "/who", Collections.singletonMap("X-Own", "of the app"))); until("finished " + to + "/who"); eq(on(x, "document.body.innerText"), "\"client with rsa|GET|key=1|of the app|\"");
+                // and a page from elsewhere, which has to ask first whether it may
+                ui(() -> x.loadDataWithBaseURL("https://signin.example/", "<p>app", "text/html", "utf-8", null)); until("finished"); on(x, "fetch('" + to + "/who',{method:'PUT',headers:{'Content-Type':'application/json','X-Own':'x'},body:'{\"a\":\"\u00e9\"}'}).then(r=>r.text()).then(t=>console.log(t),e=>console.log('failed '+e))");
+                eq(until("console"), "console LOG client with rsa|PUT||x|{\"a\":\"\u00e9\"}"); is(!said.toString().contains("asked"), "asked again");
+            }
+            ui(() -> { root.removeView(x); x.destroy(); });
+        });
         // how one makes something to print, or a picture: nobody ever sees the view
         test("a page in no window", () -> {
             WebView x = get(() -> { WebView n = new WebView(this); n.setWebViewClient(new Client()); n.getSettings().setJavaScriptEnabled(true); n.loadDataWithBaseURL(null, "<p id=a>to be printed</p>", "text/html", "UTF-8", null); return n; });

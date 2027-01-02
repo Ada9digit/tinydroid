@@ -364,6 +364,7 @@ There is no web engine in Tinydroid. A WebView is shown by the Chrome or Chromiu
 - It runs only while a page can be seen. A WebView that is only created, `CookieManager` and the name of the browser are answered without it (`Web.java`, `WebCookies.java`). Ten seconds after the last page has gone it is ended.
 - `WebEngine` speaks the DevTools protocol through two pipes (`host/src/web.rs`), `WebPage` turns that into the callbacks of Android, `WebBridge` serves `addJavascriptInterface`.
 - Every document is held until the app has answered `shouldOverrideUrlLoading`. Addresses that belong to apps never reach the browser. What `loadDataWithBaseURL` and `shouldInterceptRequest` supply comes in at the same point, so the origin of the page is right.
+- The browser cannot be given the key of an app. If an app overrides `onReceivedClientCertRequest`, Android's own TLS finds out at the first visit to each server whether it asks for a certificate, and where the app shows one, `WebCerts` fetches what the page wants and hands it to the browser. Files that a page uploads, and WebSockets, go without.
 - Calls from the page to the app have to be answered on the spot. The only thing in a browser that waits is `prompt()`, so a call is a prompt with a random word in front, answered by the thread `JavaBridge`.
 - `WebPort` is the end of a message channel on the side of the app. What the library `androidx.webkit` adds is in `WebGlue`. Only what exists is announced.
 - The page arrives as JPEG and is decoded into the bitmap of the WebView, so it is in screenshots, too.
