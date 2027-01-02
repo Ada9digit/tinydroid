@@ -25,7 +25,7 @@ pub enum FrameKind {
 pub struct Frame { pub kind: FrameKind, pub vmfp: u32, pub sp: u64, pub lr: u64, pub locals: usize, pub saved: Option<Box<([u64; 31], [[u64; 2]; 8])>>, pub mask: u64, pub held: usize }
 impl Frame {
     /// Back to where native code was interrupted
-    fn resume(&self, c: &mut Cpu) { if self.vmfp == u32::MAX { return; } c.sp = self.sp; c.pc = self.lr; if let Some(s) = &self.saved { c.x[..31].copy_from_slice(&s.0); c.v[..8].copy_from_slice(&s.1); } }
+    fn resume(&self, c: &mut Cpu) { if self.vmfp == u32::MAX || self.sp == 0 { return; } c.sp = self.sp; c.pc = self.lr; if let Some(s) = &self.saved { c.x[..31].copy_from_slice(&s.0); c.v[..8].copy_from_slice(&s.1); } }
 }
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Pend { None, Futex(bool), Until(u64) }
@@ -1790,3 +1790,20 @@ fn connect(vm: &mut Vm, c: &mut Ctx, fd: i32, p: u64, _n: u64) -> NRes {
 /// Name -> bytes for the files that the native side needs under /system.
 pub fn stub_files(vm: &mut Vm, libs: Vec<(String, Vec<u8>)>) { for (n, b) in libs { vm.ext.files.synth.insert(n, std::rc::Rc::new(b)); } }
 pub fn exe(ready: &[u8]) -> Vec<u8> { elfw::build(None, &["libc.so", "libdl.so", "libm.so", "liblog.so", "libstdc++.so"], &[], ready, &[], Some("/system/bin/linker64")) }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn sentinel_frame_keeps_stack_pointer() {
+        let mut cpu = Cpu::default();
+        (cpu.sp, cpu.pc) = (0x7000_0000, 0x4000_1000);
+        // the bottom frame of `native_thread` has sp = 0 so `detach_java` can recognise it
+        let sentinel = Frame { kind: FrameKind::Host(|_, _, _| Ok(0), vec![]), vmfp: 0, sp: 0, lr: 0, locals: 1, saved: None, mask: QUIET, held: 0 };
+        sentinel.resume(&mut cpu);
+        assert_eq!((cpu.sp, cpu.pc), (0x7000_0000, 0x4000_1000));
+        let normal = Frame { kind: FrameKind::Host(|_, _, _| Ok(0), vec![]), vmfp: 0, sp: 0x7000_1000, lr: 0x4000_2000, locals: 1, saved: None, mask: QUIET, held: 0 };
+        normal.resume(&mut cpu);
+        assert_eq!((cpu.sp, cpu.pc), (0x7000_1000, 0x4000_2000));
+    }
+}
