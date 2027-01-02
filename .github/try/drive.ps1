@@ -33,6 +33,17 @@ foreach ($line in Get-Content .github\try\steps.txt) {
     'stored' { Say "$($a[1]): $(Stored)" }
     'apk'   { if (!(Test-Path chk)) { Expand-Archive tinydroid-check.zip chk }; $h = (Get-ChildItem -Recurse chk -Filter hello.apk | Select-Object -First 1).FullName; Start-Process $exe -ArgumentList "`"$h`""; Say "opened hello.apk" }
     'dpi'   { Set-Content -NoNewline -Encoding ascii tinydroid-windows\storage\dpi $a[1]; Say "wrote: $(Stored)" }
+    'seek'  { # from the bottom of Settings upwards, until the checked radio button of the density is there; then tap it
+      $done = $false
+      for ($n = 0; $n -lt 14 -and !$done; $n++) {
+        Shot seek; $m = [System.Drawing.Bitmap]::FromFile("$pwd\shots\seek.png")
+        for ($y = 260; $y -lt 600 -and !$done; $y += 2) { $c = $m.GetPixel(588, $y); if ($c.R -lt 70 -and $c.G -gt 55 -and $c.G -lt 120 -and $c.B -gt 160) { $at = $y + 4; $done = $true } }
+        $m.Dispose()
+        if (!$done) { Drag 512 300 512 480; Start-Sleep 3 }
+      }
+      if ($done) { Copy-Item shots\seek.png shots\01-before.png; Click 588 $at; Say "tapped the checked choice at y=$at after $n drags" } else { Say "no checked choice found" }
+      Remove-Item shots\seek.png
+    }
     'stop'  { Stop-All; Say "stopped, processes left: $(@(Get-Process tinydroid* -ErrorAction SilentlyContinue).Count)" }
   }
 }
