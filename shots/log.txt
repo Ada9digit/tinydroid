@@ -1,0 +1,8 @@
+start
+stopped, processes left: 0
+wrote: D:\a\tinydroid\tinydroid\tinydroid-windows\storage\dpi: 320
+start
+tapped the checked choice at y=340 after 7 drags
+after-Automatic: no dpi file
+stopped, processes left: 0
+start
