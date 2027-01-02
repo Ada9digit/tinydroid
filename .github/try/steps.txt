@@ -1,5 +1,11 @@
 start
 wait 25
+shot 01-home-before
+apk
+wait 15
+shot 02-apk-before
+click 429 690
+wait 10
 click 470 385
 wait 10
 drag 512 620 512 140
@@ -13,23 +19,19 @@ wait 3
 drag 512 620 512 140
 wait 3
 wait 3
-stored before
 click 639 166
 wait 4
-stored chosen-320
-shot 02-chosen
+stored chosen
+apk
+wait 15
+shot 03-apk-after-choosing
 click 429 690
-wait 5
-shot 03-home-same-run
-click 386 385
 wait 10
-shot 04-files-next-app
+shot 04-home-after-app
 stop
-stored after-stop
 start
 wait 30
 shot 05-home-after-restart
-stored after-restart
-click 386 385
-wait 10
-shot 06-files-after-restart
+drag 512 600 512 120
+wait 5
+shot 06-home-scrolled

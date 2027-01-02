@@ -31,6 +31,7 @@ foreach ($line in Get-Content .github\try\steps.txt) {
     'click' { Click ([int]$a[1]) ([int]$a[2]) }
     'drag'  { Drag ([int]$a[1]) ([int]$a[2]) ([int]$a[3]) ([int]$a[4]) }
     'stored' { Say "$($a[1]): $(Stored)" }
+    'apk'   { Expand-Archive -Force tinydroid-check.zip chk; $h = (Get-ChildItem -Recurse chk -Filter hello.apk | Select-Object -First 1).FullName; Start-Process $exe -ArgumentList "`"$h`""; Say "opened hello.apk" }
     'stop'  { Stop-All; Say "stopped, processes left: $(@(Get-Process tinydroid* -ErrorAction SilentlyContinue).Count)" }
   }
 }
