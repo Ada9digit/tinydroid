@@ -4,48 +4,93 @@ stop
 dpi 320
 start
 wait 40
-shot 01-home320
 click 659 690
 wait 6
 click 543 635
 wait 10
-stored in-settings-320
-shot 02-settings320
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
-drag 512 620 512 140
-wait 2
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
+drag 512 620 512 240
+wait 1
 wait 4
-shot 03-bottom320
-drag 512 250 512 560
-wait 4
-shot 04-up1
-drag 512 250 512 560
-wait 4
-shot 05-up2
-stop
-dpi 240
-start
-wait 40
-stored at-240
-shot 06-home240
+shot 00-bottom
+drag 512 300 512 560
+wait 3
+shot 01-up
+drag 512 300 512 560
+wait 3
+shot 02-up
+drag 512 300 512 560
+wait 3
+shot 03-up
+drag 512 300 512 560
+wait 3
+shot 04-up
+drag 512 300 512 560
+wait 3
+shot 05-up
+drag 512 300 512 560
+wait 3
+shot 06-up
+drag 512 300 512 560
+wait 3
+shot 07-up
+drag 512 300 512 560
+wait 3
+shot 08-up
