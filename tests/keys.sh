@@ -42,6 +42,9 @@ ok "the quick settings" "[ -n \"$A\" ] && [ -n \"$R\" ] && [ -n \"$(spot 'Open A
 run "quick; tap $A; tap $R; key 4; wait 200; tap 360 900; quick; tap 360 100; wait 200; tap 360 800"
 ok "what is chosen there counts, and the app goes on" "grep -qx meter=1 $P && grep -qx fps=90 $P && [ \"\$(came)\" = 'down 0: 0@360,900|up 0: 0@360,900|down 0: 0@360,800|up 0: 0@360,800' ]"
 sed -i '/^meter=/d; /^fps=/d' $P
+# it is as big as other windows of the computer and not as the picture: so many pixels of the monitor to an inch, whatever one of the device is there. It follows when the window gets another size, and what is closed stays closed
+run "quick; views; key 4; wait 200; quick 160 1; views; spread 200 1.5; views; key 4; wait 200; spread 160 1; views"
+H=$(grep -a 'W views: .* "Settings" size' $T/log | sed -E 's/.* [0-9]+,[0-9]+ [0-9]+x([0-9]+) .*/\1/' | paste -sd' '); ok "the quick settings do not grow with the picture ($H)" "[ '$H' = '72 36 45' ]"
 
 # the layer in which a map is made: it is above the app, which hears nothing of what is pressed and clicked there
 has() { [ "$(paste -sd'|' $K)" = "$1" ]; }
@@ -115,12 +118,12 @@ def says(n, v): print(f'{n}: {v}', flush=True)
 key(p, 0, 29); came('down 0: 0@72,640'); q = page(); says('another tab', came('up 0: 0@72,640'))
 key(q, 0, 29); says('pressed again', came('down 0: 0@72,640', 2)); q.s.close(); says('closed', came('up 0: 0@72,640', 2))
 p = page(); says('a new page', typing(p))
-key(p, 0, *range(29, 39)); finger(p, 500, 300); key(p, 1, *range(29, 39)); p.say('w 360 500 0 -200 1'); says('the wheel after eleven fingers', came('down 0: 0@360,500'))
+key(p, 0, *range(29, 39)); finger(p, 500, 300); key(p, 1, *range(29, 39)); p.say('w 300 400 0 0 0'); says('a wheel that goes nowhere', came('down 0: 0@300,400', t=1)); p.say('w 360 500 0 -200 1'); says('the wheel after eleven fingers', came('down 0: 0@360,500'))
 finger(p, 360, 1230); says('a field', typing(p)); p = page(); says('and a new page', typing(p))
 key(p, 0, 3); key(p, 1, 3); says('another app', typing(p))
 END
 kill $M; wait $M 2> /dev/null
-ok "a page that is gone holds no key, and a new one knows whether somebody writes" "[ \"\$(sed 's/.*: //' $T/page | paste -sd'|')\" = 'True|True|True|typing 0|True|typing 1|typing 1|typing 0' ]" $T/page
+ok "a page that is gone holds no key, and a new one knows whether somebody writes" "[ \"\$(sed 's/.*: //' $T/page | paste -sd'|')\" = 'True|True|True|typing 0|False|True|typing 1|typing 1|typing 0' ]" $T/page
 
 # ---- what the pages say of keys, that of --serve and that of the version for browsers, with the browser that is on this computer and nothing behind them ----
 C=${TINYDROID_BROWSER:-$(command -v google-chrome-stable google-chrome chromium chromium-browser microsoft-edge brave-browser | head -1)}
@@ -145,6 +148,15 @@ HAND = """<script>onload = async () => {
   // it repeats while it is held
   const hold = (to, code, key, o) => { for (const repeat of [false, true, true]) press(to, code, key, { ...o, repeat }); };
   const part = (n, g) => { all.length = 0; g(); r.push(n + ': ' + all.join(', ')); };
+  if (!web) {
+    // Start sound in the same gesture, even on a browser where opening the device takes time.
+    window.AudioContext = class { constructor() { all.push('audio'); } };
+    c.setPointerCapture = () => {};
+    all.length = 0;
+    c.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 1 }));
+    c.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1 }));
+    if (all.map(s => s.split(' ').slice(0, 2).join(' ')).join(', ') !== 't 0, audio, sound, t 1') r.push('first touch: ' + all.join(', '));
+  }
   c.focus();
   part('a letter', () => { hold(c, 'KeyW', 'w'); lift(c, 'KeyW', 'w'); });
   part('a key without one', () => { hold(c, 'Tab', 'Tab'); lift(c, 'Tab', 'Tab'); });

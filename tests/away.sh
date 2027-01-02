@@ -18,12 +18,17 @@ ok "an app that falls ends" "grep -q '^exit 10' $T/log && ! grep -q 'still there
 $B --sys $I --data $T/f --log 4 --open '/data/app/suite.apk intent:#Intent;component=id.tinydroid.suite/.Restart%24Leftover;end' --app target/suite.apk --script "wait 1500; key 3; wait 1000; app id.tinydroid.suite; wait 1500" > $T/log 2>&1
 ok "a page comes back with what can be read" "grep -q 'left: 5 false text \[1, two\] false false ends 13$' $T/log && ! grep -q '^ *[0-9.]* Crash' $T/log"
 $B --sys $I --data $T/g --log 4 --open '/data/app/suite.apk intent:#Intent;component=id.tinydroid.suite/.Restart%24Bottom;end' --app target/suite.apk --script "wait 1500; key 3; wait 1000; app id.tinydroid.suite; wait 1500" > $T/log 2>&1
-ok "and with it the page that is seen behind it" "[ \"\$(grep -oE '(below|above): .*' $T/log | paste -sd'|')\" = 'below: new|above: new|below: stopped|above: again|below: again' ]"
+ok "and with it the page that is seen behind it" "[ \"\$(grep -oE '(below|above): .*' $T/log | paste -sd'|' -)\" = 'below: new|above: new|below: stopped|above: again|below: again' ]"
 # an app that cannot live with what it has kept opens anew, once, and nobody is told that it has stopped
 $B --sys $I --data $T/h --log 4 --open '/data/app/suite.apk intent:#Intent;component=id.tinydroid.suite/.Restart%24Fails;end' --app target/suite.apk --script "wait 1500; key 3; wait 1000; app id.tinydroid.suite; wait 3000; say still there" > $T/log 2>&1
 ok "an app that falls when it is brought back opens anew" "[ \$(grep -c 'falls: again' $T/log) = 1 ] && [ \$(grep -c 'it opens anew' $T/log) = 1 ] && ! grep -q '^ *[0-9.]* Crash' $T/log && grep -q 'Open(\"/data/app/suite.apk\")' $T/log && grep -q 'still there' $T/log"
 $B --sys $I --data $T/h --log 4 --open '/data/app/suite.apk intent:#Intent;component=id.tinydroid.suite/.Restart%24Fails;end' --app target/suite.apk --script "wait 1500" > $T/log2 2>&1
 ok "and can ask why it ended" "grep -q 'falls: new ends$' $T/log && grep -q 'falls: again ends 13$' $T/log && grep -q 'falls: new ends 4 13$' $T/log2"
+# a page without a place in the history does not come back. Whoever waits for it hears that when he is in front again, and if he ends because of it the page below is there
+asks() { $B --sys $I --data $T/o --log 4 --open "/data/app/suite.apk intent:#Intent;component=id.tinydroid.suite/.Restart;S.way=$1;end" --app target/suite.apk --script "wait 1500; key 3; wait 1000; app id.tinydroid.suite; wait 1500; say Back; key 4; wait 1000" > $T/log 2>&1; ok "left without a place in the history: $1" "[ \"\$(grep -oE '(asks.* [0-9]|below: [^s]|above: |Back$).*' $T/log | paste -sd'|' -)\" = '$2' ]"; }
+asks asks "asks 0|below: new|above: new|below: again|below: hears 0|asks 0 with state|Back"
+asks asks,%20page "asks, page 0|below: new|above: new|Back|below: again|below: hears 0|asks, page 0 with state"
+asks asks,%20glass "asks, glass 0|below: new|above: new|above: new|above: again|below: again|Back|below: hears 0|asks, glass 0 with state"
 # an app that has all forgotten that it has stored ends with that, and begins the next time as if it had never been there
 : > $T/log; for i in 1 2; do $B --sys $I --data $T/j --log 4 --open '/data/app/suite.apk intent:#Intent;component=id.tinydroid.suite/.Answers%24Forgets;end' --app target/suite.apk --script "until tinydroid.home 20000; until tinydroid.home 20000; say at home" >> $T/log 2>&1; done
 ok "an app that forgets itself" "[ \$(grep -c 'forgets: new$' $T/log) = 2 ] && [ \$(grep -c 'forgets: ' $T/log) = 2 ] && [ \$(grep -c 'at home' $T/log) = 2 ] && [ ! -e $T/j/data/user/0/id.tinydroid.suite/files/note ]"
