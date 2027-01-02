@@ -7,29 +7,28 @@ click 543 635
 wait 10
 drag 512 620 512 250
 wait 2
-shot s00
 drag 512 620 512 250
 wait 2
-shot s01
 drag 512 620 512 250
 wait 2
-shot s02
 drag 512 620 512 250
 wait 2
-shot s03
 drag 512 620 512 250
 wait 2
-shot s04
 drag 512 620 512 250
 wait 2
-shot s05
 drag 512 620 512 250
 wait 2
-shot s06
 drag 512 620 512 250
 wait 2
-shot s07
 drag 512 620 512 250
 wait 2
-shot s08
+click 638 302
+wait 5
+prefs landscape
+shot l1-chosen
+stop
+start
+wait 35
+shot l2-restart
 stop
