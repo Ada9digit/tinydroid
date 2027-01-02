@@ -1,3 +1,11 @@
 start
-wait 40
-shot 01-home
+wait 30
+click 470 385
+wait 12
+shot 02-settings
+drag 512 620 512 250
+wait 5
+shot 03-scroll1
+drag 512 620 512 250
+wait 5
+shot 04-scroll2
