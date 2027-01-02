@@ -32,7 +32,7 @@ struct Player {
     // a file that is not heard but written into the application's buffers: those that wait, what was decoded for the next one, how much is through
     room: Option<VecDeque<(u64, usize)>>, rest: Vec<i16>,
     // AAudio: the callback fills `buf` with `burst` frames
-    a: bool, state: i32, burst: u32, buf: Vec<u8>, cap: u32, fmt: u32, ch: u32, base: u64, busy: bool,
+    a: bool, state: i32, burst: u32, buf: Vec<u8>, cap: u32, fmt: u32, ch: u32, base: u64, busy: bool, /* so much of the block that `write` waits with has been taken */ sent: u64,
 }
 fn player(h: u64) -> &'static mut Player { unsafe { &mut *(h as usize as *mut Player) } }
 fn stub(vm: &mut Vm, n: &str) -> u64 { vm.proc().stubs + id(n).unwrap() as u64 * 8 }
@@ -439,24 +439,25 @@ pub fn functions(r: &mut dyn Table) {
     });
     r.f("AAudioStream_getState", |_, c| Ok(player(x!(c, 0)).state as u64));
     r.f("AAudioStream_waitForStateChange", |_, c| { let p = player(x!(c, 0)); w32(x!(c, 2), p.state as u32); Ok(0) });
-    // int write(stream, buffer, frames, nanoseconds): waits for room
+    // int write(stream, buffer, frames, nanoseconds): with any time to wait it takes the whole block, as Android does for streams that
+    // are not mapped. SDL gives it 1 ms for 2048 frames and never looks at the answer: what is not taken is lost
     r.f("AAudioStream_write", |vm, c| {
         let p = player(x!(c, 0));
         let (at, n, wait) = (x!(c, 1), x!(c, 2) as i32, x!(c, 3) as i64);
         if n < 0 { return Ok(BAD); }
+        if !matches!(c.pend, Pend::Until(_)) { p.sent = 0; }
         let Some(v) = &p.voice else { return Ok(-895i32 as u32 as u64) };
         let (heard, given, _) = v.count(vm);
         let room = (p.level as u64).max(p.burst as u64).saturating_sub(given - heard);
-        let now = vm.host.now();
-        let until = match c.pend { Pend::Until(t) => t, _ => now.saturating_add(wait.max(0) as u64) };
-        if room == 0 && n > 0 && wait > 0 && now < until && p.on {
-            c.pend = Pend::Until(until);
-            vm.t().wake_at = until.min(now + p.burst as u64 * 500_000_000 / p.rate as u64);
+        let k = room.min((n as u64).saturating_sub(p.sent));
+        if k > 0 { v.feed(vm, data(at + p.sent * p.frame as u64, (k * p.frame as u64) as usize)); }
+        p.sent += k;
+        if p.sent < n as u64 && wait > 0 && p.on {
+            c.pend = Pend::Until(u64::MAX);
+            vm.t().wake_at = vm.host.now() + p.burst as u64 * 500_000_000 / p.rate as u64;
             return Err(Trap::Block(Wait::Sleep));
         }
-        let k = room.min(n as u64);
-        v.feed(vm, data(at, (k * p.frame as u64) as usize));
-        Ok(k)
+        Ok(p.sent)
     });
     r.f("AAudioStream_read", |_, _| Ok(-890i32 as u32 as u64));
     macro_rules! ag { ($($n:expr, $p:ident => $v:expr;)*) => { $(r.f(concat!("AAudioStream_get", $n), |_, c| { let $p = player(x!(c, 0)); let _ = &$p; Ok(($v) as u32 as u64) });)* } }

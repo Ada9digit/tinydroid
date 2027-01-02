@@ -20,6 +20,7 @@ final class Robust {
     }
     static native long form(android.graphics.Bitmap b);
     static native int sound();
+    static native int block();
     static native int probe();
     static native int lock(Bitmap b, long[] at);
     static native void content(long at, int n);
@@ -191,6 +192,7 @@ final class Robust {
         if (Robust.class.getClassLoader().getResource("lib/arm64-v8a/librobust.so") == null) return;
         System.loadLibrary("robust");
         s.test("players taken away in the middle of a callback", () -> eq(sound(), 0));
+        s.test("a block of sound is taken as a whole", () -> eq(block(), 0));
         s.test("bitmaps recycled in the middle of drawing", () -> {
             Bitmap b = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888); long[] at = { 0 }; eq(lock(b, at), 0); b.recycle(); byte[][] others = new byte[50][]; for (int k = 0; k < 50; k++) others[k] = new byte[1000]; Bitmap c = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888);
             content(at[0], 160000); eq(c.getPixel(10, 10), 0); eq(release(b), 0); eq(lock(b, at) < 0, true);

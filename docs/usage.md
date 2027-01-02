@@ -18,7 +18,7 @@
 - [Limitations](#limitations)
 - [Patents](#patents)
 
-Most settings are in Settings, on the home screen. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode and the keys for games. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
+Most settings are in Settings, on the home screen. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode, the keys for games and a screenshot. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
 
 ## Windows
 
@@ -172,6 +172,7 @@ The device turns when an app asks for it. Rotation and full screen are remembere
 | F11, Alt+Enter | full screen; the buttons appear when the mouse touches the lower edge |
 | Ctrl+R | turn the device |
 | F10 | show the frame rate |
+| Ctrl+Shift+S | save a screenshot: a PNG of the device screen, in the Pictures folder. It is behind the three dots as well. A window that forbids pictures stays black in it, as on a phone |
 | Ctrl+V | paste text |
 | Ctrl+Shift+F9 | what the keys do in this game (see below) |
 | Esc, right mouse button | Back |
@@ -278,7 +279,7 @@ To measure yourself, build Tinydroid and run `python3 tests/perf/memory.py`, or 
 - Native code only for arm64-v8a.
 - No camera, microphone, location, sensors, Bluetooth, NFC, USB or telephone, and no app can record the screen.
 - Video: H.264 and H.265 with 8 bits. VP9, AV1 and others only if the app brings a decoder. Of a WebM or MKV file with such a video, the built-in player plays only the sound.
-- Sound: AAC, MP3, Ogg Vorbis, Opus, FLAC and WAV. HE-AAC plays without its high frequencies. xHE-AAC needs Windows 11 22H2 or later; elsewhere it is silent, and a video with it plays.
+- Sound: AAC, MP3, Ogg Vorbis, Opus, FLAC and WAV. HE-AAC plays without its high frequencies. xHE-AAC needs Windows 11 22H2 or later, or macOS 10.15 or later; elsewhere it is silent, and a video with it plays.
 - Without a graphics card OpenGL ES 1.1 to 3.0 is drawn by the processor. That is fine for 2D games and too slow for heavy 3D games.
 - Chinese, Japanese, Arabic, Hindi and other scripts are drawn with the fonts of the computer. Where it has none for a script, boxes stand in for the letters.
 - No debugger.
