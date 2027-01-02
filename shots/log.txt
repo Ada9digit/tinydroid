@@ -1,0 +1,5 @@
+start
+landscape: dark=1 | news-next=499720 | news-version=0.12.1 | place=en-US UTC
+stopped, processes left: 0
+start
+stopped, processes left: 0
