@@ -23,7 +23,7 @@ drag 512 620 512 250
 wait 2
 drag 512 620 512 250
 wait 2
-click 638 302
+click 638 363
 wait 5
 prefs landscape
 shot l1-chosen
