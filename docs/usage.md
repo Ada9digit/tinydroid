@@ -18,7 +18,7 @@
 - [Limitations](#limitations)
 - [Patents](#patents)
 
-Most settings are in Settings, on the home screen. There you can also give the screen of the device another shape (phone, tall phone, tablet or a size of your own) and make text and buttons smaller or larger. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode, the keys for games and a screenshot. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
+Most settings are in Settings, on the home screen, such as a dark mode for the apps that follow the system. There you can also give the screen of the device another shape (phone, tall phone, tablet or a size of your own) and make text and buttons smaller or larger. What you change often is behind the three dots below the picture, above any app: open an APK, full screen, rotate, the network, FPS, game mode, the keys for games and a screenshot. Settings opens from there as well. They are kept in the folder `storage`, together with the apps and their data. Language, region, time zone and the way of counting hours are those of the computer until you choose others there.
 
 ## Windows
 

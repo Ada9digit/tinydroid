@@ -141,6 +141,10 @@ public final class Prefs {
     public static boolean straight() { return !get("straight", "1").equals("0"); }
     public static void straight(boolean on) { put("straight", on ? null : "0"); }
 
+    /** Are apps dark that do as the device does? They hear of it at once. */
+    public static boolean dark() { return get("dark", "").equals("1"); }
+    public static void dark(boolean on) { put("dark", on ? "1" : null); Boot.dark(); }
+
     // ---- how big the device is ----
     /** As most phones, as newer ones, as a tablet, or a size of its own such as "1080x1920@480". The host makes the next app start with it (host/src/shape.rs). */
     public static final String[] SCREEN = { "auto", "tall", "tablet" };
