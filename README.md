@@ -55,7 +55,7 @@ Android Studio, Gradle, Flutter and React Native find the device like any other.
 
 Emulators run a whole phone: a kernel, its drivers, some hundred processes. Tinydroid leaves the phone away and keeps what apps see of it.
 
-- **One process.** The framework of AOSP 11 runs on an own virtual machine for DEX code with a JIT, next to the app.
+- **One process.** The framework of AOSP 11 runs on its own virtual machine for DEX code with a JIT, next to the app.
 - **ARM64 libraries** are translated to x86-64 while they run. There is no guest kernel: their system calls are answered by Tinydroid.
 - **System services**, windows, text, OpenGL ES and video decoders are written anew in Rust and Java, and take memory only when an app uses them.
 - **Memory that nobody touches** is packed after a moment and unpacked when it is needed again.

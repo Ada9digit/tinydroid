@@ -18,7 +18,7 @@ enum N { Protocols, Delete, Ping, Pid, Name, Utf8, State, Full, Wide, High, Area
 const NAMES: [&str; 24] = ["WM_PROTOCOLS", "WM_DELETE_WINDOW", "_NET_WM_PING", "_NET_WM_PID", "_NET_WM_NAME", "UTF8_STRING", "_NET_WM_STATE", "_NET_WM_STATE_FULLSCREEN", "_NET_WM_STATE_MAXIMIZED_HORZ", "_NET_WM_STATE_MAXIMIZED_VERT", "_NET_WORKAREA", "CLIPBOARD", "_GTK_THEME_VARIANT", "_NET_WM_ICON",
     "XdndAware", "XdndPosition", "XdndStatus", "XdndDrop", "XdndFinished", "XdndSelection", "XdndActionCopy", "text/uri-list", "TINYDROID_GOT", "XdndLeave"];
 // numbers of what is ours in the server, behind `base`
-const WND: u32 = 1; const GC: u32 = 2; const MAP: u32 = 3; const FROM: u32 = 4; const TO: u32 = 5; const SEG: u32 = 6; const COLOURS: u32 = 7; const OVER: u32 = 8; const OVER_GC: u32 = 9; const OVER_OF: u32 = 10;
+const WND: u32 = 1; const GC: u32 = 2; const MAP: u32 = 3; const FROM: u32 = 4; const TO: u32 = 5; const SEG: u32 = 6; const COLOURS: u32 = 7; const OVER: u32 = 8; const OVER_GC: u32 = 9; const OVER_OF: u32 = 10; const FONT: u32 = 11; const CURSOR: u32 = 12;
 const EVENTS: u32 = 1 | 2 | 4 | 8 | 0x20 | 0x40 | 0x8000 | 0x2_0000 | 0x20_0000;
 
 /// Memory for the picture that the server can open
@@ -115,6 +115,8 @@ impl Window {
         let colours = if s.colours != 0 { s.colours } else { self.l.ask(78, 0, &[self.id(COLOURS), s.root, s.visual]); self.id(COLOURS) };
         // border, what it does with its picture when it grows (nothing), what we want to hear of, colours
         self.l.ask(1, s.depth as u8, &[id, s.root, two((rw - size.0) / 2, (rh - size.1) / 2), two(size.0, size.1), two(0, 1), s.visual, 8 | 0x10 | 0x800 | 0x2000, 0, 0, EVENTS, colours]);
+        let (font, cursor) = (self.id(FONT), self.id(CURSOR));
+        pointer(&mut self.l, id, font, cursor);
         self.l.ask(55, 0, &[self.id(GC), id, 1 << 16, 0]);
         self.l.put(id, 67, 31, 8, b"tinydroid\0Tinydroid\0");
         self.l.put(id, 36, 31, 8, x11::host().as_bytes());
@@ -530,6 +532,13 @@ fn code(on: u32, letter: Option<char>, typing: bool) -> i32 {
         0x2c => 55, 0x2e => 56, 0x2d => 69, 0x3d => 70, 0x3b => 74, 0x27 => 75, 0x5b => 71, 0x5d => 72, 0x5c => 73, 0x2f => 76, 0x60 => 68, 0xffaa => 155, 0xffab => 157, 0xffad => 156, 0xffae | 0xffac => 158, 0xffaf => 154, _ => 0,
     }
 }
+/// Give the window the standard arrow cursor (XC_left_ptr): under Xwayland the root window often has none of its own.
+fn pointer(l: &mut Link, wnd: u32, font: u32, cursor: u32) {
+    l.ask_with(45, 0, &[font, two(6, 0)], b"cursor");
+    l.ask(94, 0, &[cursor, font, font, two(68, 69), two(0, 0), two(0, 0xffff), two(0xffff, 0xffff)]);
+    l.ask(2, 0, &[wnd, 0x4000, cursor]);
+    l.ask(46, 0, &[font]);
+}
 /// A phone, for the list of windows: 48x48 pixels, drawn here because a picture in a file would need a decoder
 fn icon() -> Vec<u32> {
     let mut v = vec![48, 48];
@@ -561,4 +570,22 @@ mod tests {
     }
     #[test]
     fn the_icon() { let i = icon(); assert!(i.len() == 2 + 48 * 48 && i[2] == 0 && i[2 + 24 * 48 + 24] == 0xff2f_6bff); }
+    #[test]
+    fn pointer_cursor() {
+        use std::io::Read;
+        use std::os::fd::IntoRawFd;
+        let (a, mut b) = std::os::unix::net::UnixStream::pair().unwrap();
+        let mut l = Link::resume(&format!("{},0,0,0,0,0,24,1,1,8,255", a.into_raw_fd())).unwrap();
+        pointer(&mut l, 1, 11, 12);
+        l.flush(true);
+        unsafe { libc::close(l.fd); }
+        let mut raw = vec![];
+        b.read_to_end(&mut raw).unwrap();
+        // OpenFont(20) + CreateGlyphCursor(32) + ChangeWindowAttributes(16) + CloseFont(8) = 76 bytes
+        assert_eq!(raw.len(), 76);
+        assert_eq!((raw[0], u16_at(&raw, 2), u32_at(&raw, 4), &raw[12..18]), (45, 5, 11, b"cursor".as_slice()));
+        assert_eq!((raw[20], u16_at(&raw, 22), u32_at(&raw, 24), u32_at(&raw, 36)), (94, 8, 12, two(68, 69)));
+        assert_eq!((raw[52], u16_at(&raw, 54), u32_at(&raw, 56), u32_at(&raw, 60), u32_at(&raw, 64)), (2, 4, 1, 0x4000, 12));
+        assert_eq!((raw[68], u16_at(&raw, 70), u32_at(&raw, 72)), (46, 2, 11));
+    }
 }

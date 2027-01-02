@@ -59,6 +59,8 @@ rows() { home "wait 300; tap 276 693; wait 700; $1" --size 720x8000; }
 rows views; ROW=$(at '(Tell me about new versions)') OPEN=$(at '(Tinydroid 1.10.12 is available)'); G=$(got)
 rows "tap $OPEN; wait 500"; ok "the settings lead to the page, too" "grep -qF 'Other(\"url $TO\")' $T/log"
 rows "tap $ROW; wait 300"; again; home "wait 4000; views"; ok "turned off there, nobody is asked and nothing is said" "grep -qx news=0 $P && quiet && [ $(got) = $G ]"
+# When the version above it disappears, the switch moves up.
+rows views; ROW=$(at '(Tell me about new versions)')
 rows "tap $ROW; wait 300"; home "wait 4000; views"; ok "on again there" "! grep -q ^news= $P && [ $(got) = $((G + 1)) ]"
 # ---- what it costs: the home screen after it has asked, and one that does not ask ----
 says 302 $TAG/v1.10.3; again; home "wait 9000; mem"; A=$(grep -v ' [VDIWE] ' $T/log | tail -3 | tr '\n' ' '); TINYDROID_NEWS= home "wait 9000; mem"; echo "asked: $A"; echo "not asked: $(grep -v ' [VDIWE] ' $T/log | tail -3 | tr '\n' ' ')"

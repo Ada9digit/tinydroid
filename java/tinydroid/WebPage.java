@@ -122,7 +122,7 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
     /** The page is there. All of this goes out at once, nobody waits for the answers. */
     private void setup() {
         ready = true;
-        boolean all = overrides(c, WebViewClient.class, "shouldInterceptRequest");
+        boolean all = overrides(c, WebViewClient.class, "shouldInterceptRequest"), keys = shows(c);
         if (WebEngine.fresh) { WebEngine.fresh = false; WebCookies.get().give(n); }
         say("Page.enable", null, null);
         if (WebEngine.LOUD) for (String s : new String[] { "Network", "Log" }) say(s + ".enable", null, null);
@@ -141,7 +141,7 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
         bridge.tell();
         if (glue != null) glue.tell(true);
         say("Page.setInterceptFileChooserDialog", o("enabled", true), null);
-        intercept(all);
+        intercept(all, keys);
         cast();
         // what is fetched for the page itself is known by its number: nothing goes out before that is there
         say("Page.getFrameTree", null, x -> {
@@ -152,12 +152,12 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
             for (Runnable r : l) r.run();
         });
     }
-    private boolean every;
-    /** Documents always wait for an answer, everything else only if the app wants to see it. */
-    private void intercept(boolean all) {
-        every = all;
+    private boolean every, certs;
+    /** Documents always wait for an answer, everything else only if the app wants to see it, or has a certificate for servers that ask for one. */
+    private void intercept(boolean all, boolean keys) {
+        every = all; certs = keys;
         JSONArray a = l(o("urlPattern", "*", "resourceType", "Document", "requestStage", "Request"), o("urlPattern", "*", "resourceType", "Document", "requestStage", "Response"), o("urlPattern", "file://*", "requestStage", "Request"));
-        if (all) a.put(o("urlPattern", "*", "requestStage", "Request"));
+        if (all || keys) a.put(o("urlPattern", all ? "*" : "https://*", "requestStage", "Request"));
         say("Fetch.enable", o("patterns", a), null);
     }
     /** Has the app written this method itself? */
@@ -166,6 +166,9 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
         for (Class<?> k = x.getClass(); k != null && k != base; k = k.getSuperclass()) for (java.lang.reflect.Method m : k.getDeclaredMethods()) if (m.getName().equals(name)) return true;
         return false;
     }
+    private static boolean shows(WebViewClient c) { return overrides(c, WebViewClient.class, "onReceivedClientCertRequest"); }
+    /** A server wants to see a certificate. Is there somebody to ask? */
+    boolean shows(ClientCertRequest r) { if (dead || !shows(c)) return false; c.onReceivedClientCertRequest(v, r); return true; }
     private int cw, ch; private float ds = 1;
     /** So high can a piece be (points); is there one; where the page has been told to begin with it, and where the picture that is there begins (both as the page counts) */
     private static final int PIECE = 4096;
@@ -433,7 +436,7 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
         JSONObject q = a.getJSONObject("request");
         String u = q.getString("url"), m = q.optString("method", "GET");
         boolean doc = a.optString("resourceType").equals("Document"), main = doc && a.optString("frameId").equals(frame);
-        if (a.has("responseStatusCode") || a.has("responseErrorReason")) { answered(a, id, u, m, doc, main); return; }
+        if (a.has("responseStatusCode") || a.has("responseErrorReason")) { answered(a, id, u, m, doc, main, () -> on(id)); return; }
         Load w = main && ours ? mine : null;
         boolean red = a.has("redirectedRequestId");
         if (doc && !red && w != null && w.data != null && (u.equals(w.base) || same(u, w.base))) { mine = null; serve(id, 200, "OK", w.type, null, w.data.getBytes()); return; }
@@ -441,29 +444,57 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
         Load g = main && !red && !m.equals("POST") ? given.get(u) : null;
         if (g != null && (ours || q.optBoolean("isSameSite"))) { serve(id, 200, "OK", g.type, null, g.data.getBytes()); return; }
         if (u.startsWith("file:")) { file(id, u); return; }
-        if (every && !(main && w == null && !ours)) { through(id, u, m, main, red, q, w); return; }
+        if (every && !(main && w == null && !ours)) { through(a, u, m, main, red, w); return; }
         if (main && !m.equals("POST") && (!ours || red)) {
-            ask(u, true, red, true, heads(q), m, r -> { if (r) { ours = false; fail(id, "Aborted"); } else if (every) try { through(id, u, m, true, red, q, null); } catch (JSONException e) { on(id); } else on(id); });
+            ask(u, true, red, true, heads(q), m, r -> { if (r) { ours = false; fail(id, "Aborted"); } else if (every) try { through(a, u, m, true, red, null); } catch (JSONException e) { on(id); } else send(a, null); });
             return;
         }
-        send(id, q, w);
+        send(a, w);
     }
     private static boolean same(String a, String b) { return b != null && (a.equals(b + "/") || Uri.parse(a).normalizeScheme().equals(Uri.parse(b).normalizeScheme())); }
     /** Let it go, with what the app has given along. */
-    private void send(String id, JSONObject q, Load w) {
-        if (w == null || w.post == null && w.head == null) { mine = null; on(id); return; }
-        mine = null;
+    private void send(JSONObject a, Load w) {
+        // a picture of the page before may still come when the app has already asked for the next one
+        if (w != null) mine = null;
+        String id = a.optString("requestId");
+        JSONObject q = a.optJSONObject("request");
+        boolean more = w != null && (w.post != null || w.head != null);
         Map<String, String> h = heads(q);
-        if (w.head != null) for (Map.Entry<String, String> e : w.head.entrySet()) { h.keySet().removeIf(k -> k.equalsIgnoreCase(e.getKey())); h.put(e.getKey(), e.getValue()); }
-        if (w.post != null) h.put("Content-Type", "application/x-www-form-urlencoded");
-        JSONArray l = new JSONArray();
-        for (Map.Entry<String, String> e : h.entrySet()) l.put(o("name", e.getKey(), "value", e.getValue()));
-        say("Fetch.continueRequest", o("requestId", id, "headers", l, "method", w.post == null ? null : "POST", "postData", w.post == null ? null : Base64.encodeToString(w.post, Base64.NO_WRAP)), null);
+        if (more && w.head != null) for (Map.Entry<String, String> e : w.head.entrySet()) { h.keySet().removeIf(k -> k.equalsIgnoreCase(e.getKey())); h.put(e.getKey(), e.getValue()); }
+        if (more && w.post != null) h.put("Content-Type", "application/x-www-form-urlencoded");
+        byte[] post = more && w.post != null ? w.post : null;
+        Runnable go = () -> {
+            if (!more) { on(id); return; }
+            JSONArray l = new JSONArray();
+            for (Map.Entry<String, String> e : h.entrySet()) l.put(o("name", e.getKey(), "value", e.getValue()));
+            say("Fetch.continueRequest", o("requestId", id, "headers", l, "method", post == null ? null : "POST", "postData", post == null ? null : Base64.encodeToString(post, Base64.NO_WRAP)), null);
+        };
+        String u = q.optString("url");
+        if (!certs || !u.startsWith("https:")) { go.run(); return; }
+        WebCerts.at(this, u, go, k -> {
+            byte[] d = post != null ? post : posted(q);
+            if (d == null && q.optBoolean("hasPostData")) { Log.w("tinydroid", "web: a file for a server that wants a certificate: " + u.split("[?#]")[0]); go.run(); return; }
+            String m = post != null ? "POST" : q.optString("method", "GET");
+            k.fetch(u, m, h, d, r -> {
+                if (r == null) { fail(id, "ConnectionFailed"); return; }
+                boolean doc = a.optString("resourceType").equals("Document");
+                try { answered(o("responseStatusCode", r.code, "responseStatusText", r.phrase, "responseHeaders", r.heads), id, u, m, doc, doc && a.optString("frameId").equals(frame), () -> give(id, r.code, r.phrase, r.heads, r.body)); } catch (JSONException e) { fail(id, "Failed"); }
+            });
+        });
+    }
+    /** What a page sends along; null if there is nothing, or if a part of it is a file, of which the engine tells only that it is there */
+    private static byte[] posted(JSONObject q) {
+        JSONArray l = q.optJSONArray("postDataEntries");
+        if (l == null) return null;
+        ByteArrayOutputStream r = new ByteArrayOutputStream();
+        for (int i = 0; i < l.length(); i++) { String b = l.optJSONObject(i).optString("bytes", null); if (b == null) return null; byte[] d = Base64.decode(b, 0); r.write(d, 0, d.length); }
+        return r.toByteArray();
     }
     /** The app sees everything that is fetched and may answer itself: on a thread of its own, as on a phone. */
-    private void through(String id, String u, String m, boolean main, boolean red, JSONObject q, Load w) throws JSONException {
+    private void through(JSONObject a, String u, String m, boolean main, boolean red, Load w) throws JSONException {
+        String id = a.getString("requestId");
         WebViewClient k = c;
-        Map<String, String> h = heads(q);
+        Map<String, String> h = heads(a.getJSONObject("request"));
         bridge.run(() -> {
             WebResourceResponse r = null;
             try { r = k == null ? null : k.shouldInterceptRequest(v, new Ask(u, main, red, false, m, h)); } catch (RuntimeException e) { Log.w("tinydroid", "shouldInterceptRequest", e); }
@@ -471,16 +502,17 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
             byte[] b = null;
             if (x != null) try { b = x.getData() == null ? new byte[0] : bytes(x.getData()); } catch (IOException e) { b = new byte[0]; }
             byte[] y = b;
-            WebEngine.main.post(() -> { if (x == null) send(id, q, w); else serve(id, x.getStatusCode() == 0 ? 200 : x.getStatusCode(), x.getReasonPhrase(), x.getMimeType() == null ? null : x.getMimeType() + (x.getEncoding() == null || x.getMimeType().contains("charset") ? "" : ";charset=" + x.getEncoding()), x.getResponseHeaders(), y); });
+            WebEngine.main.post(() -> { if (x == null) send(a, w); else serve(id, x.getStatusCode() == 0 ? 200 : x.getStatusCode(), x.getReasonPhrase(), x.getMimeType() == null ? null : x.getMimeType() + (x.getEncoding() == null || x.getMimeType().contains("charset") ? "" : ";charset=" + x.getEncoding()), x.getResponseHeaders(), y); });
         });
     }
-    private static byte[] bytes(InputStream i) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; try { for (int n; (n = i.read(b)) > 0; ) o.write(b, 0, n); } finally { i.close(); } return o.toByteArray(); }
+    static byte[] bytes(InputStream i) throws IOException { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; try { for (int n; (n = i.read(b)) > 0; ) o.write(b, 0, n); } finally { i.close(); } return o.toByteArray(); }
     private void serve(String id, int code, String phrase, String type, Map<String, String> h, byte[] d) {
         JSONArray l = new JSONArray();
         if (type != null) l.put(o("name", "Content-Type", "value", type));
         if (h != null) for (Map.Entry<String, String> e : h.entrySet()) if (e.getKey() != null && !(type != null && e.getKey().equalsIgnoreCase("Content-Type"))) l.put(o("name", e.getKey(), "value", String.valueOf(e.getValue())));
-        say("Fetch.fulfillRequest", o("requestId", id, "responseCode", code, "responsePhrase", phrase == null || phrase.isEmpty() ? null : phrase, "responseHeaders", l, "body", Base64.encodeToString(d, Base64.NO_WRAP)), null);
+        give(id, code, phrase, l, d);
     }
+    private void give(String id, int code, String phrase, JSONArray l, byte[] d) { say("Fetch.fulfillRequest", o("requestId", id, "responseCode", code, "responsePhrase", phrase == null || phrase.isEmpty() ? null : phrase, "responseHeaders", l, "body", Base64.encodeToString(d, Base64.NO_WRAP)), null); }
     /** Files of the app and of the device: the engine has others. */
     private void file(String id, String u) {
         String f = Uri.parse(u).getPath();
@@ -496,10 +528,11 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
             serve(id, 200, "OK", t == null ? "application/octet-stream" : t.startsWith("text/") ? t + ";charset=utf-8" : t, null, bytes(i));
         } catch (IOException | RuntimeException e) { Log.w("tinydroid", "web: " + u + ": " + e); fail(id, "Failed"); }
     }
-    private void answered(JSONObject a, String id, String u, String m, boolean doc, boolean main) throws JSONException {
+    /** An answer begins to come, to the engine or to us. `go`: the page gets it */
+    private void answered(JSONObject a, String id, String u, String m, boolean doc, boolean main, Runnable go) throws JSONException {
         int k = a.optInt("responseStatusCode");
         JSONArray h = a.optJSONArray("responseHeaders");
-        if (k == 0 || !doc) { on(id); return; }
+        if (k == 0 || !doc) { go.run(); return; }
         String to = k >= 300 && k < 400 ? head(h, "location") : null;
         // sent on to an app: that is how a sign-in ends that began in one
         if (to != null && foreign(to)) { ours = false; fail(id, "Aborted"); ask(to, main, true, true, null, "GET", null); return; }
@@ -518,7 +551,7 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
             String phrase = a.optString("responseStatusText");
             c.onReceivedHttpError(v, new Ask(u, main, false, false, m, null), new WebResourceResponse(t.isEmpty() ? "text/html" : t, "utf-8", k, phrase.isEmpty() ? "Error" : phrase, r, new ByteArrayInputStream(new byte[0])));
         }
-        on(id);
+        go.run();
     }
     /** The page wants another window. Without one it goes on in this one. */
     private void opened(String u, boolean hand) {
@@ -934,7 +967,7 @@ public abstract class WebPage implements WebViewProvider, WebViewProvider.ViewDe
     public int getProgress() { return want != null ? 0 : progress; }
     public float getScale() { return density(); }
     public WebView.HitTestResult getHitTestResult() { return new WebView.HitTestResult(); }
-    public void setWebViewClient(WebViewClient x) { c = x; boolean a = overrides(x, WebViewClient.class, "shouldInterceptRequest"); if (ready && a != every) intercept(a); }
+    public void setWebViewClient(WebViewClient x) { c = x; boolean a = overrides(x, WebViewClient.class, "shouldInterceptRequest"), k = shows(x); if (ready && (a != every || k != certs)) intercept(a, k); }
     public WebViewClient getWebViewClient() { return c; }
     public void setWebChromeClient(WebChromeClient x) { cc = x; }
     public WebChromeClient getWebChromeClient() { return cc; }

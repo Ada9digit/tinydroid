@@ -6,9 +6,12 @@ B=${TINYDROID_BROWSER:-$(command -v google-chrome-stable google-chrome chromium 
 [ -n "$B" ] || { echo "no browser here, so no web pages"; echo "0 ok, 0 failed"; exit 0; }
 [ -f target/web.apk ] && [ -z "$(find tests/web tests/apk.sh -newer target/web.apk -type f)" ] || bash tests/apk.sh tests/web target/web.apk > /dev/null || exit 1
 D=$(mktemp -d); mkdir $D/home; R=; [ "$(id -u)" = 0 ] && { chmod 755 $D; chown nobody $D/home; R="runuser -u nobody --"; }
-python3 tests/web.py > $D/port & S=$!
+mkdir $D/keys; python3 -B tests/web.py $D/keys > $D/port & S=$!
 while [ ! -s $D/port ]; do sleep 0.05; done
-run() { $R env HOME=$D/home TINYDROID_BROWSER="$B" timeout ${T:-100} "$PWD/target/${P:-debug}/tinydroid" "$PWD/target/web.apk" --sys ${SYS:-image} --data $D/home/root --net --prop debug.port=$(cat $D/port) --log 4 "$@" --script "${SCRIPT:-suite 90000; mem}" >> $D/log 2>&1; }
+read PLAIN TLS < $D/port
+# its server with TLS has a certificate that only this image trusts
+I=$(realpath ${SYS:-image}); cp -al $I $D/i 2> /dev/null || { rm -rf $D/i; cp -a $I $D/i; }; cp $D/keys/cert.pem $D/i/system/etc/security/cacerts/$(openssl x509 -in $D/keys/cert.pem -noout -subject_hash_old).0
+run() { $R env HOME=$D/home TINYDROID_BROWSER="$B" timeout ${T:-100} "$PWD/target/${P:-debug}/tinydroid" "$PWD/target/web.apk" --sys $D/i --data $D/home/root --net --prop debug.port=$PLAIN --prop debug.tls="$TLS" --log 4 "$@" --script "${SCRIPT:-suite 90000; mem}" >> $D/log 2>&1; }
 run "$@"
 # a browser that has lost its way: no picture comes after the first start, and the page has to ask once more
 [ $# -gt 0 ] || run --prop debug.web.deaf=1 --prop debug.only=quiet,base,picture
