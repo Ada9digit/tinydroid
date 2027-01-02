@@ -69,28 +69,25 @@ wait 1
 drag 512 620 512 240
 wait 1
 wait 4
-shot 00-bottom
 drag 512 300 512 560
 wait 3
-shot 01-up
 drag 512 300 512 560
 wait 3
-shot 02-up
 drag 512 300 512 560
 wait 3
-shot 03-up
 drag 512 300 512 560
 wait 3
-shot 04-up
 drag 512 300 512 560
 wait 3
-shot 05-up
-drag 512 300 512 560
-wait 3
-shot 06-up
-drag 512 300 512 560
-wait 3
-shot 07-up
-drag 512 300 512 560
-wait 3
-shot 08-up
+shot 01-before
+click 588 471
+wait 5
+stored after-Automatic
+shot 02-after
+click 429 690
+wait 8
+shot 03-home
+stop
+start
+wait 35
+shot 04-home-after-restart
