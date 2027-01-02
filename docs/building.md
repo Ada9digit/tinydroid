@@ -16,7 +16,7 @@ Tinydroid is developed on Linux, x86-64 (Ubuntu 24.04 and Debian 13). The Window
 
 Then open http://localhost:8080. [usage.md](usage.md) says how to go on from there, [testing.md](testing.md) how to run the tests.
 
-A stable Rust from the last months is fine; 1.97 and 1.99 are known to work. A computer with 8 GB of RAM and 5 GB of free disk is enough.
+A stable Rust from the last few months is fine; 1.97 and 1.99 are known to work. A computer with 8 GB of RAM and 5 GB of free disk is enough.
 
 `setup.sh` fetches 570 MB from Google, needs 1.4 GB while it works and leaves 0.4 GB. It asks you to accept the licence of the Android SDK first; with `-y` you say that you have. What it leaves:
 
