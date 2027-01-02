@@ -75,6 +75,12 @@ The messages go to [PostHog](https://posthog.com), a service for statistics, on 
 
 The code for this is in [Stats.java](../java/tinydroid/Stats.java), [tally.rs](../host/src/tally.rs) and [fall.rs](../core/src/fall.rs).
 
+## New versions
+
+Once a day the home screen of a package asks GitHub for the address of the newest release, `https://github.com/zhinea/tinydroid/releases/latest`. The number of the version is in that address, and if it is newer than yours, the home screen says so. Nothing is downloaded, and nothing about you, your computer or your version is sent. Like every server that you connect to, GitHub sees the IP address of your computer.
+
+To turn this off, open Settings on the home screen and turn off "Tell me about new versions". It is also off in a run with `--no-stats` or `--offline`, and in a Tinydroid that you build yourself. The code for this is in [News.java](../java/tinydroid/News.java).
+
 ## Apps
 
 Apps that you install use the network as they would on a phone. What they send is up to them.

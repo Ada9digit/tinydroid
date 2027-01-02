@@ -72,6 +72,17 @@ public final class Prefs {
     static String sent() { return get("stats-sent", ""); }
     static void sent(String day) { put("stats-sent", day); }
 
+    // ---- whether there is a newer Tinydroid (News) ----
+    static boolean news() { return !get("news", "").equals("0"); }
+    static void news(boolean on) { put("news", on ? null : "0"); }
+    /** The newest version that was heard of, and the one that somebody has put away */
+    static String newest() { return get("news-version", ""); }
+    static String away() { return get("news-away", ""); }
+    static void away(String v) { put("news-away", v); }
+    /** The hour from which on it may be asked again */
+    static long asks() { try { return Long.parseLong(get("news-next", "0")); } catch (NumberFormatException e) { return 0; } }
+    static void heard(String v, long next) { if (v != null) put("news-version", v); put("news-next", "" + next); }
+
     // ---- for each app: how the device is held, whether its window has the whole monitor ----
     private static String own(String k) { return k + "." + Pm.get().app.packageName; }
     /** May this app go on in the background? (PowerManager.isIgnoringBatteryOptimizations) */

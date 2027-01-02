@@ -92,7 +92,7 @@ impl Host for H {
     fn gl(&mut self) -> Result<Box<dyn tinydroid_core::gl::host::Driver>, String> { card::begin(tinydroid_core::gl::host::insists())?; let d = os::gl::open(tinydroid_core::gl::host::desktop())?; cold::thaw(); Ok(d) }
     fn listening(&self) -> bool { self.sound.borrow().on }
     fn font(&mut self, script: &str) -> Option<(&'static [u8], usize)> { self.fonts.find(script) }
-    #[cfg(windows)]
+    #[cfg(any(windows, target_vendor = "apple"))]
     fn usac(&mut self, config: &[u8], rate: u32, ch: u32) -> Result<Box<dyn tinydroid_core::fw::media::Foreign>, String> { os::usac::Usac::new(config, rate, ch).map(|d| Box::new(d) as _) }
     fn audio(&mut self, pcm: &[i16]) { self.sound.borrow_mut().pcm.extend_from_slice(pcm) }
     /// While a computer sleeps, the clock of Windows goes on and that of Linux stands still. Apps know the latter:
@@ -194,6 +194,30 @@ fn become_(open: &str, script: &str, age: f64, keep: Option<String>, m: &mut Mac
 }
 /// Nobody looks any more: everything is written, and this process ends.
 fn done(m: &mut Machine) -> Result<(), String> { tinydroid_core::hands::halt(); leave(m); Ok(()) }
+/// A screenshot was asked for: save it in the Pictures folder of whoever is at this computer, named by the
+/// moment and never over an older one, and say in the device where it went. The first picture of the screen
+/// can still be on its way, so whoever asked keeps asking until `until`.
+fn shot(m: &mut Machine, until: &mut Option<std::time::Instant>) {
+    let Some(deadline) = *until else { return };
+    match m.shot() {
+        Some(png) => {
+            *until = None;
+            let home = std::env::var(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).unwrap_or_default();
+            let dir = std::path::Path::new(&home).join("Pictures");
+            let _ = std::fs::create_dir_all(&dir);
+            let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+            let mut path = dir.join(format!("Tinydroid-{secs}.png"));
+            let mut n = 2;
+            while path.exists() { path = dir.join(format!("Tinydroid-{secs}-{n}.png")); n += 1; }
+            let said = match std::fs::write(&path, &png) { Ok(()) => tr!("Screenshot saved: {0}", path.display()), Err(_) => tr!("The screenshot could not be saved in {0}.", dir.display()) };
+            tinydroid_core::fw::sysui::toast(&mut m.vm, &said, 5000);
+        }
+        None if std::time::Instant::now() > deadline => { *until = None; tinydroid_core::fw::sysui::toast(&mut m.vm, tr!("There is no picture of the screen yet. Try again in a moment."), 5000); }
+        None => {}
+    }
+}
+/// Ask for a screenshot, with a few seconds for its picture to arrive.
+fn ask_shot() -> Option<std::time::Instant> { Some(std::time::Instant::now() + std::time::Duration::from_secs(3)) }
 /// What the next process shows as soon as it has a picture, and for how many ms
 const SAY: &str = "TINYDROID_SAY";
 /// The last thing before another process goes on, or none.
@@ -217,7 +241,7 @@ const HELP: &str = "  --serve PORT     show the screen at http://localhost:PORT
                    An archive (.xapk .apks .apkm .apk+ .zip) is installed for good, a folder with base.apk and its parts is used where it is
   --net            let apps use the network of this computer
   --proxy URL      reach it through an HTTP proxy
-  --no-stats       send no statistics in this run (docs/privacy.md); --no-telemetry is the same
+  --no-stats       send no statistics in this run and don't ask for a new version (docs/privacy.md); --no-telemetry is the same
   --share DIR      a folder of this computer that apps see as /sdcard/Computer
   --sim CC         a SIM card from this country, e.g. id or my, to try apps with (default: no card)
   --adb [PORT]     let adb of this computer connect to port 5555 or another one; --no-adb: do not
@@ -521,6 +545,7 @@ fn run(mut o: Opt, raw: Vec<String>) -> Result<(), String> {
     if let Some(g) = &o.open { guest = g.clone(); }
     // (only the home screen gets to know the key, and sees what waits to be sent)
     if let (Some(s), true) = (tally::begin(&o.data), guest.is_empty()) { o.cfg.props.push(("tinydroid.stats".into(), s)); vault::HOME.store(true, std::sync::atomic::Ordering::Relaxed); }
+    if let (Some(s), true) = (tally::news(), guest.is_empty()) { o.cfg.props.push(("tinydroid.news".into(), s)); }
     card::of(&o.data, apk(&guest));
     if !raw.is_empty() {
         // plain runtime: --raw LMain; file.dex
@@ -600,6 +625,7 @@ fn run(mut o: Opt, raw: Vec<String>) -> Result<(), String> {
         // interactive: the screen is a page on this computer, or a window
         let mut close: Option<std::time::Instant> = None;
         let mut next = std::time::Instant::now();
+        let mut shot_until: Option<std::time::Instant> = None;
         let mut talk = if o.console { console::Talk::new(&mut m, 0) } else { None };
         loop {
             let d = m.step(8_000_000);
@@ -607,12 +633,13 @@ fn run(mut o: Opt, raw: Vec<String>) -> Result<(), String> {
             one::look(&mut m);
             for e in m.events() {
                 if close.is_some() && matches!(e, Event::Home) { return done(&mut m); }
-                let to = match e { Event::Home => String::new(), Event::Open(x) => x, Event::Keyboard(b) => { w.borrow_mut().tell(&format!("keyboard {}", b as i32)); continue; } Event::Crash(s) => { eprintln!("crash: {s}"); fell(&mut m, Some((&guest, &s))); continue; } Event::Drawn(_) => { fell(&mut m, None); continue; } Event::Other(s) if ["fps ", "typing ", "full ", "caret ", "window "].iter().any(|k| s.starts_with(k)) || s.starts_with("url http") || s.starts_with("language ") => { w.borrow_mut().tell(&s); continue; } Event::Other(s) if s.starts_with("reveal ") => { if let Some(p) = outside(&o.data, &o.share, &s[7..]) { println!("{p}"); if o.screen { w.borrow_mut().tell(&format!("reveal {p}")); } } continue; } Event::Other(s) if s == "pick" => { if w.borrow_mut().pick() { continue; } let t = tr!("Put the .apk file into {0}/data/app", o.data); tinydroid_core::fw::sysui::toast(&mut m.vm, &t, 5000); continue; } _ => continue };
+                let to = match e { Event::Home => String::new(), Event::Open(x) => x, Event::Keyboard(b) => { w.borrow_mut().tell(&format!("keyboard {}", b as i32)); continue; } Event::Crash(s) => { eprintln!("crash: {s}"); fell(&mut m, Some((&guest, &s))); continue; } Event::Drawn(_) => { fell(&mut m, None); continue; } Event::Other(s) if ["fps ", "typing ", "full ", "caret ", "window "].iter().any(|k| s.starts_with(k)) || s.starts_with("url http") || s.starts_with("language ") => { w.borrow_mut().tell(&s); continue; } Event::Other(s) if s.starts_with("reveal ") => { if let Some(p) = outside(&o.data, &o.share, &s[7..]) { println!("{p}"); if o.screen { w.borrow_mut().tell(&format!("reveal {p}")); } } continue; } Event::Other(s) if s == "shot" => { shot_until = ask_shot(); continue; } Event::Other(s) if s == "pick" => { if w.borrow_mut().pick() { continue; } let t = tr!("Put the .apk file into {0}/data/app", o.data); tinydroid_core::fw::sysui::toast(&mut m.vm, &t, 5000); continue; } _ => continue };
                 become_(&to, "", t0.elapsed().as_secs_f64(), w.borrow_mut().keep(), &mut m, &mut adb, &mut talk);
             }
             if m.vm.exit_code.is_some() && close.is_some() { return done(&mut m); }
             if m.vm.exit_code.is_some() { become_("", "", t0.elapsed().as_secs_f64(), w.borrow_mut().keep(), &mut m, &mut adb, &mut talk); }
             w.borrow_mut().pump(&mut m);
+            shot(&mut m, &mut shot_until);
             let to = w.borrow_mut().opened();
             // the window is closed: an app in front gets the time to save, as if somebody had pressed Home
             if w.borrow().gone() { return done(&mut m); }
@@ -1019,6 +1046,7 @@ fn window(o: Opt, mut m: Machine, guest: String, t0: std::time::Instant, sound: 
     // it has more pixels than usual, and for so many seconds, less those when it did, the card has not kept up
     let (mut behind, mut heavy) = (0u32, false);
     let mut close: Option<std::time::Instant> = None;
+    let mut shot_until: Option<std::time::Instant> = None;
     // what became of the app before this one
     let mut died = o.died.as_ref().map(|c| tr!("The app stopped while opening (code {0}).", c)).or_else(|| Some(match (o.rose?.0 == os::STUCK, o.open.is_some()) {
         (true, true) => tr!("The app got stuck and was opened again."), (true, false) => tr!("The app got stuck."),
@@ -1060,6 +1088,7 @@ fn window(o: Opt, mut m: Machine, guest: String, t0: std::time::Instant, sound: 
                 Event::Crash(s) => { eprintln!("crash: {s}"); fell(&mut m, Some((&guest, &s))); }
                 Event::Other(s) if s.starts_with("mute ") => os::MUTE.store(s.ends_with('1') as u32, std::sync::atomic::Ordering::Relaxed),
                 Event::Other(s) if s == "pick" => w::pick(None),
+                Event::Other(s) if s == "shot" => shot_until = ask_shot(),
                 Event::Other(s) if s == "window full" => w::toggle(),
                 Event::Other(s) if s.starts_with("fps ") => w::fps(s[4..].parse().unwrap_or(0)),
                 Event::Other(s) if s.starts_with("full ") => w::full(s.ends_with('1')),
@@ -1077,6 +1106,7 @@ fn window(o: Opt, mut m: Machine, guest: String, t0: std::time::Instant, sound: 
                 Ask::Say(t) => { tinydroid_core::fw::sysui::toast(&mut m.vm, &t, 5000); }
                 Ask::Quick => { let (i, z) = w::inch(); m.quick(i, z) }
                 Ask::Turn => m.turn(""),
+                Ask::Shot => shot_until = ask_shot(),
                 Ask::Meter => m.tell("Ltinydroid/Prefs;", "meter(Ljava/lang/String;)V", ""),
                 Ask::Full(on) => {
                     let (x, y) = m.size();
@@ -1094,6 +1124,7 @@ fn window(o: Opt, mut m: Machine, guest: String, t0: std::time::Instant, sound: 
         if close.is_some_and(|c| { let t = c.elapsed().as_millis(); t > 2500 || t > 250 && d > 80_000_000 }) { end(&mut m); }
         if m.vm.exit_code.is_some() { if close.is_some() { end(&mut m); } go("", &mut m, &mut adb); }
         w::pump(&mut m);
+        shot(&mut m, &mut shot_until);
         { let (i, z) = w::inch(); m.spread(i, z); }
         { let mut s = sound.borrow_mut(); if !s.pcm.is_empty() { os::sound::play(&s.pcm); s.pcm.clear(); } }
         let now = std::time::Instant::now();
