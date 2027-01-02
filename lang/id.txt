@@ -64,6 +64,9 @@ Buka APK
 Settings
 Setelan
 
+Quick settings
+Setelan cepat
+
 # (the app that shows files)
 Files
 Berkas
@@ -111,6 +114,33 @@ Mati
 
 Applies from the next app you open.
 Berlaku mulai aplikasi berikutnya yang dibuka.
+
+Window
+Jendela
+
+Full screen
+Layar penuh
+
+The picture fills the whole monitor.
+Gambar memenuhi seluruh monitor.
+
+Key: {0}
+Tombol: {0}
+
+Rotate screen
+Putar layar
+
+Turns the device on its side and back, if the app allows it.
+Memutar perangkat ke samping dan kembali, kalau aplikasinya mengizinkan.
+
+Network
+Jaringan
+
+Apps may use the network
+Aplikasi boleh memakai jaringan
+
+Turn this off and no app reaches the internet. Applies from the next app you open.
+Matikan supaya tidak ada aplikasi yang terhubung ke internet. Berlaku mulai aplikasi berikutnya yang dibuka.
 
 Frames per second (FPS)
 Gambar per detik (FPS)
@@ -176,6 +206,15 @@ Untuk semua aplikasi. Drivernya sendiri bisa memakai ratusan MB RAM.
 Uses the least RAM. Choose this if a game looks wrong.
 Paling hemat RAM. Pilih ini kalau gambar sebuah game rusak.
 
+Driver of the graphics card
+Driver kartu grafis
+
+Usually needs less RAM.
+Biasanya butuh RAM lebih sedikit.
+
+Choose this if a game looks wrong or doesn't start.
+Pilih ini kalau gambar sebuah game rusak atau gamenya tidak mau terbuka.
+
 Straight to the window
 Langsung ke jendela
 
@@ -209,6 +248,12 @@ Bahasa dan waktu
 Language, region, time zone and clock. Until you choose something, they are the same as on this computer.
 Bahasa, wilayah, zona waktu, dan format jam. Selama tidak dipilih, semuanya seperti komputer ini.
 
+Dark mode
+Mode gelap
+
+Apps that follow the system become dark at once. Others have a choice of their own in their settings.
+Aplikasi yang mengikuti sistem langsung menjadi gelap. Aplikasi lain punya pilihannya sendiri di pengaturannya.
+
 Status bar
 Bilah status
 
@@ -217,6 +262,75 @@ Tampilkan FPS
 
 How many frames were really shown in the last second.
 Berapa gambar yang benar-benar tampil dalam satu detik terakhir.
+
+Screen
+Layar
+
+Phone
+Ponsel
+
+Tall phone
+Ponsel tinggi
+
+Tablet
+Tablet
+
+The shape of most phones. Right for nearly all apps and games.
+Bentuk kebanyakan ponsel. Cocok untuk hampir semua aplikasi dan game.
+
+More room from top to bottom, as on newer phones.
+Lebih panjang ke bawah, seperti ponsel baru.
+
+Much wider. Many apps show more at once.
+Jauh lebih lebar. Banyak aplikasi menampilkan lebih banyak sekaligus.
+
+Custom
+Atur sendiri
+
+Your own width, height and DPI.
+Lebar, tinggi, dan DPI pilihanmu sendiri.
+
+Tinydroid takes the largest size that fits on your monitor. Now it is {0} x {1} with {2} DPI. Applies from the next app you open.
+Tinydroid memakai ukuran terbesar yang muat di monitormu. Sekarang {0} x {1} dengan {2} DPI. Berlaku mulai aplikasi berikutnya yang kamu buka.
+
+Text and buttons
+Teks dan tombol
+
+This is how big text will be.
+Sebesar inilah teksnya nanti.
+
+Small
+Kecil
+
+Normal
+Normal
+
+Large
+Besar
+
+Very large
+Sangat besar
+
+More fits on the screen.
+Lebih banyak yang muat di layar.
+
+As on a phone.
+Seperti di ponsel.
+
+Easier to read.
+Lebih mudah dibaca.
+
+Easiest to read. Some apps may cut off long texts.
+Paling mudah dibaca. Beberapa aplikasi mungkin memotong teks panjang.
+
+Width
+Lebar
+
+Height
+Tinggi
+
+This size can't be used. Width and height can be 240 to 4096, about 4 million pixels in all, and DPI at most half of the shorter side.
+Ukuran ini tidak bisa dipakai. Lebar dan tinggi boleh 240 sampai 4096, totalnya sekitar 4 juta piksel, dan DPI paling besar setengah sisi yang lebih pendek.
 
 Statistics
 Statistik
@@ -839,8 +953,11 @@ Halaman web tidak bisa ditampilkan di sini
 This computer has no Chrome or Chromium
 Komputer ini tidak punya Chrome atau Chromium
 
-Full screen. F11 brings the window back, Esc is still the back button. The other buttons appear when the mouse touches the bottom edge.
-Layar penuh. F11 mengembalikan jendela, Esc tetap tombol kembali. Tombol lain muncul kalau tetikus menyentuh tepi bawah.
+Full screen. {0} brings the window back, Esc is still the back button.
+Layar penuh. {0} mengembalikan jendela, Esc tetap tombol kembali.
+
+The other buttons appear when the mouse touches the bottom edge.
+Tombol lain muncul kalau tetikus menyentuh tepi bawah.
 
 The next time you open this game, its picture will be sharper.
 Mulai kali berikutnya game ini dibuka, gambarnya lebih tajam.
@@ -859,6 +976,9 @@ Kartu grafis tidak dipakai kali ini, karena terakhir kali Tinydroid berhenti di 
 # (an app, and why)
 {0} has stopped: {1}.
 {0} telah berhenti: {1}.
+
+{0} can't run here: it is protected by Google Play, and that protection does not work in Tinydroid.
+{0} tidak bisa berjalan di sini: aplikasi ini dilindungi Google Play, dan perlindungan itu tidak berfungsi di Tinydroid.
 
 # (such a why)
 it closed itself (code {0})
@@ -897,39 +1017,25 @@ Kembali
 Home
 Beranda
 
-Network on
-Jaringan nyala
-
-Network off
-Jaringan mati
-
-Dynamic FPS
-FPS dinamis
-
-# (a button that leaves the full screen)
-Window
-Jendela
-
-Full screen
-Layar penuh
+# The menu of the window on a Mac
 
 Exit full screen
 Kembali ke jendela
 
-Dynamic (follows the monitor, as needed)
-Dinamis (mengikuti monitor, seperlunya)
+File
+Berkas
 
-Game mode: automatic
-Mode game otomatis
+Paste
+Tempel
 
-Game mode: on
-Mode game nyala
+Hide Tinydroid
+Sembunyikan Tinydroid
 
-Game mode: off
-Mode game mati
+Quit Tinydroid
+Keluar dari Tinydroid
 
-Rotate screen
-Putar layar
+Choose an APK to install. Other files go to Downloads.
+Pilih APK yang mau dipasang. Berkas lain masuk ke Unduhan.
 
 # (in the title of the window)
 game mode
@@ -973,14 +1079,11 @@ Berkas tidak bisa disalin ke {0}
 Keyboard
 Papan ketik
 
-Rotate
-Putar
-
-Frames per second
-Gambar per detik
-
 Connecting
 Menghubungkan
+
+Another page shows the screen now. Click here to have it back.
+Layar sekarang ada di halaman lain. Klik di sini untuk mengambilnya kembali.
 
 Disconnected, trying again
 Terputus, mencoba lagi
@@ -1010,6 +1113,9 @@ Tinydroid sudah berjalan di komputer ini, tanpa jendela, pada pengguna lain atau
 
 Tinydroid can't make sure that it is the only one on this computer: {0}
 Tinydroid tidak bisa memastikan bahwa ia satu-satunya di komputer ini: {0}
+
+Tinydroid doesn't run in a virtual machine, an emulator or a container. Start it on the computer itself. ({0})
+Tinydroid tidak berjalan di mesin virtual, emulator, atau kontainer. Jalankan langsung di komputernya. ({0})
 
 Close that one first, then check again.
 Tutup yang itu dulu, lalu periksa lagi.
@@ -1111,11 +1217,11 @@ Hapus tombol untuk {0}?
 Open a game first, then press Ctrl+Shift+F9.
 Buka game dulu, lalu tekan Ctrl+Shift+F9.
 
-Press the key that is to do something here.
-Tekan tombol yang akan dipakai di sini.
+Press a key or a gamepad button.
+Tekan tombol pada keyboard atau gamepad.
 
-Press a key, or click a circle to delete it.
-Tekan tombol, atau klik lingkaran untuk menghapusnya.
+Press a key or a gamepad button, or click a circle to delete it.
+Tekan tombol pada keyboard atau gamepad, atau klik lingkaran untuk menghapusnya.
 
 {0}: click the place that it touches, or drag for a swipe.
 {0}: klik tempat yang disentuhnya, atau seret untuk usapan.
@@ -1141,6 +1247,33 @@ Tekan tombol yang akan menjadi tombol lain.
 Space
 Spasi
 
+Updates
+Pembaruan
+
+Tinydroid {0} is available
+Tinydroid {0} sudah tersedia
+
+You have {0}. Opens the page where you can download it.
+Kamu memakai {0}. Membuka halaman untuk mengunduhnya.
+
+Tell me about new versions
+Beri tahu saya soal versi baru
+
+Once a day the home screen asks GitHub for the number of the newest version. Nothing is downloaded.
+Sekali sehari layar utama menanyakan nomor versi terbaru ke GitHub. Tidak ada yang diunduh.
+
+Screenshot
+Tangkapan layar
+
+Screenshot saved: {0}
+Tangkapan layar tersimpan: {0}
+
+The screenshot could not be saved in {0}.
+Tangkapan layar tidak bisa disimpan di {0}.
+
+There is no picture of the screen yet. Try again in a moment.
+Belum ada gambar layar. Coba lagi sebentar lagi.
+
 Portrait
 Potret
 
@@ -1149,4 +1282,3 @@ Layar lebih tinggi daripada lebarnya, seperti pada ponsel.
 
 The screen is wider than it is tall, as on a desktop.
 Layar lebih lebar daripada tingginya, seperti pada komputer.
-

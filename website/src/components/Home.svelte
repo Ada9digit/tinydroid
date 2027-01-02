@@ -88,11 +88,13 @@
           <h3>Windows</h3>
           <p>64-bit, Windows 10 1803 or newer. Unpack the ZIP, start <code>tinydroid-v&lt;version&gt;.exe</code> and drag an APK into the window.</p>
           <p>The program is not signed, so Windows may warn about it. <a href={link('/docs/usage#a-virus-warning')}>Why, and how to check</a></p>
+          <h3>macOS</h3>
+          <p>11 or newer, Apple silicon or Intel. Start <code>./tinydroid</code> in the Terminal. It is not signed either: <a href={link('/docs/usage#macos')}>how to start it</a>.</p>
         </div>
         <div>
           <h3>Linux</h3>
-          <p>x86-64, glibc 2.35 or newer. Unpack the archive, start it, and open <code>http://localhost:8080</code>.</p>
-          <div class="code"><pre tabindex="0"><code>./tinydroid --serve 8080 --net</code></pre></div>
+          <p>x86-64, glibc 2.35 or newer. Unpack the archive, start it, and drag an APK into the window.</p>
+          <div class="code"><pre tabindex="0"><code>./tinydroid</code></pre></div>
           <p>In the <a href={link('/docs/building#webassembly')}>browser</a> the same runtime works as WebAssembly, slower and without a network.</p>
         </div>
       </div>
@@ -146,6 +148,7 @@ adb logcat</code></pre></div>
         <p class="lead">Tinydroid must not be used for botting, mass account creation, cheating or any other kind of abuse. It is for trying and developing apps, and these limits are part of the source code, not a setting:</p>
         <ul>
           <li>A computer runs one Tinydroid. Starting it again shows the window that is already open, or says on Linux that it is running.</li>
+          <li>It runs on the computer itself, not in a virtual machine, an emulator or a container such as Docker.</li>
           <li><code>adb</code> and scripts can tap, type and read the views only in apps that you are developing.</li>
           <li>It has no replacement for Google's services and no root, and it says honestly that it is Tinydroid. Apps that insist on a certified phone will not run.</li>
         </ul>

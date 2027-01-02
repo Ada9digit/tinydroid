@@ -113,6 +113,7 @@ public final class Boot {
 
     /** Opens the app, or the home screen if that is not possible: then it says why. */
     private static String open() throws Exception {
+        if (!new java.io.File(Bundles.base(file)).exists()) file = Apps.now(file);
         String name = file.substring(file.lastIndexOf('/') + 1), why;
         if (file.startsWith("/system/")) { Pm.get().install(file); return null; }
         if (!new java.io.File(Bundles.base(file)).exists()) { android.util.Log.e("tinydroid", "is not there any more: " + file); why = tr("{0} is no longer in the storage folder. Install the app again.", name); }
@@ -143,6 +144,8 @@ public final class Boot {
         clock();
         Am.get().news(new android.content.Intent(android.content.Intent.ACTION_LOCALE_CHANGED));
     }
+    /** Its apps are light or dark from now on, if they follow it. */
+    static void dark() { Atm.get().follow(true); }
     /** And stands in another time zone. */
     static void stands(String zone) {
         if (zone.equals(android.os.SystemProperties.get("persist.sys.timezone"))) return;
@@ -188,7 +191,7 @@ public final class Boot {
         c.hardKeyboardHidden = Configuration.HARDKEYBOARDHIDDEN_YES;
         c.navigation = tv() ? Configuration.NAVIGATION_DPAD : Configuration.NAVIGATION_NONAV;
         if (tv()) c.navigationHidden = Configuration.NAVIGATIONHIDDEN_NO;
-        c.uiMode = (tv() ? Configuration.UI_MODE_TYPE_TELEVISION : Configuration.UI_MODE_TYPE_NORMAL) | Configuration.UI_MODE_NIGHT_NO;
+        c.uiMode = (tv() ? Configuration.UI_MODE_TYPE_TELEVISION : Configuration.UI_MODE_TYPE_NORMAL) | (Prefs.dark() ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO);
         c.setLocales(locales);
         c.windowConfiguration.setBounds(new Rect(0, 0, d[0], d[1]));
         c.windowConfiguration.setAppBounds(new Rect(0, 0, d[0], d[1]));
