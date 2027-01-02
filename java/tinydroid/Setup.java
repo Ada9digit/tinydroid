@@ -53,6 +53,23 @@ public final class Setup extends Activity {
         section(l, tr("Window"));
         row(l, tr("Full screen"), tr("The picture fills the whole monitor.") + (window.isEmpty() ? "" : " " + tr("Key: {0}", Prefs.key("F11", "Control+Command+F"))), false, null, () -> Sys.host("window full"));
         row(l, tr("Rotate screen"), tr("Turns the device on its side and back, if the app allows it.") + (window.isEmpty() ? "" : " " + tr("Key: {0}", Prefs.key("Ctrl+R", "Command+R"))), false, null, () -> Wm.user(""));
+        // (not if the command line has said how big the device is)
+        if (!android.os.SystemProperties.get("tinydroid.screen", "").isEmpty()) {
+            section(l, tr("Screen"));
+            String[] shape = { tr("Phone"), tr("Tall phone"), tr("Tablet") }, as = { tr("The shape of most phones. Right for nearly all apps and games."), tr("More room from top to bottom, as on newer phones."), tr("Much wider. Many apps show more at once.") };
+            for (int i = 0; i < Prefs.SCREEN.length; i++) { String n = Prefs.SCREEN[i]; row(l, shape[i], as[i], true, () -> Prefs.screen().equals(n), () -> Prefs.screen(n)); }
+            row(l, tr("Custom"), tr("Your own width, height and DPI."), true, () -> sizes(Prefs.screen()) != null, this::size);
+            int[] d = Sys.display();
+            note(l, tr("Tinydroid takes the largest size that fits on your monitor. Now it is {0} x {1} with {2} DPI. Applies from the next app you open.", "" + d[0], "" + d[1], "" + d[2]));
+            section(l, tr("Text and buttons"));
+            TextView t = text(tr("This is how big text will be."), 16, Browse.INK, "sans-serif");
+            t.setPadding(dp(20), dp(12), dp(20), dp(12)); t.setMinHeight(dp(64)); t.setGravity(Gravity.CENTER_VERTICAL);
+            Runnable show = () -> t.setTextSize(16f * Prefs.scale() / SCALED);
+            show.run(); marks.add(show); cur.addView(t);
+            String[] big = { tr("Small"), tr("Normal"), tr("Large"), tr("Very large") }, much = { tr("More fits on the screen."), tr("As on a phone."), tr("Easier to read."), tr("Easiest to read. Some apps may cut off long texts.") };
+            for (int i = 0; i < Prefs.SCALE.length; i++) { int n = Prefs.SCALE[i]; row(l, big[i], much[i], true, () -> Prefs.scale() == n, () -> Prefs.scale(n)); }
+            note(l, tr("Applies from the next app you open."));
+        }
         if (window.equals("net")) {
             section(l, tr("Network"));
             row(l, tr("Apps may use the network"), tr("Turn this off and no app reaches the internet. Applies from the next app you open."), false, Prefs::net, () -> Prefs.net(!Prefs.net()));
@@ -104,6 +121,12 @@ public final class Setup extends Activity {
             row(l, tr("Send statistics"), tr("Once a day: how well Tinydroid ran, which apps crashed, and what kind of computer it runs on."), false, Stats::on, () -> Stats.on(!Stats.on()));
             cur.addView(more(this, 20));
         }
+        if (News.can()) {
+            section(l, tr("Updates"));
+            String v = News.newer();
+            if (v != null) row(l, tr("Tinydroid {0} is available", v), tr("You have {0}. Opens the page where you can download it.", News.version()), false, null, News::open);
+            row(l, tr("Tell me about new versions"), tr("Once a day the home screen asks GitHub for the number of the newest version. Nothing is downloaded."), false, News::on, () -> News.on(!News.on()));
+        }
         // a device in a browser has no disk
         long[] w = Prefs.written();
         if (w[0] + w[1] > 0) {
@@ -126,6 +149,44 @@ public final class Setup extends Activity {
         return t;
     }
     private static String size(long n) { return String.format(Locale.getDefault(), n < 10 << 20 ? "%.1f MB" : "%.0f MB", n / 1048576f); }
+    private void note(LinearLayout l, String s) { TextView t = text(s, 13, Browse.SOFT, "sans-serif"); t.setPadding(dp(20), dp(8), dp(20), dp(8)); l.addView(t); }
+    /** With which size of text this device has started (the class is there before somebody can choose another one) */
+    private static final int SCALED = Prefs.scale();
+    /** "1080x1920@480" in numbers, if that is a device that somebody can use. The host looks at the same (`own` in host/src/shape.rs). */
+    private static int[] sizes(String s) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d{2,4})x(\\d{2,4})@(\\d{2,3})").matcher(s);
+        if (!m.matches()) return null;
+        int[] r = { Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)) };
+        int a = Math.min(r[0], r[1]), b = Math.max(r[0], r[1]);
+        return a >= 240 && b <= 4096 && a * b <= 4 << 20 && r[2] >= 72 && r[2] <= 640 && a * 160 / r[2] >= 320 ? r : null;
+    }
+    /** Asks for a width, a height and DPI. What is there already is what the device has now, as it is held when nobody turns it. */
+    private void size() {
+        int[] d = Sys.display(), was = sizes(Prefs.screen());
+        if (was == null) was = new int[] { d[d[4] & 1], d[1 - (d[4] & 1)], d[2] * 100 / SCALED };
+        String[] name = { tr("Width"), tr("Height"), "DPI" };
+        EditText[] f = new EditText[3];
+        LinearLayout r = new LinearLayout(this);
+        r.setPadding(dp(20), dp(12), dp(20), 0);
+        for (int i = 0; i < 3; i++) {
+            LinearLayout c = new LinearLayout(this);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.addView(text(name[i], 13, Browse.SOFT, "sans-serif"));
+            EditText e = f[i] = new EditText(this);
+            e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER); e.setFilters(new android.text.InputFilter[] { new android.text.InputFilter.LengthFilter(4) });
+            e.setText("" + was[i]); e.setTextColor(Browse.INK); e.setSelectAllOnFocus(true); e.setContentDescription(name[i]);
+            c.addView(e, new LinearLayout.LayoutParams(-1, dp(48)));
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1); p.setMarginEnd(i < 2 ? dp(12) : 0);
+            r.addView(c, p);
+        }
+        Browse.show(new android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Light_Dialog_Alert).setTitle(tr("Custom")).setView(r).setNegativeButton(tr("Cancel"), null).setPositiveButton(android.R.string.ok, (x, k) -> {
+            String s = f[0].getText() + "x" + f[1].getText() + "@" + f[2].getText();
+            // (a screen without room for these settings could not be changed back)
+            if (sizes(s) == null) { Toast.makeText(this, tr("This size can't be used. Width and height can be 240 to 4096, about 4 million pixels in all, and DPI at most half of the shorter side."), 1).show(); return; }
+            Prefs.screen(s);
+            for (Runnable q : marks) q.run();
+        }));
+    }
     /** Material 3 style: a label, then one rounded card holding the rows below it. */
     private LinearLayout cur;
     private void section(LinearLayout l, String s) {

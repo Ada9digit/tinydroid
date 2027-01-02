@@ -35,6 +35,16 @@ pub fn begin(data: &str) -> Option<String> {
     let _ = DATA.set(data.into());
     Some(format!("{}{key} {VERSION} {}", if key.contains(' ') { String::new() } else { format!("{TO} ") }, if cfg!(windows) { "windows" } else if cfg!(target_vendor = "apple") { "macos" } else { "linux" }))
 }
+/// For the home screen: whom to ask for the newest release, and the version of this one (java/tinydroid/News.java). Only a package asks, and not with --no-stats.
+pub fn news() -> Option<String> {
+    if OFF.load(Relaxed) { return None; }
+    let to = crate::own::packaged().then(|| "https://github.com/zhinea/tinydroid/releases/latest".to_string());
+    // tests have a server of their own, and say of which version this is: "https://10.0.2.2:1234 0.1.0"
+    #[cfg(feature = "trace")]
+    let to = std::env::var("TINYDROID_NEWS").ok().or(to);
+    let to = to.filter(|t| !t.is_empty())?;
+    Some(if to.contains(' ') { to } else { format!("{to} {VERSION}") })
+}
 /// This app is in front from now on (`Host::runs`).
 pub fn runs(app: &str, version: &str, own: bool) {
     let who = (!own).then(|| if app == "id.tinydroid.home" { Default::default() } else { (app.to_string(), version.to_string()) });

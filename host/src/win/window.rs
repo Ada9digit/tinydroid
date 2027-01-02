@@ -13,7 +13,7 @@ use std::time::{Duration, Instant};
 
 /// What the window wants from the program
 #[derive(Debug, Clone, PartialEq)]
-pub enum Ask { Install(String), Say(String), /* an address from the browser */ Link(String), /* the panel above the three dots */ Quick, /* hold it another way */ Turn, /* count pictures */ Meter, /* fill the monitor */ Full(bool), Close }
+pub enum Ask { Install(String), Say(String), /* an address from the browser */ Link(String), /* the panel above the three dots */ Quick, /* hold it another way */ Turn, /* a picture of the screen, saved as a file */ Shot, /* count pictures */ Meter, /* fill the monitor */ Full(bool), Close }
 enum In { Touch(i32, f32, f32), /* where the mouse is, how far to go, whether that is a notch of a wheel */ Wheel(f32, f32, f32, f32, bool), /* down or up, code, shift and the like */ Key(bool, i32, i32), Text(String), /* what an input method is working on */ Half(String) }
 struct State {
     wnd: H, tick: H, dev: (i32, i32), dots: i32, bar: i32, client: (i32, i32), at: Rect,
@@ -56,12 +56,13 @@ pub fn aware() { unsafe { let f = far("user32.dll", c"SetProcessDpiAwarenessCont
 pub fn dpi() -> i32 { unsafe { let d = GetDC(0); let v = GetDeviceCaps(d, 88); ReleaseDC(0, d); v.max(96) } }
 fn frame(w: i32, h: i32) -> (i32, i32) { let mut r = Rect { l: 0, t: 0, r: w, b: h }; unsafe { AdjustWindowRectEx(&mut r, STYLE, 0, 0x10); } (r.r - r.l, r.b - r.t) }
 /// The biggest usual screen that fits on this one without scaling: width, height, dots per inch
-pub fn fit() -> (i32, i32, i32) {
+pub fn fit() -> (i32, i32, i32) { fit_to("") }
+/// The same for what somebody has chosen in the settings
+pub fn fit_to(set: &str) -> (i32, i32, i32) {
     let mut a = Rect::default();
     unsafe { SystemParametersInfoW(0x30, 0, &mut a, 0); }
     let bar = 44 * dpi() / 96;
-    let l = [(720, 1280, 320), (600, 1066, 266), (540, 960, 240), (480, 854, 213), (432, 768, 192)];
-    l.into_iter().find(|s| { let (w, h) = frame(s.0, s.1 + bar); w <= a.r - a.l && h <= a.b - a.t }).unwrap_or((360, 640, 160))
+    crate::shape::fit(set, |x, y| { let (w, h) = frame(x, y + bar); w <= a.r - a.l && h <= a.b - a.t })
 }
 /// Does a picture of this size have to grow a lot to fill the monitor?
 pub fn grows(w: i32, h: i32) -> bool { unsafe { GetSystemMetrics(0) * 5 >= w * 6 && GetSystemMetrics(1) * 5 >= h * 6 } }
@@ -559,6 +560,7 @@ unsafe extern "system" fn message(w: H, m: u32, a: usize, b: isize) -> isize {
             if a == 0x56 && ctrl && !alt { paste(); return 0; }
             // what is for the window and not for the device
             if a == 0x52 && ctrl && !alt { if !again { t.asks.push(Ask::Turn); } t.mute = true; return 0; }
+            if a == 0x53 && ctrl && !alt && GetKeyState(0x10) < 0 { if !again { t.asks.push(Ask::Shot); } t.mute = true; return 0; }
             if a == 0x7a || a == 13 && alt { if !again { toggle(); } return 0; }
             if a == 0x79 { if !again { t.asks.push(Ask::Meter); } return 0; }
             // (Ctrl+Shift+F9 is for the keys of a game and never a text: core/src/keymap.rs)

@@ -72,6 +72,17 @@ public final class Prefs {
     static String sent() { return get("stats-sent", ""); }
     static void sent(String day) { put("stats-sent", day); }
 
+    // ---- whether there is a newer Tinydroid (News) ----
+    static boolean news() { return !get("news", "").equals("0"); }
+    static void news(boolean on) { put("news", on ? null : "0"); }
+    /** The newest version that was heard of, and the one that somebody has put away */
+    static String newest() { return get("news-version", ""); }
+    static String away() { return get("news-away", ""); }
+    static void away(String v) { put("news-away", v); }
+    /** The hour from which on it may be asked again */
+    static long asks() { try { return Long.parseLong(get("news-next", "0")); } catch (NumberFormatException e) { return 0; } }
+    static void heard(String v, long next) { if (v != null) put("news-version", v); put("news-next", "" + next); }
+
     // ---- for each app: how the device is held, whether its window has the whole monitor ----
     private static String own(String k) { return k + "." + Pm.get().app.packageName; }
     /** May this app go on in the background? (PowerManager.isIgnoringBatteryOptimizations) */
@@ -133,6 +144,16 @@ public final class Prefs {
     /** Are apps dark that do as the device does? They hear of it at once. */
     public static boolean dark() { return get("dark", "").equals("1"); }
     public static void dark(boolean on) { put("dark", on ? "1" : null); Boot.dark(); }
+
+    // ---- how big the device is ----
+    /** As most phones, as newer ones, as a tablet, or a size of its own such as "1080x1920@480". The host makes the next app start with it (host/src/shape.rs). */
+    public static final String[] SCREEN = { "auto", "tall", "tablet" };
+    public static String screen() { return get("screen", "auto"); }
+    public static void screen(String v) { put("screen", v.equals("auto") ? null : v); }
+    /** How big text and buttons are, in hundredths of what is usual */
+    public static final int[] SCALE = { 85, 100, 115, 130 };
+    public static int scale() { try { return Integer.parseInt(get("scale", "100")); } catch (NumberFormatException e) { return 100; } }
+    public static void scale(int n) { put("scale", n == 100 ? null : "" + n); }
 
     // ---- where the device is (Place) ----
     /** Languages, the best one first, with commas between them; "": those of the computer */
