@@ -1172,6 +1172,18 @@ Press the key that is to be another one.
 Space
 空格
 
+Screenshot
+截图
+
+Screenshot saved: {0}
+截图已保存：{0}
+
+The screenshot could not be saved in {0}.
+无法将截图保存到 {0}。
+
+There is no picture of the screen yet. Try again in a moment.
+还没有屏幕画面，请稍后再试。
+
 Updates
 更新
 
