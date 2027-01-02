@@ -1,14 +1,52 @@
+reset
 start
 wait 35
 click 659 690
 wait 6
 click 543 635
 wait 10
-shot s0
+click 639 475
+wait 3
+prefs a-tall
+shot a-tall1-chosen
+stop
+start
+wait 35
+shot a-tall2-restart
+stop
+reset
+start
+wait 35
+click 659 690
+wait 6
+click 543 635
+wait 10
+click 639 543
+wait 3
+prefs b-tablet
+shot b-tablet1-chosen
+stop
+start
+wait 35
+shot b-tablet2-restart
+stop
+reset
+start
+wait 35
+click 659 690
+wait 6
+click 543 635
+wait 10
 drag 512 620 512 300
 wait 3
-shot s1
 drag 512 620 512 300
 wait 3
-shot s2
+click 639 404
+wait 3
+prefs c-verylarge
+shot c-verylarge1-chosen
+stop
+start
+wait 35
+shot c-verylarge2-restart
 stop

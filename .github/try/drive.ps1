@@ -44,6 +44,8 @@ foreach ($line in Get-Content .github\try\steps.txt) {
       if ($done) { Copy-Item shots\seek.png shots\01-before.png; Click 588 $at; Say "tapped the checked choice at y=$at after $n drags" } else { Say "no checked choice found" }
       Remove-Item shots\seek.png
     }
+    'reset' { Remove-Item -Recurse -Force tinydroid-windows\storage -ErrorAction SilentlyContinue }
+    'prefs' { $f='tinydroid-windows\storage\data\system\prefs'; Say "$($a[1]): $(if (Test-Path $f) { (Get-Content $f) -join ' | ' } else { 'no prefs file' })" }
     'stop'  { Stop-All; Say "stopped, processes left: $(@(Get-Process tinydroid* -ErrorAction SilentlyContinue).Count)" }
   }
 }
